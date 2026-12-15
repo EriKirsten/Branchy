@@ -1,12 +1,15 @@
+// The website as static files on Cloudflare: `npx wrangler deploy` from this folder.
+// Nothing runs on the server: no script, no database, no storage.
 {
-  // The website of Branchy on Cloudflare: one Worker that only hands out the files of this folder.
-  // Put there with  npx wrangler deploy  from this folder, by whoever is signed in to the Cloudflare
-  // account that holds branchy.net. Nothing here runs code: likes and comments are not connected.
   "name": "branchy-site",
   "compatibility_date": "2026-10-01",
   "assets": { "directory": "." },
-  "routes": [
-    { "pattern": "branchy.net", "custom_domain": true },
-    { "pattern": "www.branchy.net", "custom_domain": true }
-  ]
+  // The address Cloudflare gives by itself (branchy-site.<account>.workers.dev).
+  "workers_dev": true
+  // Once branchy.net is a zone of the same Cloudflare account (its name servers point to Cloudflare),
+  // these two lines put the site on it:
+  // , "routes": [
+  //     { "pattern": "branchy.net", "custom_domain": true },
+  //     { "pattern": "www.branchy.net", "custom_domain": true }
+  //   ]
 }

@@ -3,10 +3,9 @@
 // The pages are plain files: nothing runs on the server. Change a word in words.mjs, the page's shape here.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { repo, words } from './src/words.mjs'
 
-const here = dirname(fileURLToPath(import.meta.url))
+const here = import.meta.dirname
 const LANGS = ['en', 'de', 'pt']
 const SITE = 'https://branchy.net'
 const folderOf = (lang) => (lang === 'en' ? '' : lang + '/')
