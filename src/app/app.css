@@ -1,0 +1,113 @@
+/* The frame around the screens. The screens themselves bring the styles of the design canvas. */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--b-ground);
+  overflow: hidden;
+}
+.b-app {
+  --b-bar: 30px;
+  --b-h: calc(100vh - var(--b-bar));
+  --b-w: 100vw;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--b-ground);
+}
+.b-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: var(--b-bar);
+  padding: 0 0 0 14px;
+  color: var(--b-t4);
+  font: 500 12px/1 var(--b-font);
+  user-select: none;
+}
+.b-bar-name {
+  flex: none;
+}
+.b-bar-mid {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+.b-bar-buttons {
+  flex: none;
+  display: flex;
+}
+.b-bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: var(--b-bar);
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--b-t3);
+  cursor: pointer;
+}
+.b-bar button:hover {
+  background: var(--b-pick);
+  color: var(--b-t1);
+}
+.b-bar button.b-bar-close:hover {
+  background: var(--b-red);
+  color: #fff;
+}
+.b-bar .b-switch {
+  width: auto;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font: 500 11px/1 var(--b-font);
+}
+.b-bar .b-switch[aria-pressed='true'] {
+  background: var(--b-pick);
+  color: var(--b-t1);
+}
+.b-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.b-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  color: var(--b-t4);
+  font: 13px/1.5 var(--b-font);
+}
+.b-empty strong {
+  color: var(--b-t2);
+  font-weight: 600;
+  font-size: 14px;
+}
+.b-notice {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  z-index: 200;
+  transform: translateX(-50%);
+  padding: 7px 12px;
+  border: 1px solid var(--b-strong);
+  border-radius: 8px;
+  background: var(--b-raised);
+  color: var(--b-t1);
+  font: 500 13px/1.4 var(--b-font);
+  white-space: nowrap;
+  box-shadow: 0 12px 32px var(--b-shadow);
+  pointer-events: none;
+}

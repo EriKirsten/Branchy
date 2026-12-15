@@ -1,0 +1,63 @@
+@title One appearance of Branchy, shown on a small window
+@size 520 320
+@props look scale
+@plain
+@css
+body{margin:0}
+.lk *{box-sizing:border-box}
+.lk-row{display:flex;align-items:center;gap:6px;height:20px;padding:0 6px;border-radius:4px;white-space:nowrap}
+.lk-line{display:flex;align-items:center;gap:8px;height:26px;padding:0 12px;white-space:nowrap}
+@body
+<div style="width: {{outW}}; height: {{outH}}; overflow: hidden; border-radius: {{rad}}">
+<div class="lk" role="img" aria-label="{{label}}" style="display: flex; width: 520px; height: 320px; transform: scale({{k}}); transform-origin: 0 0; background: {{c.ground}}; color: {{c.t3}}; font-family: $font; font-size: 9.5px; line-height: 1.4; letter-spacing: -0.003em; -webkit-font-smoothing: antialiased">
+<div style="flex: none; width: 128px; padding: 10px 6px 6px">
+<div style="display: flex; align-items: center; gap: 6px; padding: 0 6px 9px; color: {{c.t1}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M8 13c0-4 8-3 8-8M8 17c0-3 6-2.5 6-6"></path></svg><span style="font-family: $serif; font-size: 15px; font-weight: 600; line-height: 1">Branchy</span></div>
+<div class="lk-row" style="background: {{c.raised}}; color: {{c.t1}}; font-weight: 500"><span style="width: 9px; height: 9px; border: 1.3px solid currentColor; border-radius: 2px"></span>Home</div>
+<div class="lk-row" style="font-weight: 500"><span style="width: 9px; height: 9px; border: 1.3px solid currentColor; border-radius: 50%"></span>Groups</div>
+<div class="lk-row" style="font-weight: 500"><span style="width: 9px; height: 9px; border: 1.3px solid currentColor; border-radius: 2px"></span>Terminal</div>
+<div style="margin: 12px 6px 3px; font-size: 8.5px; font-weight: 500; color: {{c.t4}}">Terminals</div>
+<sc-for list="{{terms}}" as="t" hint-placeholder-count="3">
+<div class="lk-row"><svg width="13" height="13" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true" style="flex: none; border-radius: 3px; background: {{c.pick}}"><path d="M4 2h4v1h1v3h-1v1h-1v1h3v1h1v3h-10v-3h1v-1h3v-1h-1v-1h-1v-3h1z" fill="{{c.head}}"></path><path d="M4 4h1v1h-1zM7 4h1v1h-1z" fill="{{c.pick}}"></path></svg><span style="flex: 1; overflow: hidden; text-overflow: ellipsis">{{t.name}}</span><sc-if value="{{t.asks}}" hint-placeholder-val="{{false}}"><span style="padding: 1px 4px; border-radius: 3px; background: {{c.askBg}}; color: {{c.askFg}}; font-size: 8px; font-weight: 500">{{t.word}}</span></sc-if></div>
+</sc-for>
+<div style="margin: 12px 6px 3px; font-size: 8.5px; font-weight: 500; color: {{c.t4}}">People</div>
+<div class="lk-row" style="color: {{c.t2}}"><span style="width: 13px; height: 13px; border-radius: 50%; background: #1f3d3a; color: $t1; font-size: 6px; font-weight: 600; display: flex; align-items: center; justify-content: center">LE</span><span style="flex: 1">Lena</span><span style="min-width: 11px; height: 11px; padding: 0 3px; border-radius: 6px; background: {{c.strong}}; color: {{c.t1}}; font-size: 7.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">2</span></div>
+<div class="lk-row" style="color: {{c.t4}}"><span style="width: 13px; height: 13px; border-radius: 50%; background: #4a2330; opacity: .45; color: $t1; font-size: 6px; font-weight: 600; display: flex; align-items: center; justify-content: center">MA</span>Mara</div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; margin: 6px 6px 6px 0; border: 1px solid {{c.hair}}; border-radius: 7px; background: {{c.panel}}; overflow: hidden">
+<div style="flex: none; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px 0 12px; border-bottom: 1px solid {{c.hair}}"><span style="font-size: 11px; font-weight: 600; color: {{c.t1}}">Terminal</span><span style="color: {{c.t4}}">9</span><span style="flex: 1"></span><span style="display: flex; align-items: center; height: 18px; padding: 0 7px; border: 1px solid {{c.frame}}; border-radius: 4px; color: {{c.t2}}; font-weight: 500">New conversation</span></div>
+<div class="lk-line" style="height: 21px; background: {{c.lift}}; border-bottom: 1px solid {{c.hair}}; font-weight: 500; color: {{c.t2}}"><span style="width: 9px; height: 9px; border: 1.3px solid {{c.red}}; border-radius: 50%"></span>Waiting for you<span style="font-weight: 400; color: {{c.t4}}">2</span></div>
+<div class="lk-line" style="border-bottom: 1px solid {{c.hair}}"><span style="width: 120px; font-weight: 500; color: {{c.t1}}">signal-miner</span><span style="flex: 1; color: {{c.t2}}">wants to run <span style="font-family: $mono; font-size: 9px">docker compose up</span></span><span style="padding: 1px 4px; border-radius: 3px; background: {{c.askBg}}; color: {{c.askFg}}; font-size: 8px; font-weight: 500">Approve</span></div>
+<div class="lk-line" style="border-bottom: 1px solid {{c.hair}}; background: {{c.lift}}"><span style="width: 120px; font-weight: 500; color: {{c.t1}}">Address form</span><span style="flex: 1; color: {{c.t2}}">The form is built. 9 tests pass.</span><span style="padding: 1px 4px; border-radius: 3px; background: {{c.askBg}}; color: {{c.askFg}}; font-size: 8px; font-weight: 500">Replied</span></div>
+<div class="lk-line" style="height: 21px; background: {{c.lift}}; border-bottom: 1px solid {{c.hair}}; font-weight: 500; color: {{c.t2}}"><span style="width: 9px; height: 9px; border: 1.3px solid {{c.green}}; border-radius: 50%; background: linear-gradient(90deg, transparent 50%, {{c.green}} 50%)"></span>Working<span style="font-weight: 400; color: {{c.t4}}">1</span></div>
+<div class="lk-line" style="border-bottom: 1px solid {{c.hair}}"><span style="width: 120px; font-weight: 500; color: {{c.t1}}">store · checkout</span><span style="color: {{c.t3}}">Reading…</span><span style="flex: 1; font-family: $mono; font-size: 9px; color: {{c.t3}}">src/checkout/Delivery.tsx</span><span style="font-family: $mono; font-size: 9px; color: {{c.t4}}">0:48</span></div>
+<div style="flex: 1"></div>
+<div style="flex: none; margin: 0 12px 12px; padding: 8px 10px; border: 1px solid {{c.frame}}; border-radius: 7px; background: {{c.raised}}">
+<div style="color: {{c.t4}}">Ask anything, or describe a task…</div>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 10px"><span style="color: {{c.t2}}; font-weight: 500">Fable 5.2</span><span style="color: {{c.t4}}">High</span><span style="flex: 1"></span><span style="display: flex; align-items: center; height: 18px; padding: 0 8px; border-radius: 4px; background: {{c.t1}}; color: {{c.ground}}; font-weight: 500">Send</span></div>
+</div>
+</div>
+</div>
+</div>
+@logic
+renderVals() {
+const pr = this.props || {};
+// The same small Branchy window in one appearance: the left side, a list with its bars, a line that needs him, a working
+// line, the box with the one white (or dark) button. Used by Settings, Appearance, and by the sheet of all appearances.
+// Each appearance is the same sixteen values under other colours; nothing else in the program changes with it.
+const looks = {
+ink: ['Ink', '$ground', '$panel', '$lift', '$raised', '$pick', '$hair', '$frame', '$strong', '$t1', '$t2', '$t3', '$t4', '$rtint', '#f27f7f', '$red', '$green', '#e8e9ec'],
+graphite: ['Graphite', '#1a1b1e', '#212226', '#26272b', '#2a2b30', '#313238', '#2e2f34', '#3d3f45', '#50525a', '#f0f1f2', '#cfd0d4', '#a0a2a8', '#909298', 'rgba(235,87,87,.16)', '#f38b8b', '$red', '$green', '#e8e9ec'],
+midnight: ['Midnight', '#070a12', '#0c111c', '#101624', '#141b2b', '#1a2236', '#182033', '#263049', '#384566', '#f2f5fb', '#cdd4e3', '#94a0b8', '#7e89a2', 'rgba(235,87,87,.15)', '#f38b8b', '$red', '$green', '#e6ebf5'],
+moss: ['Moss', '#080b09', '#0e1310', '#121814', '#161d18', '#1c251f', '#1a221d', '#29342c', '#3a493f', '#f3f7f3', '#d0d8d1', '#98a59b', '#808d83', 'rgba(235,87,87,.15)', '#f38b8b', '$red', '#55c890', '#e6ede7'],
+paper: ['Paper', '#f1f1ef', '#ffffff', '#f6f6f4', '#ffffff', '#ebebe8', '#e6e6e2', '#d6d6d1', '#b4b4ae', '#17181a', '#303236', '#5d6066', '#6b6e75', 'rgba(214,60,60,.10)', '#c23b3b', '#c24040', '#237b52', '#2a2c30'],
+sand: ['Sand', '#efe9df', '#faf6ef', '#f3eee5', '#fffbf4', '#e9e2d6', '#e3dccf', '#d2c9b9', '#afa491', '#221f1a', '#3a362f', '#6a6458', '#867f71', 'rgba(190,70,45,.11)', '#b5432f', '#c4513b', '#3f8f5f', '#332f28']
+};
+const keys = ['name', 'ground', 'panel', 'lift', 'raised', 'pick', 'hair', 'frame', 'strong', 't1', 't2', 't3', 't4', 'askBg', 'askFg', 'red', 'green', 'head'];
+const row = looks[String(pr.look || 'ink')] || looks.ink;
+const c = {}; keys.forEach((k, i) => { c[k] = row[i]; });
+const k = Number(pr.scale) || 1;
+return {
+c, k: String(k), outW: Math.round(520 * k) + 'px', outH: Math.round(320 * k) + 'px', rad: Math.round(8 * k) + 'px', label: 'Branchy in the appearance ' + c.name,
+terms: [{ name: 'store · checkout', asks: false, word: '' }, { name: 'signal-miner', asks: true, word: 'Approve' }, { name: 'wavez · hound', asks: false, word: '' }]
+};
+}

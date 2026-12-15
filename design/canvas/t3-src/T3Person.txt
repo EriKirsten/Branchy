@@ -1,0 +1,454 @@
+@title A person in the third look: talk, files, a call, a circle, an invitation to a group
+@props start
+@css
+.box{transition:border-color .12s ease}
+.box:focus-within{border-color:$strong}
+.tog{display:inline-flex;align-items:center;gap:6px;height:26px;box-sizing:border-box;padding:0 9px 0 5px;border-radius:13px;border:1px solid $frame;color:$t3;font-size:12px;white-space:nowrap;transition:background-color .12s ease,color .12s ease,border-color .12s ease,transform .16s $out}
+.tog:active{transform:scale(.97)}
+.tog[aria-pressed="true"]{background:$pick;border-color:$strong;color:$t1}
+.msg{transition:background-color .12s ease}
+.b.call[aria-pressed="true"]{background:$pick;border-color:$strong;color:$t1}
+.b.call[aria-pressed="false"]{color:$t4}
+.b.line.off{color:$t4;cursor:default}
+.emo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;font-size:16px;line-height:1;transition:background-color .12s ease,transform .16s $out}
+.emo:active{transform:scale(.94)}
+.men{color:$t1;font-weight:500;text-decoration:underline;text-decoration-color:$strong;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .12s ease}
+.opt.in{cursor:default}
+.knob{transition:transform .16s $out,background-color .12s ease}
+.shr{display:block;transition:transform .16s $out}
+.shr:active{transform:scale(.97)}
+.shrp{transition:border-color .12s ease,box-shadow .12s ease}
+.shrn{transition:color .12s ease}
+.grow{transition:transform .2s $out}
+@media (hover:hover) and (pointer:fine){.tog:hover{border-color:$strong;color:$t1}.msg:hover{background:$pick}.msg:hover .onrow{opacity:1}.emo:hover{background:$pick}.b.line.off:hover{background:none;color:$t4;border-color:$frame}.men:hover{text-decoration-color:$t1}.opt.in:hover{background:none}.shr:hover .shrp{border-color:$strong}.shr:hover .shrn{color:$t1}}
+@media (prefers-reduced-motion:reduce){.emo:active,.shr:active{transform:none}.grow{transition:none}}
+@body
+<div onDragOver="{{dragOver}}" onDragLeave="{{dragLeave}}" onDrop="{{dropFile}}" onPaste="{{pasteFile}}" style="position: relative; display: flex; height: 900px; overflow: hidden; background: $ground; color: $t2; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; color-scheme: dark; -webkit-font-smoothing: antialiased">
+<dc-import name="T3Rail" place="groups" cur="{{railCur}}" call="{{railCall}}" share="{{railShare}}" hint-size="240px,900px"></dc-import>
+<main style="position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; margin: 8px 8px 8px 0; border: 1px solid $hair; border-radius: 10px; background: $panel; overflow: hidden">
+
+<header style="flex: none; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 12px 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span aria-hidden="true" style="flex: none; display: inline-flex"><sc-for list="{{heads}}" as="p" hint-placeholder-count="1"><span style="position: relative; flex: none; width: 24px; height: 24px; margin-left: {{p.ml}}; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; font-size: 9.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-shadow: {{p.ring}}">{{p.mark}}<sc-if value="{{p.hasDot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: -1px; bottom: -1px; width: 8px; height: 8px; border-radius: 50%; background: {{p.dot}}; box-shadow: 0 0 0 2px $panel"></span></sc-if></span></sc-for></span>
+<h1 style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">{{title}}</h1>
+<span style="font-size: 12px; color: $t4">{{status}}</span>
+<span style="flex: 1"></span>
+<sc-if value="{{hasViews}}" hint-placeholder-val="{{true}}"><span role="tablist" aria-label="What to show of this conversation" style="display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: $lift; border: 1px solid $hair">
+<sc-for list="{{views}}" as="v" hint-placeholder-count="2"><button class="tab" role="tab" aria-selected="{{v.on}}" onClick="{{v.set}}" style="height: 24px; padding: 0 10px; font-size: 13px">{{v.name}}<sc-if value="{{v.hasNum}}" hint-placeholder-val="{{false}}"><span class="num" style="font-weight: 400; color: $t4">{{v.num}}</span></sc-if></button></sc-for>
+</span></sc-if>
+<span style="position: relative; display: inline-flex">
+<button class="ic" aria-label="{{addLabel}}" data-tip="Add people" aria-haspopup="dialog" aria-expanded="{{addOpen}}" onClick="{{toggleAdd}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 20.5a6 6 0 100-12 6 6 0 000 12zM12.3 9.14a6 6 0 110 10.72M20 1.5v5M17.5 4h5"></path></svg></button>
+<sc-if value="{{addIsOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="dialog" aria-label="{{addLabel}}" style="position: absolute; right: 0; top: calc(100% + 6px); z-index: 12; width: 244px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top right">
+<sc-for list="{{addList}}" as="p" hint-placeholder-count="3"><button class="opt" role="menuitemcheckbox" aria-checked="{{p.on}}" onClick="{{p.pick}}" style="min-height: 34px; gap: 10px"><span aria-hidden="true" style="flex: none; width: 14px; height: 14px; box-sizing: border-box; border-radius: 4px; border: 1px solid {{p.line}}; background: {{p.fill}}; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="{{p.tick}}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}</span><span style="flex: 1; color: $t1">{{p.name}}</span></button></sc-for>
+<div style="margin-top: 4px; padding: 10px 4px 4px; border-top: 1px solid $frame">
+<div role="img" aria-label="{{circleLabel}}" style="display: flex; align-items: center; height: 26px; padding: 0 4px 0 10px"><sc-for list="{{circle}}" as="p" hint-placeholder-count="3"><span aria-hidden="true" style="flex: none; width: 26px; height: 26px; margin-left: -8px; box-sizing: border-box; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; border: 2px solid $raised; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}</span></sc-for><span style="flex: 1"></span><span class="num" style="font-size: 12px; color: $t4">{{circleCount}}</span></div>
+<button class="{{addCls}}" onClick="{{makeCircle}}" style="width: 100%; justify-content: center; margin-top: 10px">{{addWord}}</button>
+</div>
+</div></sc-if>
+</span>
+<sc-if value="{{canGroup}}" hint-placeholder-val="{{true}}"><span style="position: relative; display: inline-flex">
+<button class="ic" aria-label="{{groupLabel}}" data-tip="Add to a group" aria-haspopup="menu" aria-expanded="{{groupOpen}}" onClick="{{toggleGroup}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5h7.5a3 3 0 013 3v6a3 3 0 01-3 3H6a3 3 0 01-3-3v-6a3 3 0 013-3zM20 1.5v5M17.5 4h5"></path></svg></button>
+<sc-if value="{{groupIsOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="{{groupLabel}}" style="position: absolute; right: 0; top: calc(100% + 6px); z-index: 12; width: 244px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top right">
+<sc-for list="{{groupList}}" as="g" hint-placeholder-count="4"><button class="{{g.cls}}" role="menuitem" aria-haspopup="{{g.pops}}" aria-disabled="{{g.fixed}}" aria-label="{{g.label}}" onClick="{{g.pick}}" style="min-height: 34px; gap: 10px"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; box-sizing: border-box; border-radius: 6px; border: 1px solid $frame; background: {{g.tile}}; color: {{g.fg}}; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{g.mark}}</span><span class="cut" style="flex: 1; color: {{g.fg}}">{{g.name}}</span><sc-if value="{{g.hasTick}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-right: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><sc-if value="{{g.hasWord}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="flex: none; margin-right: 2px; font-size: 12px; color: $t4">Invited</span></sc-if></button></sc-for>
+</div></sc-if>
+</span></sc-if>
+<sc-if value="{{canCall}}" hint-placeholder-val="{{true}}"><button class="b line" onClick="{{call}}" style="padding: 0 10px 0 8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg>Call</button></sc-if>
+<sc-if value="{{rings}}" hint-placeholder-val="{{false}}"><button class="b line" onClick="{{answer}}" style="padding: 0 10px 0 8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg>Answer</button><button class="b line bad" onClick="{{decline}}">Decline</button></sc-if>
+<sc-if value="{{callLine}}" hint-placeholder-val="{{false}}"><button class="b" aria-label="{{callLineLabel}}" onClick="{{showCall}}" style="padding: 0 10px 0 8px; gap: 7px; font-size: 12px; font-weight: 400; color: $t4"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg><span>{{callLineWord}}<span class="mono">{{callLineClock}}</span></span></button></sc-if>
+</header>
+
+<sc-if value="{{callBig}}" hint-placeholder-val="{{false}}">
+<div role="group" aria-label="{{callLabel}}" style="flex: 1 1 0; min-height: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 20px 20px 0">
+<sc-if value="{{sharing}}" hint-placeholder-val="{{false}}">
+<div class="msgin" role="img" aria-label="{{shareLabel}}" style="position: relative; flex: 1 1 0; min-width: 0; aspect-ratio: 16 / 10; max-height: 100%; box-sizing: border-box; border: 1px solid $frame; border-radius: 10px; background: $ground; overflow: hidden">
+<sc-if value="{{shareLive}}" hint-placeholder-val="{{false}}"><video data-call="screen" muted aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: $ground"></video></sc-if>
+<sc-if value="{{shareDrawn}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="position: absolute; inset: 0; display: flex; flex-direction: column"><span style="flex: none; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-bottom: 1px solid $hair"><span style="width: 90px; height: 8px; border-radius: 2px; background: $frame"></span><span style="flex: 1"></span><span style="width: 44px; height: 8px; border-radius: 2px; background: $pick"></span><span style="width: 44px; height: 8px; border-radius: 2px; background: $pick"></span></span><span style="flex: 1; display: flex; gap: 18px; padding: 22px 26px 60px"><span style="flex: 1.5; display: flex; flex-direction: column; gap: 12px"><span style="height: 12px; width: 46%; border-radius: 2px; background: $strong"></span><span style="height: 34px; border-radius: 4px; border: 1px solid $frame"></span><span style="height: 34px; border-radius: 4px; border: 1px solid $frame"></span><span style="height: 34px; border-radius: 4px; border: 1px solid $frame"></span><span style="height: 8px; width: 70%; border-radius: 2px; background: $pick"></span><span style="height: 8px; width: 52%; border-radius: 2px; background: $pick"></span></span><span style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 6px; background: $pick"><span style="height: 10px; width: 60%; border-radius: 2px; background: $strong"></span><span style="height: 8px; border-radius: 2px; background: $frame"></span><span style="height: 8px; width: 80%; border-radius: 2px; background: $frame"></span><span style="flex: 1"></span><span style="height: 28px; border-radius: 4px; background: $strong"></span></span></span></span></sc-if>
+<span style="position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid $frame; background: $raised; font-size: 13px; color: $t1; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t3" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"></path></svg>{{shareName}}</span>
+</div>
+</sc-if>
+<div style="flex: {{tilesFlex}}; min-width: 0; max-height: 100%; display: flex; flex-direction: {{tilesDir}}; align-items: center; justify-content: center; gap: 12px">
+<sc-for list="{{tiles}}" as="p" hint-placeholder-count="2">
+<div role="img" aria-label="{{p.label}}" style="position: relative; flex: {{tileFlex}}; width: {{tileW}}; min-width: 0; aspect-ratio: 4 / 3; box-sizing: border-box; border: 1px solid $hair; border-radius: 10px; background: $ground; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{p.hasPic}}" hint-placeholder-val="{{false}}"><svg class="msgin" aria-hidden="true" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 9px"><rect width="120" height="90" fill="$lift"></rect><circle cx="60" cy="38" r="15" fill="$strong"></circle><path d="M27 90c0-17 14-27 33-27s33 10 33 27z" fill="$strong"></path></svg></sc-if>
+<sc-if value="{{p.hasVideo}}" hint-placeholder-val="{{false}}"><video class="msgin" data-call="{{p.video}}" muted aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 9px; object-fit: cover"></video></sc-if>
+<sc-if value="{{p.hasMark}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" class="{{p.cls}}" style="width: {{tileCircle}}; height: {{tileCircle}}; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; font-size: {{tileFont}}; font-weight: 600; display: flex; align-items: center; justify-content: center; transform: {{p.grow}}">{{p.mark}}</span></sc-if>
+<span aria-hidden="true" style="position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 6px; border: 1px solid $frame; background: $raised; font-size: 13px; color: $t1; white-space: nowrap">{{p.name}}<sc-if value="{{p.muted}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zM6 11a6 6 0 0012 0M12 17v4M4 4l16 16"></path></svg></sc-if><sc-if value="{{p.deaf}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v6H5a1 1 0 01-1-1zM20 14h-3v6h2a1 1 0 001-1zM4 4l16 16"></path></svg></sc-if></span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="flex: none; display: flex; align-items: center; gap: 6px; height: 76px; padding: 0 20px; white-space: nowrap">
+<span class="mono" style="flex: 0 0 120px; font-size: 12px; color: $t4">{{callClock}}</span>
+<span style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px">
+<sc-for list="{{callBtns}}" as="c" hint-placeholder-count="3"><button class="b line call tu" aria-pressed="{{c.on}}" aria-label="{{c.say}}" data-tip="{{c.tip}}" onClick="{{c.flip}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg>{{c.label}}</button></sc-for>
+<span style="position: relative; display: inline-flex">
+<button class="b line call tu" aria-pressed="{{shareOn}}" aria-haspopup="dialog" aria-expanded="{{pickOpenS}}" data-tip="{{shareTip}}" onClick="{{shareFlip}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"></path></svg>Share screen</button>
+<sc-if value="{{pickOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="dialog" aria-label="What to share" style="position: absolute; left: 50%; bottom: calc(100% + 10px); z-index: 12; width: 548px; margin-left: -274px; box-sizing: border-box; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: bottom center">
+<div style="padding: 4px 12px 14px">
+<sc-for list="{{shareGroups}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; height: 30px; font-size: 12px; font-weight: 500; color: $t4">{{g.name}}</div>
+<div role="radiogroup" aria-label="{{g.name}}" style="display: flex; gap: 8px">
+<sc-for list="{{g.tiles}}" as="t" hint-placeholder-count="4"><button class="shr" role="radio" aria-checked="{{t.on}}" aria-label="{{t.name}}" onClick="{{t.pick}}" style="flex: 0 0 125px; width: 125px"><span class="shrp" aria-hidden="true" style="display: flex; flex-direction: column; height: 76px; box-sizing: border-box; border: 1px solid {{t.line}}; border-radius: 6px; background: $ground; overflow: hidden; box-shadow: {{t.ring}}"><span style="flex: none; height: 9px; border-bottom: 1px solid $hair"></span><span style="flex: 1; display: flex; gap: 6px; padding: 7px"><span style="flex: 0 0 {{t.side}}; border-radius: 2px; background: $pick"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 5px"><sc-for list="{{t.bars}}" as="b" hint-placeholder-count="4"><span style="height: 5px; width: {{b.w}}; border-radius: 2px; background: {{b.bg}}"></span></sc-for></span></span></span><span class="shrn" style="display: block; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; text-align: center; font-size: 13px; color: {{t.fg}}">{{t.name}}</span></button></sc-for>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 14px; border-top: 1px solid $frame"><button role="switch" aria-checked="{{soundOn}}" aria-label="Share sound" onClick="{{flipSound}}" style="flex: none; width: 26px; height: 14px; border-radius: 7px; background: {{soundTrack}}; transition: background-color .12s ease"><span class="knob" aria-hidden="true" style="display: block; width: 10px; height: 10px; margin: 2px; border-radius: 50%; background: {{soundKnob}}; transform: {{soundAt}}"></span></button><span aria-hidden="true" style="flex: 1; color: $t2">Share sound</span><button class="b" onClick="{{cancelShare}}">Cancel</button><button class="b main" onClick="{{doShare}}" style="padding: 0 12px">Share</button></div>
+</div></sc-if>
+</span>
+<button class="b line bad" onClick="{{hangUp}}" style="margin-left: 6px">End</button>
+</span>
+<span style="flex: 0 0 120px; display: flex; justify-content: flex-end"><button class="ic tu" aria-label="Go back to the conversation" data-tip="Conversation" onClick="{{smallCall}}" style="color: $t3"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10h-6V4M14 10l7-7M4 14h6v6M10 14l-7 7"></path></svg></button></span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isTalk}}" hint-placeholder-val="{{true}}">
+<div class="scroll" style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 12px 8px 8px">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="5">
+<div class="{{m.cls}}" style="position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; padding: 7px 12px; border-radius: 8px">
+<span aria-hidden="true" style="width: 28px; height: 28px; margin-top: 2px; border-radius: 50%; background: {{m.bg}}; color: {{m.fg}}; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{m.mark}}</span>
+<div style="min-width: 0">
+<sc-if value="{{m.hasRe}}" hint-placeholder-val="{{false}}"><div class="cut" style="font-size: 12px; color: $t4"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 5px; vertical-align: -1px"><path d="M9 14l-4-4 4-4M5 10h9a5 5 0 015 5v3"></path></svg>{{m.re}}</div></sc-if>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-weight: 500; color: $t1">{{m.who}}</span><span class="mono" style="font-size: 11px; color: $t4">{{m.time}}</span></div>
+<sc-if value="{{m.hasText}}" hint-placeholder-val="{{true}}"><div style="max-width: 760px; font-size: 14px; line-height: 1.55; color: $t2; white-space: pre-wrap; text-wrap: pretty; overflow-wrap: anywhere"><sc-for list="{{m.parts}}" as="p" hint-placeholder-count="1"><sc-if value="{{p.isText}}" hint-placeholder-val="{{true}}"><span>{{p.text}}</span></sc-if><sc-if value="{{p.isLink}}" hint-placeholder-val="{{false}}"><a class="men" href="{{p.href}}" aria-label="{{p.label}}">{{p.text}}</a></sc-if></sc-for></div></sc-if>
+<sc-if value="{{m.hasFiles}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px"><sc-for list="{{m.files}}" as="f" hint-placeholder-count="1"><button class="card mono" aria-haspopup="dialog" aria-label="{{f.label}}" onClick="{{f.open}}" style="display: inline-flex; align-items: center; gap: 7px; height: 28px; box-sizing: border-box; padding: 0 10px 0 8px; border: 1px solid $hair; border-radius: 6px; background: $lift; font-size: 12px; color: $t2; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.sign}}"></path></svg>{{f.name}}</button></sc-for></div></sc-if>
+<sc-if value="{{m.hasCard}}" hint-placeholder-val="{{false}}"><div role="group" aria-label="{{m.cardLabel}}" style="display: flex; align-items: center; gap: 12px; width: 400px; max-width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 10px 10px 12px; border: 1px solid $hair; border-radius: 10px; background: $lift; white-space: nowrap">
+<span aria-hidden="true" style="flex: none; width: 32px; height: 32px; box-sizing: border-box; border-radius: 9px; border: 1px solid $frame; background: $pick; color: $t1; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{m.cardMark}}</span>
+<span style="flex: 1; min-width: 0; line-height: 1.35"><span class="cut" style="display: block; font-weight: 500; color: $t1">{{m.cardName}}</span><span style="display: flex; align-items: center; gap: 5px; font-size: 12px; color: $t4"><sc-if value="{{m.cardDone}}" hint-placeholder-val="{{false}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t3" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>{{m.cardNote}}</span></span>
+<sc-if value="{{m.canWithdraw}}" hint-placeholder-val="{{false}}"><button class="b line" onClick="{{m.withdraw}}">Withdraw</button></sc-if>
+<sc-if value="{{m.canJoin}}" hint-placeholder-val="{{false}}"><button class="b line" aria-haspopup="dialog" onClick="{{m.openJoin}}" style="color: $t1">Join group</button></sc-if>
+</div></sc-if>
+<sc-if value="{{m.hasLikes}}" hint-placeholder-val="{{false}}"><button aria-pressed="{{m.mine}}" aria-label="{{m.likeLabel}}" onClick="{{m.like}}" class="{{m.likeCls}}" style="height: 22px; margin-top: 5px; padding: 0 8px; gap: 5px; font-size: 12px">👍<span class="num">{{m.likes}}</span></button></sc-if>
+</div>
+<span class="onrow" style="position: absolute; right: 10px; top: -10px; display: inline-flex; padding: 2px; border: 1px solid $frame; border-radius: 8px; background: $raised">
+<button class="ic" aria-label="React with a thumb" data-tip="React" onClick="{{m.like}}" style="width: 26px; height: 24px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM8.5 14.5a4.5 4.5 0 007 0M9 9.5v.1M15 9.5v.1"></path></svg></button>
+<button class="ic" aria-label="Reply" data-tip="Reply" onClick="{{m.reply}}" style="width: 26px; height: 24px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-4-4 4-4M5 10h9a5 5 0 015 5v3"></path></svg></button>
+</span>
+</div>
+</sc-for>
+<sc-if value="{{typing}}" hint-placeholder-val="{{true}}"><div role="status" style="display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 12px 0 52px; font-size: 12px; color: $t3"><span class="dots" aria-hidden="true" style="display: inline-flex"><i></i><i></i><i></i></span>{{typingText}}</div></sc-if>
+</div>
+<div style="position: relative; flex: none; padding: 0 20px 16px">
+<sc-if value="{{atOpen}}" hint-placeholder-val="{{false}}"><div class="scroll" role="listbox" aria-label="Mention a person, a group or a task" style="position: absolute; left: 20px; bottom: calc(100% + 8px); z-index: 12; width: 348px; max-height: 480px; overflow-y: auto; box-sizing: border-box; padding: 4px 4px 6px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: bottom left">
+<sc-for list="{{atGroups}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; height: 26px; padding: 0 8px; font-size: 12px; font-weight: 500; color: $t4">{{g.name}}</div>
+<sc-for list="{{g.rows}}" as="k" hint-placeholder-count="4"><button class="opt" role="option" aria-selected="false" onClick="{{k.pick}}" style="min-height: 32px; gap: 10px"><sc-if value="{{k.isPerson}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{k.bg}}; color: {{k.fg}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{k.mark}}</span></sc-if><sc-if value="{{k.isGroup}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; box-sizing: border-box; border-radius: 6px; border: 1px solid $frame; background: $pick; color: $t1; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{k.mark}}</span></sc-if><sc-if value="{{k.isTask}}" hint-placeholder-val="{{false}}"><span class="mono" aria-hidden="true" style="flex: none; width: 20px; text-align: center; font-size: 13px; color: $t4">#</span></sc-if><span class="cut" style="flex: 1; color: $t1">{{k.name}}</span><span style="flex: none; font-size: 12px; color: $t4">{{k.note}}</span></button></sc-for>
+</sc-for>
+</div></sc-if>
+<sc-if value="{{hasRe}}" hint-placeholder-val="{{false}}"><div class="stepa" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 4px 0 12px; font-size: 13px; white-space: nowrap"><span style="flex: none; color: $t4">Reply to {{reWho}}</span><span class="cut" style="flex: 1; color: $t3">{{reText}}</span><button class="ic" aria-label="Stop replying" onClick="{{noRe}}" style="width: 24px; height: 24px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></sc-if>
+<div class="box" style="border: 1px solid $frame; border-radius: 10px; background: $lift">
+<sc-if value="{{hasChips}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 10px 0"><sc-for list="{{chips}}" as="c" hint-placeholder-count="1"><span class="chip msgin" style="height: 24px; padding: 0 3px 0 8px; border-radius: 6px; color: $t2"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.sign}}"></path></svg><span class="mono" style="font-size: 12px">{{c.name}}</span><button class="ic" aria-label="{{c.label}}" onClick="{{c.off}}" style="width: 18px; height: 18px; border-radius: 4px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span></sc-for></div></sc-if>
+<div style="display: flex; align-items: flex-end; gap: 4px; padding: 0 6px">
+<button class="ic tu" aria-label="Add a file" data-tip="Add a file" onClick="{{addFile}}" style="margin-bottom: 7px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<textarea class="scroll" rows="1" aria-label="{{boxLabel}}" placeholder="{{boxHint}}" autocomplete="off" value="{{draft}}" onChange="{{typeDraft}}" onKeyDown="{{boxKey}}" style="display: block; flex: 1 1 0; min-width: 0; height: {{boxH}}; box-sizing: content-box; margin: 0; padding: 10px 4px 11px; background: none; border: 0; outline: none; resize: none; overflow-y: {{boxFlow}}; font-size: 14px; line-height: 21px; color: $t1"></textarea>
+<span style="position: relative; display: inline-flex; margin-bottom: 7px">
+<button class="ic tu" aria-label="Emoji" data-tip="Emoji" aria-haspopup="menu" aria-expanded="{{emojiOpen}}" onClick="{{toggleEmoji}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM8.5 14.5a4.5 4.5 0 007 0M9 9.5v.1M15 9.5v.1"></path></svg></button>
+<sc-if value="{{emojiIsOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="Emoji" style="position: absolute; right: 0; bottom: calc(100% + 10px); z-index: 12; display: flex; gap: 2px; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: bottom right"><sc-for list="{{emojis}}" as="e" hint-placeholder-count="8"><button class="emo" role="menuitem" onClick="{{e.pick}}">{{e.e}}</button></sc-for></div></sc-if>
+</span>
+<sc-if value="{{canSend}}" hint-placeholder-val="{{false}}"><button class="b main pop" onClick="{{say}}" style="margin-bottom: 7px; padding: 0 12px; transform-origin: center right">Send</button></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isFiles}}" hint-placeholder-val="{{false}}">
+<div class="scroll" role="group" aria-label="Files of this conversation" style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 4px 0 24px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="3">
+<div class="dayline" style="padding: 0 20px">{{d.name}}</div>
+<sc-for list="{{d.files}}" as="f" hint-placeholder-count="2">
+<button class="row" aria-haspopup="dialog" aria-label="{{f.label}}" onClick="{{f.open}}" style="display: grid; grid-template-columns: 20px minmax(0, 1fr) 72px 60px; column-gap: 12px; align-items: center; width: 100%; height: 42px; box-sizing: border-box; padding: 0 20px; white-space: nowrap">
+<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: {{f.bg}}; color: {{f.fg}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{f.mark}}</span>
+<span class="mono cut" style="font-size: 13px; color: $t1">{{f.name}}</span>
+<span class="mono" style="text-align: right; font-size: 12px; color: $t4">{{f.size}}</span>
+<span class="mono" style="text-align: right; font-size: 12px; color: $t4">{{f.at}}</span>
+</button>
+</sc-for>
+</sc-for>
+</div>
+</sc-if>
+
+</main>
+<sc-if value="{{anyOpen}}" hint-placeholder-val="{{false}}"><button aria-label="Close" onClick="{{closeAll}}" style="position: absolute; inset: 0; z-index: 5; cursor: default"></button></sc-if>
+
+<sc-if value="{{askOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding-top: 250px">
+<button class="shade" aria-label="Close without inviting" onClick="{{closeAsk}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="dlg" role="alertdialog" aria-modal="true" aria-label="{{askTitle}}" style="position: relative; width: 400px; box-sizing: border-box; padding: 18px 18px 12px; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; box-sizing: border-box; border-radius: 7px; border: 1px solid $frame; background: {{askTile}}; color: $t1; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{askMark}}</span><span style="font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">{{askTitle}}</span></div>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 14px"><span style="flex: none; font-size: 12px; color: $t4">Role</span><span role="group" aria-label="Their role in the group" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{askRoles}}" as="r" hint-placeholder-count="4"><button class="tog" aria-pressed="{{r.on}}" data-tip="{{r.note}}" onClick="{{r.pick}}" style="padding: 0 10px">{{r.name}}</button></sc-for></span></div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px"><button class="b" onClick="{{closeAsk}}">Cancel</button><button class="b main" onClick="{{invite}}" style="padding: 0 12px">Invite</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{joinOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding-top: 170px">
+<button class="shade" aria-label="Close without joining" onClick="{{closeJoin}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="dlg" role="dialog" aria-modal="true" aria-label="{{joinLabel}}" style="position: relative; width: 560px; box-sizing: border-box; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<button class="ic" aria-label="Close" onClick="{{closeJoin}}" style="position: absolute; right: 10px; top: 10px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div style="display: flex; align-items: center; gap: 18px; padding: 26px 48px 24px 20px">
+<span aria-hidden="true" style="flex: none; width: 64px; height: 64px; box-sizing: border-box; border-radius: 16px; border: 1px solid $frame; background: {{joinTile}}; color: $t1; font-size: 27px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{joinMark}}</span>
+<span style="min-width: 0"><span style="display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; color: $t1">{{joinName}}</span><span style="display: block; margin-top: 3px; font-size: 14px; color: $t2; text-wrap: pretty">{{joinAbout}}</span></span>
+</div>
+<div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; padding: 12px 16px 12px 20px; border-top: 1px solid $frame">
+<span style="font-size: 12px; color: $t4">People</span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 16px"><sc-for list="{{joinPeople}}" as="p" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 7px; height: 26px; color: $t1; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}</span>{{p.name}}</span></sc-for></span>
+</div>
+<div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; padding: 12px 16px 12px 20px; border-top: 1px solid $frame">
+<span style="font-size: 12px; color: $t4">Models</span>
+<span style="display: flex; flex-wrap: wrap; gap: 4px 16px"><sc-for list="{{joinModels}}" as="a" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 7px; height: 26px; color: $t1; white-space: nowrap"><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{a.model}}" size="20" tip="false" hint-size="20px,20px"></dc-import></span>{{a.model}}</span></sc-for></span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 20px; border-top: 1px solid $frame"><span style="flex: 1; font-size: 12px; color: $t4">{{joinFrom}}</span><button class="b" onClick="{{closeJoin}}">Not now</button><button class="b main" onClick="{{doJoin}}" style="padding: 0 12px">Join</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{dropOpen}}" hint-placeholder-val="{{false}}"><div class="drop" role="status"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>Drop the file here</div></sc-if>
+
+<sc-if value="{{hasFile}}" hint-placeholder-val="{{false}}"><dc-import name="T3Viewer" file="{{fileName}}" size="{{fileSize}}" from="{{fileFrom}}" look="{{fileLook}}" text="{{fileText}}" src="{{fileSrc}}" on-close="{{closeFile}}" hint-size="100%,100%"></dc-import></sc-if>
+</div>
+@logic
+renderVals() {
+const pr = this.props || {};
+// The conversation with one person, or with a circle (people only, up to ten). Only they read it and no agent writes here.
+// It is drawn as the chat of a group is drawn: a picture, the name, the time, the text; React and Reply come up under the
+// pointer; a reply names what it answers; a thumb counts. Every message is an ordinary message. A person, a group or a task
+// can be mentioned in the text ("@Tim", "@Company", "#Checkout screen redesign") and stands there as a link; "@" in the box
+// opens the list to pick from. Nobody can send a card of a task, and nobody asks here to use the other one's agent.
+// The box grows with what is written (Enter sends, Shift+Enter makes a line, six lines, then it scrolls), "+" adds a file as
+// a chip, a file dragged over the screen shows the drop overlay, and Send shows only with a text or a file.
+// On top: Talk or Files, "Add people" (makes a circle, or adds to the circle) and "Add to a group". Adding to a group is an
+// invitation: pick the group, say yes to "Invite Lena to …?", and a card stands in this conversation ("Invitation sent",
+// Withdraw). The invited one sees the card with "Join group"; that opens what the group is (its sign, name, what it is for,
+// its people, its models) with "Not now" and "Join". Only Join puts him into the group.
+// A file opens in the one viewer (T3Viewer) and never leads to the Studio.
+// A call lives in the left side (T3Rail gets call and share), so it stays while he reads anything. This page shows it only
+// as the whole page (the pictures, who speaks with a white ring, microphone, camera, headset, share screen, End) or, when he
+// reads a conversation meanwhile, as one grey line in the head. Headset off switches the microphone off too and a second
+// press brings both back. "Share screen" first asks what to share.
+const pre = { files: { view: 'files' }, file: { view: 'files', file: 'layout-step-2.png' }, video: { file: 'checkout-walkthrough.mp4' }, mention: { draft: 'Can you ask @' }, lines: { draft: 'Three things for step two:\n1. The summary goes under the form on a narrow window.\n2. The delivery prices come from Tim’s list.' }, attached: { chips: [['step-2-narrow.png', '0.8 MB', 'phone']] }, drop: { drop: true }, add: { add: true, picked: ['ti'] }, circle: { conv: 'circle' }, togroup: { togroup: true }, toconfirm: { ask: 'clientB' }, invited: { said: [['er', '13:52', '', '', 0, [], 'clientB']] }, invite: { conv: 'ti' }, join: { conv: 'ti', join: true }, call: { call: 'ti' }, callbig: { call: 'ti', size: 'big' }, sharepick: { call: 'ti', size: 'big', sharepick: true }, callshare: { call: 'ti', size: 'big', screen: true } };
+const s = { conv: 'le', view: 'talk', call: '', size: 'page', mic: true, ear: true, cam: false, screen: false, sharepick: false, shareWhat: 'screen1', sound: false, add: false, picked: [], togroup: false, ask: '', join: false, joined: [], file: '', emoji: false, noAt: false, re: -1, liked: [], said: [], draft: '', chips: [], drop: false, ...(pre[pr.start] || {}), ...(this.state || {}) };
+const P = { er: ['Erich', 'Er', '$t1', '$ground'], le: ['Lena', 'LE', '#1f3d3a', '$t1'], ti: ['Tim', 'TI', '#3d321f', '$t1'], ma: ['Mara', 'MA', '#4a2330', '$t1'], jo: ['Jonas', 'JO', '#27314d', '$t1'] };
+const person = (id) => ({ name: P[id][0], mark: P[id][1], bg: P[id][2], fg: P[id][3] });
+const today = 'Friday 27 November';
+// groups: id, name, letter. The first four are his; the last is Tim's, to which Tim invites him
+const groupDefs = [['groupA', 'Client product A', 'A'], ['company', 'Company', 'C'], ['clientB', 'Client product B', 'B'], ['wavez', 'WaveZ', 'W'], ['partners', 'Delivery partners', 'D']];
+const groupOf = (id) => groupDefs.find((g) => g[0] === id) || null;
+const myGroups = ['groupA', 'company', 'clientB', 'wavez'];
+const inIt = { le: ['groupA', 'company'], ti: ['groupA', 'company', 'wavez'] };
+const about = { partners: ['Prices and pick-up times with the three carriers.', ['ti', 'ma', 'jo'], ['Fable 5.2', 'Opus 5.5', 'Sol 6.1', 'Gemini 3.1 Pro']] };
+const taskDefs = [['Checkout screen redesign', 'Client product A'], ['Delivery prices', 'Client product A'], ['Address form', 'Client product A']];
+// a conversation: its people, its messages (who, time, the text, a reply to, thumbs from the others, files, an invitation
+// to a group) and its files (name, who sent it, size, day, time, look, what a text or a table holds)
+const convs = {
+le: { people: ['le'], msgs: [
+['le', 'Thu 16:20', 'Here is the layout for step two.', '', 0, ['layout-step-2.png'], ''],
+['er', 'Thu 16:31', 'Got it. My lead builds from it tomorrow morning.', '', 1, [], ''],
+['le', '10:58', 'Can you look at #Checkout screen redesign before noon?', '', 0, [], ''],
+['er', '11:20', 'Looked at the delivery block in #Checkout screen redesign, it is fine now.', '', 0, [], ''],
+['le', '13:20', 'I recorded the checkout once through.', '', 0, ['checkout-walkthrough.mp4'], ''],
+['le', '13:40', 'Call in five minutes? I want to show you the narrow layout.', '', 0, [], '']
+], files: [
+['checkout-walkthrough.mp4', 'le', '8.6 MB', today, '13:20', '', ''],
+['layout-step-2.png', 'le', '1.4 MB', 'Thursday 26 November', '16:20', '', ''],
+['scope.md', 'er', '6 KB', 'Wednesday 25 November', '11:05', '', '# Scope ~  ~ Checkout screen redesign, step two. ~  ~ - The summary uses the delivery prices from Tim. ~ - On a narrow window the summary goes under the form. ~ - Not in it: payment, the account page.'],
+['checkout-step-1.png', 'er', '0.9 MB', 'Friday 20 November', '15:42', '', ''],
+['brand-colours.pdf', 'le', '3.2 MB', 'Friday 20 November', '09:30', '', '']
+] },
+ti: { people: ['ti'], msgs: [
+['ti', 'Thu 09:12', 'The delivery prices for the three zones.', '', 0, ['delivery-prices.csv'], ''],
+['er', 'Thu 09:30', 'Thanks. They go into the summary of #Checkout screen redesign.', '', 0, [], ''],
+['ti', '12:05', 'We sort out the carriers in a group of our own. Join us?', '', 0, [], 'partners']
+], files: [
+['delivery-prices.csv', 'ti', '2 KB', 'Thursday 26 November', '09:12', '', 'zone | up to kg | price ~ DE | 5 | 4.90 ~ DE | 20 | 7.90 ~ EU | 5 | 9.90 ~ EU | 20 | 16.90 ~ World | 5 | 19.90']
+] },
+circle: { people: ['le', 'ti'], msgs: [
+['le', '09:40', 'Morning. The narrow layout is ready, who builds it today?', '', 0, ['narrow-layout.png'], ''],
+['ti', '09:44', 'Me, after the delivery prices.', '', 0, [], ''],
+['er', '09:51', 'Good. I look at both at four.', '', 2, [], ''],
+['le', '12:15', '@Tim can you send the pick-up times before that?', '', 0, [], ''],
+['ti', '12:21', 'In ten minutes.', 'Lena: @Tim can you send the pick-up times before that?', 0, [], '']
+], files: [
+['narrow-layout.png', 'le', '0.8 MB', today, '09:40', 'phone', '']
+] }
+};
+const cv = convs[s.conv] || convs.le;
+const one = cv.people.length === 1;
+const other = cv.people[0];
+const inCall = !!P[s.call] && s.call !== 'er';
+const big = inCall && s.size === 'big';
+const railIds = { le: 'lena', ti: 'tim', circle: 'circle' };
+// what can be mentioned: the word as it stands in a text, where it leads, what it is
+const marks = ['le', 'ti', 'ma', 'jo'].map((id) => ['@' + P[id][0], id === 'ti' ? 'PopT3PersonInvite.dc.html' : 'T3Person.dc.html', 'person'])
+.concat(myGroups.map((id) => ['@' + groupOf(id)[1], 'T3Group.dc.html', 'group']))
+.concat(taskDefs.map((t) => ['#' + t[0], 'T3Work.dc.html', 'task']));
+const partsOf = (text) => {
+const out = []; let rest = String(text || '');
+while (rest) {
+let at = -1; let hit = null;
+marks.forEach((m) => { const i = rest.indexOf(m[0]); if (i >= 0 && (at < 0 || i < at || (i === at && m[0].length > hit[0].length))) { at = i; hit = m; } });
+if (!hit) { out.push({ isText: true, isLink: false, text: rest, href: '', label: '' }); break; }
+if (at > 0) out.push({ isText: true, isLink: false, text: rest.slice(0, at), href: '', label: '' });
+out.push({ isText: false, isLink: true, text: hit[0], href: hit[1], label: 'Open the ' + hit[2] + ' ' + hit[0].slice(1) });
+rest = rest.slice(at + hit[0].length);
+}
+return out;
+};
+// files he can add in this drawing (a press on "+" takes the next one): name, size, look, what a table holds
+const pool = [['step-2-narrow.png', '0.8 MB', 'phone', ''], ['summary-under-form.png', '1.1 MB', '', ''], ['pickup-times.csv', '2 KB', '', 'carrier | pick-up | last order ~ North Parcel | 16:00 | 15:00 ~ City Courier | 15:30 | 14:30 ~ Blue Freight | 17:00 | 16:00']];
+const signOf = (name) => { const end = String(name).split('.').pop().toLowerCase(); return ['png', 'jpg', 'jpeg', 'webp', 'gif'].includes(end) ? 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4' : ['mp4', 'webm', 'mov'].includes(end) ? 'M4 6h12v12H4zM16 10l4-2v8l-4-2' : 'M7 3h7l4 4v14H7zM14 3v4h4'; };
+const fileOf = (f) => (typeof f === 'string' ? (cv.files.find((x) => x[0] === f) || [f, 'er', '', today, 'now', '', '']) : [f[0], 'er', f[1] || '', today, 'now', f[2] || '', (pool.find((x) => x[0] === f[0]) || [0, 0, 0, ''])[3]]);
+const chat = cv.msgs.concat(s.said);
+const sentFiles = s.said.reduce((all, m) => m[5].map(fileOf).concat(all), []);
+const allFiles = sentFiles.concat(cv.files);
+const closePops = { add: false, togroup: false, emoji: false, noAt: true };
+const openFile = (name) => () => this.setState({ file: name, ...closePops });
+const plain = (m) => (m[2] ? m[2] : m[6] && groupOf(m[6]) ? 'Invitation to ' + groupOf(m[6])[1] : m[5].length ? (typeof m[5][0] === 'string' ? m[5][0] : m[5][0][0]) : '');
+const msgs = chat.map((m, i) => {
+const mine = s.liked.includes(i);
+const likes = m[4] + (mine ? 1 : 0);
+const g = m[6] ? groupOf(m[6]) : null;
+const sent = !!g && m[0] === 'er';
+const isIn = !!g && !sent && s.joined.includes(g[0]);
+return { ...person(m[0]), who: P[m[0]][0], time: m[1], cls: i >= cv.msgs.length ? 'msg msgin' : 'msg', parts: partsOf(m[2]), hasText: String(m[2]).length > 0, hasRe: !!m[3], re: m[3],
+hasFiles: m[5].length > 0, files: m[5].map(fileOf).map((f) => ({ name: f[0], sign: signOf(f[0]), label: 'Open ' + f[0], open: openFile(f[0]) })),
+hasCard: !!g, cardName: g ? g[1] : '', cardMark: g ? g[2] : '', cardNote: sent ? 'Invitation sent' : isIn ? 'Joined' : 'Invitation', cardDone: isIn,
+cardLabel: g ? (sent ? 'Your invitation to ' + g[1] : 'Invitation to ' + g[1] + ' from ' + P[m[0]][0]) : '',
+canWithdraw: sent, withdraw: () => this.setState({ said: s.said.filter((x) => x !== m), re: -1 }),
+canJoin: !!g && !sent && !isIn, openJoin: () => this.setState({ join: true, ...closePops }),
+hasLikes: likes > 0, likes: String(likes), mine: mine ? 'true' : 'false', likeCls: m[4] === 0 ? 'tog msgin' : 'tog', likeLabel: likes + ' thumbs' + (mine ? ', one is yours' : ''),
+like: () => this.setState({ liked: mine ? s.liked.filter((x) => x !== i) : s.liked.concat(i) }),
+reply: () => this.setState({ re: i }) };
+});
+const reMsg = s.re >= 0 && chat[s.re] ? chat[s.re] : null;
+const days = allFiles.reduce((all, f) => {
+const row = { ...person(f[1]), name: f[0], size: f[2], at: f[4], label: f[0] + ', ' + f[2] + ', from ' + P[f[1]][0] + ', ' + f[3] + ' ' + f[4], open: openFile(f[0]) };
+const last = all[all.length - 1];
+if (last && last.name === f[3]) last.files.push(row); else all.push({ name: f[3], files: [row] });
+return all;
+}, []);
+const vf = allFiles.find((f) => f[0] === s.file);
+// the box
+const draft = String(s.draft || '');
+const lineCount = draft.split('\n').reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 140)), 0);
+const nextFile = pool.find((f) => !s.chips.some((c) => c[0] === f[0]));
+const reLine = reMsg ? P[reMsg[0]][0] + ': ' + plain(reMsg) : '';
+const say = () => { const text = draft.trim(); if (text || s.chips.length) this.setState({ said: s.said.concat([['er', 'now', text, reLine, 0, s.chips, '']]), draft: '', chips: [], re: -1, noAt: false }); };
+// "@" and what follows it at the end of the text
+const atM = s.noAt ? null : draft.match(/@([^\s@]*)$/);
+const atQ = atM ? atM[1].toLowerCase() : '';
+const fits = (name) => !atQ || String(name).toLowerCase().split(' ').some((w) => w.indexOf(atQ) === 0);
+const putAt = (word) => () => this.setState({ draft: draft.replace(/@([^\s@]*)$/, word + ' '), noAt: false });
+const atRow = (kind, name, note, more) => ({ name, note, isPerson: kind === 'person', isGroup: kind === 'group', isTask: kind === 'task', mark: '', bg: 'transparent', fg: '$t1', pick: putAt((kind === 'task' ? '#' : '@') + name), ...(more || {}) });
+const atGroups = !atM ? [] : [
+{ name: 'People', rows: ['le', 'ti', 'ma', 'jo'].filter((id) => fits(P[id][0])).map((id) => atRow('person', P[id][0], '', person(id))) },
+{ name: 'Groups', rows: myGroups.map(groupOf).filter((g) => fits(g[1])).map((g) => atRow('group', g[1], '', { mark: g[2] })) },
+{ name: 'Tasks', rows: taskDefs.filter((t) => fits(t[0])).map((t) => atRow('task', t[0], t[1])) }
+].filter((g) => g.rows.length > 0);
+const isTalk = s.view === 'talk' && !big;
+const atOpen = isTalk && atGroups.length > 0;
+// adding people and inviting to a group
+const headIds = big ? [s.call] : cv.people;
+const canAdd = ['le', 'ti', 'ma', 'jo'].filter((id) => !headIds.includes(id));
+const picked = s.picked.filter((id) => canAdd.includes(id));
+const inCircle = ['er'].concat(headIds, picked);
+const askG = one && s.ask ? groupOf(s.ask) : null;
+const theirCard = chat.find((m) => m[6] && m[0] !== 'er' && groupOf(m[6]));
+const joinG = theirCard ? groupOf(theirCard[6]) : null;
+const joinOpen = !!s.join && !!joinG && !s.joined.includes(joinG[0]);
+const joinInfo = joinG && about[joinG[0]] ? about[joinG[0]] : ['', [], []];
+// the call
+const callName = inCall ? P[s.call][0] : '';
+const sharing = big && !!s.screen;
+const pickOpen = big && !sharing && !!s.sharepick;
+const slash = ' M4 4l16 16';
+const callBtn = (key, label, d, on, tipOn, tipOff, flip) => ({ label, d: d + (on ? '' : slash), on: on ? 'true' : 'false', tip: on ? tipOn : tipOff, say: label + (on ? ', on' : ', off'), flip });
+// what can be shared: id, name, a screen or a window, how wide its side part is, its lines
+const shareDefs = [
+['screen1', 'Screen 1', 'Screens', '38%', [['70%', '$strong'], ['100%', '$frame'], ['84%', '$frame'], ['56%', '$frame']]],
+['screen2', 'Screen 2', 'Screens', '0px', [['40%', '$strong'], ['100%', '$pick'], ['100%', '$pick'], ['62%', '$pick']]],
+['branchy', 'Branchy', 'Windows', '24%', [['50%', '$strong'], ['100%', '$frame'], ['90%', '$frame'], ['70%', '$frame']]],
+['edge', 'Edge', 'Windows', '0px', [['100%', '$pick'], ['46%', '$strong'], ['80%', '$frame'], ['64%', '$frame']]],
+['blender', 'Blender', 'Windows', '62%', [['100%', '$frame'], ['100%', '$frame'], ['100%', '$frame'], ['60%', '$frame']]],
+['explorer', 'Explorer', 'Windows', '30%', [['100%', '$frame'], ['100%', '$frame'], ['100%', '$frame'], ['100%', '$frame']]]
+];
+const shareTile = (d) => { const on = s.shareWhat === d[0]; return { name: d[1], on: on ? 'true' : 'false', line: on ? '$t1' : '$frame', ring: on ? '0 0 0 1px $t1' : 'none', fg: on ? '$t1' : '$t3', side: d[3], bars: d[4].map((b) => ({ w: b[0], bg: b[1] })), pick: () => this.setState({ shareWhat: d[0] }) }; };
+const shared = shareDefs.find((d) => d[0] === s.shareWhat) || shareDefs[0];
+const names = cv.people.map((id) => P[id][0]).join(', ');
+return {
+railCur: big ? railIds[s.call] : railIds[s.conv] || 'lena', railCall: inCall ? railIds[s.call] : '', railShare: inCall && s.screen ? 'true' : '',
+heads: headIds.map((id, i) => ({ ...person(id), ml: i ? '-4px' : '0', ring: headIds.length > 1 ? '0 0 0 2px $panel' : 'none' })),
+title: big ? callName : names,
+status: big ? 'In a call with you' : !one ? 'Circle' : inCall && s.call === other ? 'In a call with you' : 'Online',
+hasViews: !big,
+views: [['talk', 'Talk'], ['files', 'Files']].map((v) => ({ name: v[1], on: s.view === v[0] ? 'true' : 'false', set: () => this.setState({ view: v[0], ...closePops }), hasNum: v[0] === 'files', num: String(allFiles.length) })),
+isTalk, isFiles: s.view === 'files' && !big,
+canCall: !inCall && one, call: () => this.setState({ call: other, size: 'big', ...closePops }),
+rings: false, answer: () => {}, decline: () => {}, callLineWord: 'In a call · ', callLineClock: '12:40', callClock: '12:40', shareDrawn: true, shareLive: false,
+callLine: inCall && !big, callLineLabel: 'In a call with ' + callName + ', 12:40. Show the call', showCall: () => this.setState({ size: 'big', ...closePops }),
+hangUp: () => this.setState({ call: '', screen: false, sharepick: false, size: 'page' }),
+callBig: big, callLabel: 'In a call with ' + callName, smallCall: () => this.setState({ size: 'page', sharepick: false }),
+callBtns: [
+callBtn('mic', 'Microphone', 'M12 15a3 3 0 003-3V6a3 3 0 00-6 0v6a3 3 0 003 3zM6 11a6 6 0 0012 0M12 17v4', !!s.mic, 'Mute', 'Unmute', () => this.setState({ mic: !s.mic })),
+callBtn('cam', 'Camera', 'M4 6.5h10a1.5 1.5 0 011.5 1.5v8a1.5 1.5 0 01-1.5 1.5H4A1.5 1.5 0 012.5 16V8A1.5 1.5 0 014 6.5zM15.5 10.5l6-3v9l-6-3', !!s.cam, 'Camera off', 'Camera on', () => this.setState({ cam: !s.cam })),
+callBtn('ear', 'Headset', 'M4 14v-2a8 8 0 0116 0v2M4 14h3v6H5a1 1 0 01-1-1zM20 14h-3v6h2a1 1 0 001-1z', !!s.ear, 'Sound and microphone off', 'Sound and microphone on', () => this.setState(s.ear ? { ear: false, mic: false } : { ear: true, mic: true }))
+],
+shareOn: sharing ? 'true' : 'false', shareTip: sharing ? 'Stop sharing' : 'Pick a screen or a window', pickOpen, pickOpenS: pickOpen ? 'true' : 'false',
+shareFlip: () => this.setState(s.screen ? { screen: false, sharepick: false } : { sharepick: !s.sharepick }),
+shareGroups: ['Screens', 'Windows'].map((name) => ({ name, tiles: shareDefs.filter((d) => d[2] === name).map(shareTile) })),
+soundOn: s.sound ? 'true' : 'false', soundTrack: s.sound ? '$t1' : '$strong', soundKnob: s.sound ? '$ground' : '$t2', soundAt: s.sound ? 'translateX(12px)' : 'translateX(0)', flipSound: () => this.setState({ sound: !s.sound }),
+cancelShare: () => this.setState({ sharepick: false }), doShare: () => this.setState({ sharepick: false, screen: true }),
+sharing, shareName: shared[1], shareLabel: shared[1] + ', shared with ' + callName,
+tilesFlex: sharing ? '0 0 264px' : '1 1 0', tilesDir: sharing ? 'column' : 'row', tileFlex: sharing ? '0 0 auto' : '1 1 0', tileW: sharing ? '100%' : 'auto', tileCircle: sharing ? '64px' : '112px', tileFont: sharing ? '21px' : '36px',
+tiles: !inCall ? [] : [
+{ ...person(s.call), name: callName, label: callName + ', speaking', muted: false, deaf: false, hasPic: false, hasVideo: false, video: '', hasMark: true, cls: 'grow speak', grow: 'scale(1.07)' },
+{ ...person('er'), name: 'You', label: 'You' + (s.mic ? '' : ', microphone off') + (s.ear ? '' : ', sound off') + (s.cam ? ', camera on' : ''), muted: !s.mic, deaf: !s.ear, hasPic: !!s.cam, hasVideo: false, video: '', hasMark: !s.cam, cls: 'grow', grow: 'none' }
+],
+addLabel: headIds.length === 1 ? 'Add people: make a circle' : 'Add people to the circle', addWord: headIds.length === 1 ? 'Create circle' : 'Add to circle',
+addOpen: s.add ? 'true' : 'false', addIsOpen: !!s.add, toggleAdd: () => this.setState({ ...closePops, add: !s.add }),
+addList: canAdd.map((id) => { const on = picked.includes(id); return { ...person(id), on: on ? 'true' : 'false', line: on ? '$t1' : '$strong', fill: on ? '$t1' : 'transparent', tick: on ? '$ground' : 'transparent', pick: () => this.setState({ picked: on ? picked.filter((x) => x !== id) : picked.concat(id) }) }; }),
+circle: inCircle.map(person), circleCount: inCircle.length + ' of 10', circleLabel: 'A circle of ' + inCircle.map((id) => P[id][0]).join(', ') + '. ' + inCircle.length + ' of 10 people',
+addCls: picked.length ? 'b main' : 'b line off',
+makeCircle: () => { if (picked.length) this.setState({ add: false, picked: [] }); },
+canGroup: one && !big, groupLabel: 'Add ' + P[other][0] + ' to a group',
+groupOpen: s.togroup ? 'true' : 'false', groupIsOpen: !!s.togroup && one && !big, toggleGroup: () => this.setState({ ...closePops, togroup: !s.togroup }),
+groupList: myGroups.map(groupOf).map((g) => { const isIn = (inIt[other] || []).includes(g[0]); const asked = s.said.some((m) => m[6] === g[0]); const fixed = isIn || asked; return { name: g[1], mark: g[2], tile: '$pick', cls: fixed ? 'opt in' : 'opt', fixed: fixed ? 'true' : 'false', pops: fixed ? 'false' : 'dialog', fg: fixed ? '$t4' : '$t1', hasTick: isIn, hasWord: asked && !isIn,
+label: isIn ? g[1] + ', ' + P[other][0] + ' is in it' : asked ? g[1] + ', ' + P[other][0] + ' is invited' : 'Invite ' + P[other][0] + ' to ' + g[1],
+pick: () => { if (!fixed) this.setState({ ...closePops, ask: g[0] }); } }; }),
+askOpen: !!askG, askTitle: askG ? 'Invite ' + P[other][0] + ' to ' + askG[1] + '?' : '', askMark: askG ? askG[2] : '', askTile: '$pick', closeAsk: () => this.setState({ ask: '' }),
+askRoles: ['Admin', 'Manager', 'Contributor', 'Viewer'].map((r) => ({ name: r, note: '', on: r === 'Contributor' ? 'true' : 'false', pick: () => {} })),
+invite: () => { if (askG) this.setState({ ask: '', view: 'talk', said: s.said.concat([['er', 'now', '', '', 0, [], askG[0]]]) }); },
+joinOpen, joinLabel: joinG ? 'Join ' + joinG[1] : '', joinName: joinG ? joinG[1] : '', joinMark: joinG ? joinG[2] : '', joinTile: '$pick', joinAbout: joinInfo[0],
+joinPeople: joinOpen ? joinInfo[1].map(person) : [], joinModels: joinOpen ? joinInfo[2].map((model) => ({ model })) : [], joinFrom: theirCard ? 'Invited by ' + P[theirCard[0]][0] : '',
+closeJoin: () => this.setState({ join: false }), doJoin: () => { if (joinG) this.setState({ join: false, joined: s.joined.includes(joinG[0]) ? s.joined : s.joined.concat(joinG[0]) }); },
+msgs, typing: s.conv === 'le' && s.call !== 'le', typingText: P[other][0] + ' is writing',
+hasRe: !!reMsg, reWho: reMsg ? P[reMsg[0]][0] : '', reText: reMsg ? plain(reMsg) : '', noRe: () => this.setState({ re: -1 }),
+emojiOpen: s.emoji ? 'true' : 'false', emojiIsOpen: !!s.emoji, toggleEmoji: () => this.setState({ ...closePops, emoji: !s.emoji }),
+emojis: ['👍', '🎉', '😄', '🙏', '👀', '🔥', '✅', '❤️'].map((e) => ({ e, pick: () => this.setState({ draft: draft + e, emoji: false }) })),
+boxLabel: one ? 'Message to ' + P[other][0] : 'Message to the circle', boxHint: one ? 'Message ' + P[other][0] + '…' : 'Message the circle…',
+draft, typeDraft: (e) => this.setState({ draft: String(e && e.target ? e.target.value : ''), noAt: false }),
+boxH: Math.min(6, lineCount) * 21 + 'px', boxFlow: lineCount > 6 ? 'auto' : 'hidden',
+boxKey: (e) => {
+if (!e) return;
+if (e.key === 'Escape' && atOpen) this.setState({ noAt: true });
+if (e.key === 'Enter' && !e.shiftKey) { if (e.preventDefault) e.preventDefault(); if (atOpen) atGroups[0].rows[0].pick(); else say(); }
+},
+atOpen, atGroups,
+hasChips: s.chips.length > 0, chips: s.chips.map((c) => ({ name: c[0], sign: signOf(c[0]), label: 'Take ' + c[0] + ' off', off: () => this.setState({ chips: s.chips.filter((x) => x[0] !== c[0]) }) })),
+addFile: () => { if (nextFile) this.setState({ chips: s.chips.concat([nextFile.slice(0, 3)]) }); },
+canSend: draft.trim().length > 0 || s.chips.length > 0, say,
+dropOpen: !!s.drop && !big,
+dragOver: (e) => { const types = e && e.dataTransfer && e.dataTransfer.types; if (types && types.length && Array.prototype.indexOf.call(types, 'Files') < 0) return; if (e && e.preventDefault) e.preventDefault(); if (!s.drop && !big) this.setState({ drop: true }); },
+dragLeave: (e) => { const box = e && e.currentTarget; const to = e && e.relatedTarget; if (!to || !box || !box.contains || !box.contains(to)) this.setState({ drop: false }); },
+dropFile: (e) => {
+if (e && e.preventDefault) e.preventDefault();
+const f = e && e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+const add = f && f.name ? [String(f.name), f.size ? Math.max(1, Math.round(f.size / 1024)) + ' KB' : '', ''] : nextFile ? nextFile.slice(0, 3) : null;
+if (big) { this.setState({ drop: false }); return; }
+this.setState({ drop: false, view: 'talk', chips: add && !s.chips.some((c) => c[0] === add[0]) ? s.chips.concat([add]) : s.chips });
+},
+anyOpen: !!s.add || (!!s.togroup && one && !big) || !!s.emoji || atOpen || pickOpen, closeAll: () => this.setState({ ...closePops, sharepick: false }),
+days,
+hasFile: !!vf, fileName: vf ? vf[0] : '', fileSize: vf ? vf[2] : '', fileFrom: vf ? (vf[1] === 'er' ? 'You' : P[vf[1]][0]) : '', fileLook: vf ? vf[5] : '', fileText: vf ? vf[6] : '', fileSrc: '', closeFile: () => this.setState({ file: '' })
+};
+}

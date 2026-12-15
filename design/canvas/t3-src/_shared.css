@@ -1,0 +1,136 @@
+body{margin:0;background:$ground}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;letter-spacing:inherit}
+input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+::placeholder{color:$t4;opacity:1}
+:focus-visible{outline:2px solid $t1;outline-offset:2px}
+.b{display:inline-flex;align-items:center;gap:6px;height:28px;box-sizing:border-box;padding:0 10px;border-radius:6px;color:$t3;font-weight:500;white-space:nowrap;transition:background-color .12s ease,color .12s ease,border-color .12s ease,transform .16s $out}
+.b:active{transform:scale(.97)}
+.b.line{border:1px solid $frame;color:$t2}
+.b.main{background:$t1;color:$ground}
+.b.bad{color:#f27f7f}
+.ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border-radius:6px;color:$t4;transition:background-color .12s ease,color .12s ease,transform .16s $out}
+.ic:active{transform:scale(.94)}
+.row{transition:background-color .12s ease}
+.tab{display:inline-flex;align-items:center;gap:6px;height:28px;box-sizing:border-box;padding:0 10px;border-radius:6px;color:$t3;font-weight:500;white-space:nowrap;transition:background-color .12s ease,color .12s ease,transform .16s $out}
+.tab:active{transform:scale(.97)}
+.tab[aria-selected="true"],.tab[aria-pressed="true"]{background:$pick;color:$t1}
+.opt{display:flex;align-items:center;gap:8px;width:100%;min-height:30px;box-sizing:border-box;padding:0 8px;border-radius:6px;color:$t2;white-space:nowrap;transition:background-color .1s ease,color .1s ease,transform .16s $out}
+.card{transition:border-color .12s ease,background-color .12s ease,transform .16s $out}
+.card:active{transform:scale(.99)}
+@media (hover:hover) and (pointer:fine){
+.b:hover{background:$pick;color:$t1}
+.b.line:hover{border-color:$strong}
+.b.main:hover{background:$t2;color:$ground}
+.b.bad:hover{background:$rtint;color:#f27f7f}
+.ic:hover{background:$pick;color:$t1}
+.row:hover{background:$pick}
+.tab:hover{color:$t1}
+.opt:hover{background:$pick;color:$t1}
+.card:hover{border-color:$strong}
+.onrow{opacity:0;transition:opacity .12s ease}
+.row:hover .onrow,.onrow:focus-visible,.onrow[aria-pressed="true"]{opacity:1}
+[data-tip]:hover::after{opacity:1;transform:translateX(-50%) scale(1);transition-delay:.4s}
+[data-tip].tr:hover::after{transform:translateY(-50%) scale(1)}
+:root[data-tipwarm] [data-tip]:hover::after{transition-delay:0s;transition-duration:0s}
+}
+.mono{font-family:$mono;font-variant-numeric:tabular-nums;letter-spacing:0}
+.num{font-variant-numeric:tabular-nums}
+.cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scroll{scrollbar-width:thin;scrollbar-color:$frame transparent;overscroll-behavior:contain}
+.scroll::-webkit-scrollbar{width:8px}
+.scroll::-webkit-scrollbar-thumb{background:$frame;border-radius:4px}
+.scroll::-webkit-scrollbar-track{background:transparent}
+.badge{display:inline-flex;align-items:center;gap:4px;flex:none;height:18px;box-sizing:border-box;padding:0 6px;border-radius:4px;font-size:12px;font-weight:500;line-height:1;white-space:nowrap}
+.badge.ask{background:$rtint;color:#f27f7f}
+.badge.soft{background:$pick;color:$t3}
+.count{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:16px;height:16px;box-sizing:border-box;padding:0 4px;border-radius:8px;background:$strong;color:$t1;font-size:11px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:6px;flex:none;height:20px;box-sizing:border-box;padding:0 7px;border-radius:10px;border:1px solid $frame;color:$t3;font-size:12px;white-space:nowrap}
+.pop{animation:t3pop .2s $out both}
+.dlg{animation:t3dlg .25s $out both}
+.shade{animation:t3shade .25s ease both}
+@keyframes t3pop{from{opacity:0;transform:scale(.95)}}
+@keyframes t3dlg{from{opacity:0;transform:scale(.98)}}
+@keyframes t3shade{from{opacity:0}}
+.pop.out{animation:t3popout .15s $out both}
+.dlg.out{animation:t3dlgout .15s $out both}
+.shade.out{animation:t3shadeout .15s ease both}
+@keyframes t3popout{to{opacity:0;transform:scale(.97)}}
+@keyframes t3dlgout{to{opacity:0;transform:scale(.99)}}
+@keyframes t3shadeout{to{opacity:0}}
+.stepa{animation:t3stepa .2s $out both}
+.stepb{animation:t3stepb .2s $out both}
+@keyframes t3stepa{from{opacity:0;transform:translateY(4px)}}
+@keyframes t3stepb{from{opacity:0;transform:translateY(4px)}}
+.dots i{display:inline-block;width:3px;height:3px;margin-right:2px;border-radius:50%;background:currentColor;animation:t3dot 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.14s}
+.dots i:nth-child(3){animation-delay:.28s}
+@keyframes t3dot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+[data-tip]{position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%) scale(.97);transform-origin:top center;padding:3px 7px;border-radius:5px;background:#26272c;border:1px solid $strong;color:$t1;font:500 12px/1.4 $font;letter-spacing:0;white-space:nowrap;opacity:0;pointer-events:none;z-index:60;transition:opacity .125s $out,transform .125s $out}
+[data-tip].tr::after{left:calc(100% + 8px);top:50%;transform:translateY(-50%) scale(.97);transform-origin:left center}
+[data-tip].tu::after{top:auto;bottom:calc(100% + 6px);transform-origin:bottom center}
+@media (prefers-reduced-motion:reduce){
+.pop,.dlg{animation-name:t3shade}
+.pop.out,.dlg.out{animation-name:t3shadeout}
+.stepa,.stepb{animation:none}
+.b:active,.ic:active,.tab:active,.card:active{transform:none}
+}
+.stepa,.stepb{animation-duration:.24s}
+@keyframes t3stepa{from{opacity:0;transform:translateY(8px)}}
+@keyframes t3stepb{from{opacity:0;transform:translateY(8px)}}
+.gonea,.goneb{position:absolute;left:0;top:0;right:0;pointer-events:none;animation:t3gonea .15s $out both}
+.goneb{animation-name:t3goneb}
+@keyframes t3gonea{from{opacity:.9}to{opacity:0;transform:translateY(-8px)}}
+@keyframes t3goneb{from{opacity:.9}to{opacity:0;transform:translateY(-8px)}}
+.msgin{animation:t3msgin .28s $out both}
+@keyframes t3msgin{from{opacity:0;transform:translateY(10px)}}
+.shine{background:linear-gradient(90deg,$t3 0%,$t3 38%,$t1 50%,$t3 62%,$t3 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:t3shine 2.4s linear infinite}
+@keyframes t3shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.dayline{display:flex;align-items:center;gap:14px;height:36px;font-size:12px;font-weight:500;color:$t4;white-space:nowrap}
+.dayline::before,.dayline::after{content:"";flex:1;height:1px;background:$hair}
+.reel{display:inline-block;height:1.5em;line-height:1.5em;overflow:hidden;vertical-align:bottom}
+.reel>span{display:block;white-space:pre;transition:transform .45s $out}
+@media (prefers-reduced-motion:reduce){
+.msgin{animation-name:t3shade}
+.gonea,.goneb{animation:none;opacity:0}
+.shine{animation:none;background:none;color:$t2}
+.reel>span{transition:none}
+}
+[data-tip].tl::after{left:auto;right:0;transform:scale(.97);transform-origin:top right}
+[data-tip].tu.tl::after{transform-origin:bottom right}
+@media (hover:hover) and (pointer:fine){[data-tip].tl:hover::after{transform:scale(1)}}
+.drop{position:absolute;inset:8px;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1.5px dashed $strong;border-radius:10px;background:rgba(8,9,10,.88);color:$t1;font-size:14px;font-weight:500;pointer-events:none;animation:t3shade .16s ease both}
+.shakea{animation:t3shakea .34s $out both}
+.shakeb{animation:t3shakeb .34s $out both}
+@keyframes t3shakea{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes t3shakeb{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.warn{font-size:12px;font-weight:500;color:#f27f7f;animation:t3shade .16s ease both}
+.spin{animation:t3spin .8s linear infinite}
+@keyframes t3spin{to{transform:rotate(360deg)}}
+.goaway{animation:t3goaway .5s $out both}
+@keyframes t3goaway{to{opacity:0;transform:translateX(18px)}}
+.speak{animation:t3speak 1.3s ease-in-out infinite}
+@keyframes t3speak{0%,100%{box-shadow:0 0 0 2px $ground,0 0 0 3.5px $t1}50%{box-shadow:0 0 0 2px $ground,0 0 0 5.5px $t1}}
+.field{height:32px;box-sizing:border-box;padding:0 10px;border-radius:6px;border:1px solid $frame;background:$ground;color:$t1;outline:none;transition:border-color .12s ease}
+.field:focus{border-color:$t4}
+.onhov{opacity:0;transition:opacity .12s ease}
+@media (hover:hover) and (pointer:fine){.hov:hover .onhov,.onhov:focus-visible,.onhov[aria-expanded="true"]{opacity:1}}
+@media (hover:none){.onhov{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+.shakea,.shakeb,.goaway,.speak,.spin{animation:none}
+.speak{box-shadow:0 0 0 2px $ground,0 0 0 4px $t1}
+}
+.way{display:flex;flex-direction:column;gap:6px;flex:none;width:132px;box-sizing:border-box;padding:6px 6px 5px;border:1px solid $hair;border-radius:8px;color:$t3;font-size:12px;text-align:center;transition:border-color .12s ease,background-color .12s ease,color .12s ease}
+.way:hover{border-color:$frame;color:$t2}
+.way[aria-checked="true"]{border-color:$t3;background:$pick;color:$t1}
+.way .scr{display:flex;gap:3px;height:64px;box-sizing:border-box;padding:4px;border-radius:5px;background:$ground}
+.way .scr.dn{flex-direction:column}
+.way .scr span{flex:1 1 0;box-sizing:border-box;border:1px solid $frame;border-radius:3px;background:$lift}
+::selection{background:$strong;color:$t1}
+.opt:active{transform:scale(.98)}
+.opt.in:active,.opt[aria-disabled="true"]:active{transform:none}
+.b[aria-disabled="true"]:active,.b.off:active{transform:none}
+[data-tip]:focus-visible::after{opacity:1;transform:translateX(-50%) scale(1);transition-duration:0s}
+[data-tip].tr:focus-visible::after{transform:translateY(-50%) scale(1)}
+[data-tip].tl:focus-visible::after{transform:scale(1)}

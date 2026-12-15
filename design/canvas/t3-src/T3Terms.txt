@@ -1,0 +1,126 @@
+@title Terminal in the third look: every agent of yours, by what it does
+@props start
+@body
+<div style="position: relative; display: flex; height: 900px; overflow: hidden; background: $ground; color: $t2; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; color-scheme: dark; -webkit-font-smoothing: antialiased">
+<dc-import name="T3Rail" place="terminal" pins="{{railPins}}" open="{{railOpen}}" hint-size="240px,900px"></dc-import>
+<main style="position: relative; z-index: {{mainZ}}; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; margin: 8px 8px 8px 0; border: 1px solid $hair; border-radius: 10px; background: $panel; overflow: hidden">
+<header style="flex: none; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 12px 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<h1 style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">Terminal</h1>
+<span class="num" style="color: $t4">{{count}}</span>
+<span style="flex: 1"></span>
+<span style="position: relative; display: inline-flex">
+<button class="b line" aria-haspopup="dialog" aria-expanded="{{newOpen}}" onClick="{{toggleNew}}" style="padding: 0 10px 0 8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New conversation</button>
+<sc-if value="{{newOpen}}" hint-placeholder-val="{{false}}"><div style="position: absolute; right: 0; top: calc(100% + 6px); z-index: 12"><dc-import name="T3Models" on-pick="{{pickNew}}" from="top right" tall="440px" hint-size="300px,440px"></dc-import></div></sc-if>
+</span>
+</header>
+
+<div class="scroll" role="table" aria-label="Your conversations" style="flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-bottom: 24px">
+<sc-for list="{{sections}}" as="g" hint-placeholder-count="3">
+<div role="row" style="display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 20px; background: $lift; border-bottom: 1px solid $hair; font-size: 13px; font-weight: 500; color: $t2">
+<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex: none"><circle cx="7" cy="7" r="5.5" stroke="{{g.ring}}" stroke-width="1.5" stroke-dasharray="{{g.dash}}" fill="{{g.disc}}"></circle><path d="{{g.d}}" fill="{{g.fill}}" stroke="{{g.line}}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+{{g.name}}<span class="num" style="font-weight: 400; color: $t4">{{g.count}}</span></div>
+<sc-for list="{{g.rows}}" as="c" hint-placeholder-count="3">
+<div class="row hov" role="row" style="position: relative; z-index: {{c.z}}; display: flex; align-items: center; gap: 4px; height: 42px; padding: 0 12px 0 20px; border-bottom: 1px solid $hair; background: {{c.rowBg}}">
+<a href="{{c.href}}" aria-label="{{c.label}}" style="flex: 1; min-width: 0; display: grid; grid-template-columns: 22px 228px 120px minmax(0, 1fr) auto 44px; column-gap: 12px; align-items: center; height: 42px; white-space: nowrap">
+<span style="display: block; width: 22px; height: 22px"><dc-import name="T3Face" who="{{c.model}}" size="22" state="{{c.face}}" tip="false" hint-size="22px,22px"></dc-import></span>
+<span style="min-width: 0; display: flex; align-items: center; gap: 8px"><span class="cut" style="font-weight: 500; color: {{c.titleFg}}">{{c.title}}</span>
+<sc-if value="{{c.inGroup}}" hint-placeholder-val="{{false}}"><span aria-label="{{c.inLabel}}" style="flex: none; width: 14px; height: 14px; border-radius: 4px; background: $pick; color: $t3; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{c.mark}}</span></sc-if>
+<sc-if value="{{c.isPinned}}" hint-placeholder-val="{{false}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Pinned on the left" style="flex: none; color: $t4"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"></path></svg></sc-if>
+<sc-if value="{{c.timed}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Started by a schedule" style="flex: none"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2"></path></svg></sc-if>
+</span>
+<span class="cut" style="font-size: 12px; color: $t4">{{c.sub}}</span>
+<span style="position: relative; min-width: 0; height: 20px; overflow: hidden">
+<sc-if value="{{c.isLive}}" hint-placeholder-val="{{false}}"><span class="{{c.goneCls}}" aria-hidden="true" style="display: flex; align-items: center; gap: 8px; height: 20px"><span style="flex: none; color: $t3">{{c.prevWord}}</span><span class="mono cut" style="font-size: 12px; color: $t3">{{c.prevStep}}</span></span><span class="{{c.stepCls}}" style="min-width: 0; display: flex; align-items: center; gap: 8px; height: 20px"><span class="shine" style="flex: none">{{c.word}}</span><span class="mono cut" style="font-size: 12px; color: $t3">{{c.step}}</span></span></sc-if>
+<sc-if value="{{c.isStill}}" hint-placeholder-val="{{true}}"><span class="cut" style="display: block; height: 20px; color: {{c.textFg}}">{{c.text}}<span class="mono" style="margin-left: 6px; font-size: 12px">{{c.cmd}}</span></span></sc-if>
+</span>
+<span><sc-if value="{{c.hasBadge}}" hint-placeholder-val="{{false}}"><span class="badge ask">{{c.badge}}</span></sc-if></span>
+<span class="mono" style="text-align: right; font-size: 12px; color: $t4">{{c.time}}</span>
+</a>
+<button class="ic onhov" aria-haspopup="menu" aria-expanded="{{c.menuS}}" aria-label="{{c.moreLabel}}" onClick="{{c.more}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></button>
+<sc-if value="{{c.menuOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="{{c.moreLabel}}" style="position: absolute; right: 12px; top: 37px; width: 196px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top right">
+<button class="opt" role="menuitem" onClick="{{c.pin}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; opacity: .75"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"></path></svg><span style="flex: 1">{{c.pinWord}}</span><span class="num" style="font-size: 11px; color: $t4">{{c.pinSide}}</span></button>
+<sc-if value="{{c.own}}" hint-placeholder-val="{{true}}"><button class="opt" role="menuitem" onClick="{{c.info}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; opacity: .75"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 7.6v.4"></path></svg>Info</button><div aria-hidden="true" style="height: 1px; margin: 4px 0; background: $frame"></div><button class="opt" role="menuitem" onClick="{{c.del}}" style="color: #f27f7f"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; opacity: .75"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"></path></svg>Delete…</button></sc-if>
+<sc-if value="{{c.inGroup}}" hint-placeholder-val="{{false}}"><a class="opt" role="menuitem" href="{{c.infoHref}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; opacity: .75"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 7.6v.4"></path></svg>Info</a><div aria-hidden="true" style="height: 1px; margin: 4px 0; background: $frame"></div><a class="opt" role="menuitem" href="{{c.delHref}}" style="color: #f27f7f"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; opacity: .75"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"></path></svg>Delete task…</a></sc-if>
+</div></sc-if>
+</div>
+</sc-for>
+</sc-for>
+</div>
+</main>
+<sc-if value="{{newOpen}}" hint-placeholder-val="{{false}}"><button aria-label="Close the list of models" onClick="{{toggleNew}}" style="position: absolute; inset: 0; z-index: 5; cursor: default"></button></sc-if>
+<sc-if value="{{anyMenu}}" hint-placeholder-val="{{false}}"><button aria-label="Close the menu" onClick="{{closeMenu}}" style="position: absolute; inset: 0; z-index: 5; cursor: default"></button></sc-if>
+</div>
+@logic
+componentDidMount() {
+this.timer = setInterval(() => this.setState({ tick: ((this.state || {}).tick || 0) + 1 }), 4000);
+}
+componentWillUnmount() {
+clearInterval(this.timer);
+}
+renderVals() {
+const pr = this.props || {};
+// The Terminal page as a dense list: one line each, a bar with a sign and a count over every group.
+// "Waiting for you" is his list of notices: everything that needs him, each with one word on soft red. "Approve": an agent
+// wants his go-ahead. "Asks": it has a question. "Replied": it answered and he has not opened it yet.
+// What a working agent does is in its face and in one word that shines ("Reading…"), with the step beside it; when the step
+// changes the old line leaves upward and the new one comes from below. Each line changes every eight seconds here, the lines
+// four seconds apart, so the page is alive without being restless.
+// Under the pointer a line shows three points: Pin or Unpin (up to twenty; the left side follows at once), Info and Delete.
+// Info and Delete are the same dialogs the left side opens, so this page only tells the left side to open them.
+const pre = { new: { newOpen: true }, menu: { menu: 'signal' }, info: { railOpen: 'info:store' }, del: { railOpen: 'del:store' } };
+const s = { newOpen: false, pins: ['store', 'signal', 'task'], made: [], tick: 0, menu: '', railOpen: '', asked: 0, ...(pre[pr.start] || {}), ...(this.state || {}) };
+// a step: the word, what the face does, the text
+const T = ['Thinking…', 'think', '']; const P = ['Planning…', 'think', ''];
+const st = (word, face, text) => [word, face, text];
+// id, title, model, effort, in a group, state, text or the steps, a command, time, started by a schedule, word, where it leads
+const base = [
+['signal', 'signal-miner', 'Sol 6.1', 'High', false, 'ask', 'wants to run', 'docker compose up -d postgres', '', false, 'Approve', 'PopT3TermAsk.dc.html'],
+['task', 'Checkout screen redesign', 'Fable 5.2', 'Max', true, 'ask', 'asks whether Sol 6.1 may join for the delivery block', '', '', false, 'Asks', 'T3Work.dc.html'],
+['address', 'Address form', 'Opus 5.5', 'High', true, 'ask', 'The form is built. 9 tests pass.', '', '', false, 'Replied', 'PopT3WorkReview.dc.html'],
+['store', 'store · checkout', 'Fable 5.2', 'High', false, 'work', [T, st('Reading…', 'read', 'src/checkout/Delivery.tsx'), st('Editing…', 'write', 'src/checkout/Delivery.tsx  +9 −3'), st('Testing…', 'run', 'npm test -- delivery')], '', '0:48', false, '', 'T3Term.dc.html'],
+['wavez', 'wavez · hound', 'Opus 5.5', 'Max', false, 'work', [st('Building…', 'run', 'UnrealBuildTool WaveZEditor Win64'), st('Reading…', 'read', 'Content/Hound/ready_hold.json'), st('Editing…', 'write', 'Source/Hound/HoundAnim.cpp  +42 −7'), P], '', '12:40', false, '', 'T3Term.dc.html'],
+['prices', 'Delivery prices', 'Opus 5.5', 'High', true, 'work', [st('Searching…', 'read', '"delivery" in src/'), st('Reading…', 'read', 'delivery-prices.csv'), st('Writing…', 'write', 'checkout/delivery.ts  +18 −3'), st('Running…', 'run', 'npm test -- delivery')], '', '2:10', false, '', 'T3Work.dc.html'],
+['cgs', 'cgs · site', 'Sonnet 5.5', 'Medium', false, 'rest', 'The news page builds again. Two templates changed.', '', 'Thu', false, '', 'PopT3TermDone.dc.html'],
+['morning', 'Morning check of the store', 'Haiku 5.5', 'Low', false, 'rest', 'All good: the shop answers and a test order went through.', '', '08:00', true, '', 'PopT3TermDone.dc.html'],
+['sh', 'pwsh', 'PowerShell', '', false, 'rest', '', 'PS C:\\Projects\\store>', '09:02', false, '', 'T3Term.dc.html']
+];
+const defs = s.made.concat(base);
+const glyphs = {
+ask: { ring: '$red', dash: 'none', disc: 'none', d: 'M7 4.2v3.2M7 9.7v.1', fill: 'none', line: '$red' },
+work: { ring: '$green', dash: 'none', disc: 'none', d: 'M7 3.5a3.5 3.5 0 010 7z', fill: '$green', line: 'none' },
+rest: { ring: '$t4', dash: 'none', disc: 'none', d: '', fill: 'none', line: 'none' }
+};
+const names = [['ask', 'Waiting for you'], ['work', 'Working'], ['rest', 'At rest']];
+const full = s.pins.length >= 20;
+const order = (what, id) => () => this.setState({ menu: '', asked: s.asked + 1, railOpen: what + ':' + id + ':' + (s.asked + 1) });
+const sections = names.map((n) => {
+const list = defs.filter((d) => d[5] === n[0]);
+return { name: n[1], count: String(list.length), ...glyphs[n[0]], rows: list.map((d, i) => {
+const live = Array.isArray(d[6]);
+const at = live ? Math.floor((s.tick + i) / 2) : 0;
+const step = live ? d[6][at % d[6].length] : null;
+const prev = live ? d[6][(at + d[6].length - 1) % d[6].length] : null;
+const pinned = s.pins.includes(d[0]);
+const isShell = d[2] === 'PowerShell';
+return {
+title: d[1], titleFg: n[0] === 'rest' ? '$t2' : '$t1', model: d[2], sub: isShell ? 'A plain shell' : d[2] + (d[3] ? ' · ' + d[3] : ''), href: d[11],
+label: d[1] + ', ' + d[2] + ', ' + (d[10] || n[1]).toLowerCase(), inGroup: d[4], mark: d[4] ? 'A' : '', inLabel: 'In Client product A', infoHref: 'PopT3GroupTaskinfo.dc.html', delHref: 'PopT3GroupDelete.dc.html', timed: d[9],
+face: live ? step[1] : n[0] === 'ask' ? (d[10] === 'Replied' ? '' : 'ask') : 'rest',
+isLive: live, isStill: !live, word: live ? step[0] : '', step: live ? step[2] : '', stepCls: at % 2 ? 'stepa' : 'stepb',
+prevWord: live && at > 0 ? prev[0] : '', prevStep: live && at > 0 ? prev[2] : '', goneCls: at % 2 ? 'gonea' : 'goneb',
+text: live ? '' : d[6], cmd: live ? '' : d[7], textFg: n[0] === 'ask' ? '$t2' : '$t4',
+hasBadge: !!d[10], badge: d[10], time: d[8],
+isPinned: pinned, pinWord: pinned ? 'Unpin' : 'Pin', pinSide: pinned ? '' : s.pins.length + ' of 20',
+menuOpen: s.menu === d[0], menuS: s.menu === d[0] ? 'true' : 'false', z: s.menu === d[0] ? '8' : 'auto', rowBg: s.menu === d[0] ? '$pick' : 'transparent', moreLabel: 'More for ' + d[1], own: !d[4],
+more: () => this.setState({ menu: s.menu === d[0] ? '' : d[0], newOpen: false }), info: order('info', d[0]), del: order('del', d[0]),
+pin: () => { if (pinned) this.setState({ menu: '', pins: s.pins.filter((x) => x !== d[0]) }); else if (!full) this.setState({ menu: '', pins: s.pins.concat(d[0]) }); }
+};
+}) };
+});
+return {
+count: String(defs.length), railPins: s.pins.join(','), railOpen: s.railOpen, anyMenu: !!s.menu, closeMenu: () => this.setState({ menu: '' }), mainZ: s.menu ? '6' : 'auto',
+newOpen: !!s.newOpen, toggleNew: () => this.setState({ newOpen: !s.newOpen }),
+pickNew: (m) => this.setState({ newOpen: false, made: [['n' + s.made.length, 'New conversation', m, 'High', false, 'rest', 'Write its first message.', '', 'now', false, '', 'T3Term.dc.html']].concat(s.made) }),
+sections
+};
+}

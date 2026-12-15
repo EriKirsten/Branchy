@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Branchy.Desktop</RootNamespace>
+    <AssemblyName>Branchy</AssemblyName>
+    <Product>Branchy</Product>
+    <Version>0.4.0</Version>
+    <ApplicationIcon>..\branchy.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Taking a new version is installing it: the same class "Branchy Setup.exe" installs with. -->
+    <Compile Include="..\Branchy.Setup\Installer.cs" Link="Installer.cs" />
+    <!-- The public half of the maker's key: a new version is taken only when it is signed with the other half. -->
+    <EmbeddedResource Include="..\release-key.txt" LogicalName="release-key.txt" Condition="Exists('..\release-key.txt')" />
+  </ItemGroup>
+
+</Project>

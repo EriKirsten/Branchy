@@ -1,0 +1,48 @@
+@title Third look: what came from where
+@body
+<div style="width: 1440px; height: 900px; box-sizing: border-box; overflow: hidden; padding: 44px 56px; background: $ground; color: $t2; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; color-scheme: dark; -webkit-font-smoothing: antialiased">
+
+<h1 style="margin: 0; font-family: $serif; font-size: 40px; font-weight: 500; line-height: 1.1; letter-spacing: 0; color: $t1">What came from where</h1>
+<div style="padding: 6px 0 28px; color: $t4">Nothing was installed. The skills are text files; they were read on the web, and what fits Branchy was drawn. The numbers are the rows of this page.</div>
+
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px">
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="5">
+<div>
+<div style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: $t1">{{c.name}}</div>
+<div style="min-height: 38px; padding-bottom: 10px; font-size: 12px; line-height: 1.4; color: $t4; text-wrap: pretty">{{c.what}}</div>
+<div style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px; border-radius: 6px; background: $lift; font-size: 12px; font-weight: 500; color: $t2"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="$green" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Taken</div>
+<sc-for list="{{c.taken}}" as="t" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; padding: 7px 2px; border-bottom: 1px solid $hair; line-height: 1.4"><span style="color: $t2; text-wrap: pretty">{{t.text}}</span><span class="mono" style="font-size: 11px; color: $t4; padding-top: 1px">{{t.at}}</span></div>
+</sc-for>
+<div style="display: flex; align-items: center; gap: 8px; height: 28px; margin-top: 16px; padding: 0 10px; border-radius: 6px; background: $lift; font-size: 12px; font-weight: 500; color: $t3"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Left out</div>
+<sc-for list="{{c.left}}" as="t" hint-placeholder-count="2">
+<div style="padding: 7px 2px; border-bottom: 1px solid $hair; line-height: 1.4; color: $t4; text-wrap: pretty">{{t.text}}</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+@logic
+renderVals() {
+// He asked what was taken from Hermes, OpenBot and Linear, and sent the animation skills and the interface rules. This
+// sheet answers on the canvas, source by source: what is drawn in this look (with the row it shows in) and what was left
+// out and why. It is a reference sheet, not a screen of the program.
+const cols = [
+['Hermes', 'The desktop program you pointed at first.', [
+['One calm column to read', '2 4'], ['A serif for the greeting and the name, nowhere else', '2'], ['Rows and hairlines, almost no boxes', 'all']
+], ['Its warm colours. Branchy stays black and grey.']],
+['OpenBot', 'openbot.run: a team of agents on your computer.', [
+['An agent is a character: its face lives, and shows what it does', '1'], ['The plans you already pay for, by maker, subscription and model', '8'], ['A kit is a team: each agent has a job, one leads', '8b'], ['People and agents in one group; the chat is for the people', '5a'], ['The model can change, the conversation stays', '4']
+], ['Coloured mascots. The faces stay in grey points.', 'Its diagram of a workflow. Branchy has schedules.']],
+['Linear', 'The video, their posts, linear.app/ai and the design file you pasted.', [
+['The page is a panel inside the window', 'all'], ['Dense lists: one line each, a bar with a sign and a count over each group', '3 5'], ['The state as a word: Reading…, Approve, Replied', '3 4 5'], ['A turn that is over folds into “Worked for 2:10 · 7 steps”', '4'], ['Small pill tabs with their numbers', '5 6'], ['A new task like their new issue: no boxes, the choices under the text', '5b'], ['Near-black ground, three steps of grey, off-white text', '1']
+], ['Their indigo and blue. Green and red stay the only signals.', 'The command menu. You did not ask for one.']],
+['Animation skills', 'Emil Kowalski: aiforui.dev and emilkowalski/skills.', [
+['One curve that eases out; nothing over 0.3 s but a dialog', '1'], ['A press shrinks to 97%', 'all'], ['A pop-up grows out of its button, from 95%, never from nothing', '2a 4c'], ['The first name under the pointer waits; the next do not', '1'], ['What you do a hundred times a day does not move', '1'], ['“When unsure, delete it”: the green line and the letters that turned into signs are gone', '4']
+], ['Springs. The board is dragged plainly, as before.', 'Toasts.']],
+['Interface rules', 'Vercel: web-design-guidelines.', [
+['A visible ring on what the keyboard has reached', 'all'], ['Numbers keep their width: times, percent, counts', 'all'], ['A real “…” in Working… and in every hint', 'all'], ['Long text is cut with “…”, never pushed out', 'all'], ['Every sign button has a name', 'all'], ['Hover only where there is a pointer; movement goes with reduced motion', 'all']
+], ['Title Case on buttons. Branchy writes them as a sentence.', 'Rules for servers, addresses and forms. They belong to the build.']]
+];
+return { cols: cols.map((c) => ({ name: c[0], what: c[1], taken: c[2].map((t) => ({ text: t[0], at: t[1] })), left: c[3].map((text) => ({ text })) })) };
+}

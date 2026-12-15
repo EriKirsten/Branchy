@@ -1,0 +1,12 @@
+{
+  // The website of Branchy on Cloudflare: one Worker that only hands out the files of this folder.
+  // Put there with  npx wrangler deploy  from this folder, by whoever is signed in to the Cloudflare
+  // account that holds branchy.net. Nothing here runs code: likes and comments are not connected.
+  "name": "branchy-site",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "." },
+  "routes": [
+    { "pattern": "branchy.net", "custom_domain": true },
+    { "pattern": "www.branchy.net", "custom_domain": true }
+  ]
+}

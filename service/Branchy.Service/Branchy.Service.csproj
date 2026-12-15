@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Branchy.Service</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+    <!-- The daily copies of a database: one source, compiled into the hub and into the node. -->
+    <Compile Include="../Shared/Backups.cs" Link="Backups.cs" />
+    <!-- The skills of other people that come with Branchy: one text a file, read by OurSkills.cs. Their licences go out beside the program. -->
+    <EmbeddedResource Include="OurSkills/*.md" LogicalName="skill:%(Filename)" />
+    <Content Include="../../THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,18 @@
+[
+["PopT3HomeModel","T3Home","pick","Home, third look: the list of models"],
+["PopT3HomeFolded","T3Home","folded","Home, third look: the left side folded"],
+["PopT3TermsNew","T3Terms","new","Terminal, third look: a new conversation"],
+["PopT3TermAsk","T3Term","ask","A conversation, third look: it asks before a command"],
+["PopT3TermDone","T3Term","done","A conversation, third look: finished"],
+["PopT3TermModes","T3Term","modes","A conversation, third look: the mode"],
+["PopT3TermTyped","T3Term","typed","A conversation, third look: written while it works"],
+["PopT3TermRaw","T3Term","raw","A conversation, third look: the plain terminal"],
+["PopT3GroupChat","T3Group","chat","A group, third look: the chat"],
+["PopT3GroupNewTask","T3Group","newtask","A group, third look: a new task"],
+["PopT3GroupInfo","T3Group","info","A group, third look: the group at the top left"],
+["PopT3MarketKit","T3Market","kit","Market, third look: a kit opened"],
+["PopT3MarketSkills","T3Market","skills","Market, third look: skills"],
+["PopT3MarketConns","T3Market","conns","Market, third look: connections"],
+["PopT3MarketApps","T3Market","apps","Market, third look: applications"],
+["PopT3MarketModels","T3Market","models","Market, third look: models"]
+]

@@ -1,0 +1,19 @@
+@title Third look: the six appearances, the same window in each
+@size 1440 1560
+@body
+<div style="width: 1440px; height: 1560px; box-sizing: border-box; overflow: hidden; padding: 40px 56px; background: $ground; color: $t2; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; color-scheme: dark; -webkit-font-smoothing: antialiased">
+<h1 style="margin: 0; font-family: $serif; font-size: 40px; font-weight: 500; line-height: 1.1; letter-spacing: 0; color: $t1">Appearances</h1>
+<div style="padding: 6px 0 22px; color: $t4">Ink is the one every board is drawn in. The others change only the sixteen colours; they are picked in Settings.</div>
+<div style="display: grid; grid-template-columns: repeat(2, 650px); gap: 28px">
+<sc-for list="{{looks}}" as="k" hint-placeholder-count="6">
+<div><div style="display: flex; align-items: baseline; gap: 10px; padding-bottom: 8px"><span style="font-size: 14px; font-weight: 600; color: $t1">{{k.name}}</span><span style="color: $t4">{{k.what}}</span></div>
+<div style="border: 1px solid $hair; border-radius: 12px; overflow: hidden"><dc-import name="T3Look" look="{{k.id}}" scale="1.25" hint-size="650px,400px"></dc-import></div></div>
+</sc-for>
+</div>
+</div>
+@logic
+renderVals() {
+// He asked for a light version and four or five more appearances for the whole program. Each is the same set of sixteen
+// values (four grounds, the lines, four greys of text, the red and the green), so every screen follows without being redrawn.
+return { looks: [['ink', 'Ink', 'black, the one drawn on every board'], ['graphite', 'Graphite', 'a softer dark, less contrast'], ['midnight', 'Midnight', 'dark with blue in it'], ['moss', 'Moss', 'dark with green in it'], ['paper', 'Paper', 'light'], ['sand', 'Sand', 'light and warm']].map((l) => ({ id: l[0], name: l[1], what: l[2] })) };
+}

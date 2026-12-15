@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checklist: what the old Branchy does, and whether Branchy has it</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#08090a}
+.mono{font-family:'IBM Plex Mono',Consolas,monospace}
+</style>
+</helmet>
+<div style="width: {{wide}}; min-height: {{minH}}; box-sizing: border-box; padding: 40px 48px 48px; background: #08090a; color: #d4d5d9; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color-scheme: dark">
+
+<header style="display: flex; align-items: flex-end; gap: 32px; padding-bottom: 20px; border-bottom: 1px solid #2a2c31">
+<div style="flex: 1; min-width: 0">
+<div style="font-size: 12px; color: #7d7f87">{{kicker}}</div>
+<h1 style="margin: 2px 0 0; font-size: 28px; font-weight: 600; line-height: 1.2; color: #f7f8f8">{{title}}</h1>
+<div style="padding-top: 4px; font-size: 14px; color: #9c9da1">{{sub}}</div>
+</div>
+<div style="flex: none; width: 420px">
+<div class="mono" style="display: flex; align-items: baseline; gap: 8px; white-space: nowrap"><span style="font-size: 28px; font-weight: 500; line-height: 1.2; color: #f7f8f8">{{here}}</span><span style="font-size: 14px; color: #7d7f87">of {{total}} here</span></div>
+<div role="img" aria-label="{{barLabel}}" style="display: flex; height: 4px; margin: 8px 0 10px; background: #1d1e22"><span style="width: {{wHere}}; background: #d4d5d9"></span><span style="width: {{wPart}}; background: #7d7f87"></span></div>
+<div style="display: flex; gap: 18px; font-size: 12px; color: #9c9da1; white-space: nowrap">
+<sc-for list="{{legend}}" as="l" hint-placeholder-count="4">
+<span style="display: inline-flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="{{l.fill}}" fill="{{l.ink}}"></path><path d="{{l.line}}" fill="none" stroke="{{l.edge}}" stroke-width="1"></path><path d="{{l.sign}}" fill="none" stroke="{{l.signInk}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{l.word}}<span class="mono" style="color: #7d7f87">{{l.n}}</span></span>
+</sc-for>
+</div>
+</div>
+</header>
+
+<sc-if value="{{hasSums}}" hint-placeholder-val="{{false}}">
+<div style="padding: 20px 0 4px">
+<sc-for list="{{sums}}" as="p" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: 240px 92px minmax(0, 1fr) 380px; column-gap: 20px; align-items: center; min-height: 40px; border-bottom: 1px solid #1c1d21; white-space: nowrap">
+<span style="font-size: 15px; font-weight: 600; color: #f7f8f8">{{p.name}}</span>
+<span class="mono" style="font-size: 13px; color: #9c9da1"><span style="color: #f7f8f8">{{p.here}}</span> of {{p.total}}</span>
+<span role="img" aria-label="{{p.label}}" style="display: flex; height: 4px; background: #1d1e22"><span style="width: {{p.wHere}}; background: #d4d5d9"></span><span style="width: {{p.wPart}}; background: #7d7f87"></span></span>
+<span style="font-size: 13px; color: #7d7f87">{{p.where}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="column-count: {{cols}}; column-gap: 64px; padding-top: 4px">
+<sc-for list="{{items}}" as="i" hint-placeholder-count="30">
+<sc-if value="{{i.isHead}}" hint-placeholder-val="{{false}}">
+<div style="break-inside: avoid; break-after: avoid; display: grid; grid-template-columns: minmax(0, 1fr) 84px 60px; column-gap: 12px; align-items: baseline; padding: 24px 0 8px">
+<span style="font-size: 15px; font-weight: 600; color: #f7f8f8">{{i.name}} <span class="mono" style="padding-left: 6px; font-size: 12px; font-weight: 400; color: #7d7f87">{{i.count}}</span></span>
+<span style="font-size: 12px; color: #7d7f87">old</span>
+<span style="font-size: 12px; color: #7d7f87">here</span>
+</div>
+</sc-if>
+<sc-if value="{{i.isRow}}" hint-placeholder-val="{{true}}">
+<div style="break-inside: avoid; display: grid; grid-template-columns: 16px minmax(0, 1fr) 84px 60px; column-gap: 12px; align-items: start; padding: 8px 0; border-top: 1px solid #1c1d21">
+<svg role="img" aria-label="{{i.say}}" width="16" height="16" viewBox="0 0 16 16" style="margin-top: 3px"><path d="{{i.fill}}" fill="{{i.ink}}"></path><path d="{{i.line}}" fill="none" stroke="{{i.edge}}" stroke-width="1"></path><path d="{{i.sign}}" fill="none" stroke="{{i.signInk}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="min-width: 0"><span style="color: {{i.fg}}; text-wrap: pretty">{{i.text}}</span>
+<sc-if value="{{i.hasNote}}" hint-placeholder-val="{{false}}"><span style="display: block; padding-top: 2px; font-size: 13px; color: #7d7f87; text-wrap: pretty">{{i.note}}</span></sc-if>
+</span>
+<span class="mono" style="font-size: 12px; line-height: 21px; color: #7d7f87">{{i.old}}</span>
+<span class="mono" style="font-size: 12px; line-height: 21px; color: #f7f8f8">{{i.now}}</span>
+</div>
+</sc-if>
+</sc-for>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900},"part":{"editor":null}}'>
+class Component extends DCLogic {
+renderVals() {
+const pr = this.props || {};
+// One list for each part of Branchy. Every line is something the old Branchy (the canvas "Branchy team view") lets you do, taken
+// from its 240 boards and the record of the rounds. The box says whether this canvas has it: here, partly, not here yet,
+// or left out because the owner said so. "old" is the number of the board in the old Branchy, "here" the board on this page.
+// A row: [state, what you can do, old boards, boards here, a note when the state needs a word].
+/*PARTS*/const key = parts[pr.part] ? pr.part : 'all';
+const part = parts[key];
+const white = '#d4d5d9'; const grey = '#7d7f87'; const line = '#3b3e45';
+const box = 'M1.5 1.5h13v13h-13z';
+const marks = {
+y: { word: 'Here', fill: box, ink: white, line: box, edge: white, sign: 'M4.5 8.2l2.4 2.4 4.6-5', signInk: '#08090a' },
+p: { word: 'Partly', fill: 'M1.5 1.5h6.5v13h-6.5z', ink: grey, line: box, edge: '#9c9da1', sign: '', signInk: 'none' },
+n: { word: 'Not here yet', fill: '', ink: 'none', line: box, edge: line, sign: '', signInk: 'none' },
+x: { word: 'Left out', fill: '', ink: 'none', line: '', edge: 'none', sign: 'M3.5 8h9', signInk: line }
+};
+const count = (rows) => { const c = { y: 0, p: 0, n: 0, x: 0 }; rows.forEach((r) => { c[r[0]] += 1; }); return c; };
+const rowsOf = (p) => p.groups.reduce((all, g) => all.concat(g[1]), []);
+const pct = (a, b) => (b ? (a / b * 100).toFixed(1) : '0') + '%';
+/*WHERE*/
+const sums = names.map((n) => { const rows = rowsOf(parts[n[0]]); const c = count(rows); return { name: n[1], here: String(c.y), total: String(rows.length), wHere: pct(c.y, rows.length), wPart: pct(c.p, rows.length), where: n[2], label: c.y + ' of ' + rows.length + ' here, ' + c.p + ' partly', c, n: rows.length }; });
+const mine = key === 'all' ? sums.reduce((t, x) => ({ y: t.y + x.c.y, p: t.p + x.c.p, n: t.n + x.c.n, x: t.x + x.c.x }), { y: 0, p: 0, n: 0, x: 0 }) : count(rowsOf(part));
+const total = mine.y + mine.p + mine.n + mine.x;
+const items = [];
+part.groups.forEach((g) => {
+const c = count(g[1]);
+items.push({ isHead: true, isRow: false, name: g[0], count: c.y + ' of ' + g[1].length, ...marks.n, say: '', text: '', fg: white, old: '', now: '', hasNote: false, note: '' });
+g[1].forEach((r) => { const m = marks[r[0]]; items.push({ isHead: false, isRow: true, name: '', count: '', ...m, say: r[0] === 'x' ? 'Left out on your word' : m.word, text: r[1], fg: r[0] === 'x' ? grey : white, old: r[2] || '', now: r[3] || '', hasNote: !!r[4], note: r[4] || '' }); });
+});
+return {
+title: part.title, kicker: part.kicker, sub: part.sub, minH: '400px', cols: key === 'term' || key === 'group' || key === 'task' ? '3' : '2', wide: key === 'term' || key === 'group' || key === 'task' ? '2160px' : '1440px',
+here: String(mine.y), total: String(total), wHere: pct(mine.y, total), wPart: pct(mine.p, total), barLabel: mine.y + ' of ' + total + ' here, ' + mine.p + ' partly',
+legend: ['y', 'p', 'n', 'x'].map((k) => ({ ...marks[k], n: String(mine[k]) })),
+hasSums: key === 'all', sums: sums.map((p) => ({ name: p.name, here: p.here, total: p.total, wHere: p.wHere, wPart: p.wPart, where: p.where, label: p.label })),
+items
+};
+}
+}
+</script>
+</body>
+</html>

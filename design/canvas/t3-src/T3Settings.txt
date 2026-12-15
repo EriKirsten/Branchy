@@ -1,0 +1,237 @@
+@title Settings in the third look: one list of parts, each a short page
+@props start
+@css
+.st-nav{display:flex;align-items:center;gap:9px;width:100%;height:30px;box-sizing:border-box;padding:0 10px;border-radius:6px;color:$t3;font-weight:500;white-space:nowrap;transition:background-color .12s ease,color .12s ease}
+.st-nav[aria-selected="true"]{background:$pick;color:$t1}
+.st-row{position:relative;display:flex;align-items:center;gap:16px;min-height:48px;padding:6px 0;border-bottom:1px solid $hair}
+.st-sw{flex:none;position:relative;width:30px;height:18px;border-radius:9px;transition:background-color .16s ease}
+.st-sw>span{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;transition:left .16s $out,background-color .16s ease}
+.st-seg{display:inline-flex;gap:2px;padding:2px;border:1px solid $hair;border-radius:8px;background:$lift}
+.st-seg .tab{height:24px}
+.st-card{display:block;padding:6px 6px 0;border:1px solid $hair;border-radius:10px;background:$lift;transition:border-color .12s ease,transform .16s $out}
+.st-card[aria-checked="true"]{border-color:$t2}
+.st-card:active{transform:scale(.98)}
+.st-key{flex:none;display:inline-flex;align-items:center;gap:4px;min-width:64px;height:28px;box-sizing:border-box;padding:0 6px;justify-content:flex-end;border:1px solid transparent;border-radius:6px;transition:border-color .12s ease,background-color .12s ease}
+.st-key[aria-pressed="true"]{border-color:$strong;background:$ground;justify-content:center;padding:0 10px}
+.st-key kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;box-sizing:border-box;padding:0 6px;border:1px solid $frame;border-bottom-width:2px;border-radius:5px;background:$raised;color:$t1;font:500 12px/1 $font}
+@media (hover:hover) and (pointer:fine){.st-nav:hover{color:$t1}.st-card:hover{border-color:$strong}.st-key:hover{border-color:$frame}}
+@body
+<div style="position: relative; display: flex; height: 900px; overflow: hidden; background: $ground; color: $t2; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; color-scheme: dark; -webkit-font-smoothing: antialiased">
+<dc-import name="T3Rail" place="settings" open="{{railOpen}}" small="{{railSmall}}" hint-size="240px,900px"></dc-import>
+<main style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; margin: 8px 8px 8px 0; border: 1px solid $hair; border-radius: 10px; background: $panel; overflow: hidden">
+<header style="flex: none; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 12px 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<h1 style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">Settings</h1>
+</header>
+<div style="flex: 1 1 0; min-height: 0; display: flex">
+<nav aria-label="Parts of the settings" role="tablist" aria-orientation="vertical" style="flex: none; width: 196px; box-sizing: border-box; padding: 12px; border-right: 1px solid $hair">
+<sc-for list="{{secs}}" as="n" hint-placeholder-count="8"><button class="st-nav" role="tab" aria-selected="{{n.on}}" onClick="{{n.go}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{n.d}}"></path></svg>{{n.name}}</button></sc-for>
+</nav>
+<div class="scroll" style="flex: 1 1 0; min-width: 0; overflow-y: auto; padding: 22px 36px 32px">
+<div style="max-width: 680px">
+
+<sc-if value="{{isLooks}}" hint-placeholder-val="{{false}}">
+<div style="margin-bottom: 10px; font-size: 12px; font-weight: 500; color: $t4">Appearance</div>
+<div role="radiogroup" aria-label="Appearance" style="display: grid; grid-template-columns: repeat(3, 220px); gap: 10px">
+<sc-for list="{{looks}}" as="k" hint-placeholder-count="6"><button class="st-card" role="radio" aria-checked="{{k.on}}" onClick="{{k.pick}}">
+<dc-import name="T3Look" look="{{k.id}}" scale="0.4" hint-size="208px,128px"></dc-import>
+<span style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 4px; color: {{k.fg}}; font-weight: 500"><span style="flex: 1">{{k.name}}</span><sc-if value="{{k.isOn}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t1" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></span>
+</button></sc-for>
+</div>
+<div class="msgin" style="margin-top: 18px; width: 680px; display: flex; justify-content: center; padding: 14px 0; border: 1px solid $hair; border-radius: 10px; background: $lift">
+<dc-import name="T3Look" look="{{lookId}}" scale="1" hint-size="520px,320px"></dc-import>
+</div>
+</sc-if>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<div style="margin: {{g.top}} 0 2px; font-size: 12px; font-weight: 500; color: $t4">{{g.name}}</div>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+<div class="st-row" style="z-index: {{r.z}}">
+<sc-if value="{{r.hasPic}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: {{r.picBg}}; color: $ground; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{r.pic}}</span></sc-if>
+<span style="flex: 1; min-width: 0"><span style="display: block; color: $t1">{{r.name}}</span><sc-if value="{{r.hasSub}}" hint-placeholder-val="{{false}}"><span class="{{r.subCls}}" style="display: block; font-size: 12px; color: $t4">{{r.sub}}</span></sc-if></span>
+<sc-if value="{{r.hasMeter}}" hint-placeholder-val="{{false}}"><span role="img" aria-label="The microphone hears you" style="flex: none; display: flex; align-items: center; gap: 2px"><sc-for list="{{r.meter}}" as="m" hint-placeholder-count="12"><span style="width: 3px; height: 12px; border-radius: 1px; background: {{m.bg}}"></span></sc-for></span></sc-if>
+<sc-if value="{{r.isSw}}" hint-placeholder-val="{{false}}"><button class="st-sw" role="switch" aria-checked="{{r.on}}" aria-label="{{r.name}}" onClick="{{r.flip}}" style="background: {{r.track}}"><span aria-hidden="true" style="left: {{r.x}}; background: {{r.knob}}"></span></button></sc-if>
+<sc-if value="{{r.isTwo}}" hint-placeholder-val="{{false}}"><sc-for list="{{r.pair}}" as="p" hint-placeholder-count="2"><span style="flex: none; display: flex; align-items: center; gap: 8px; width: 132px; justify-content: flex-end; font-size: 12px; color: $t3">{{p.name}}<button class="st-sw" role="switch" aria-checked="{{p.on}}" aria-label="{{p.label}}" onClick="{{p.flip}}" style="background: {{p.track}}"><span aria-hidden="true" style="left: {{p.x}}; background: {{p.knob}}"></span></button></span></sc-for></sc-if>
+<sc-if value="{{r.isSeg}}" hint-placeholder-val="{{false}}"><span class="st-seg" role="radiogroup" aria-label="{{r.name}}"><sc-for list="{{r.opts}}" as="o" hint-placeholder-count="3"><button class="tab" role="radio" aria-checked="{{o.on}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></span></sc-if>
+<sc-if value="{{r.isKey}}" hint-placeholder-val="{{false}}"><button class="st-key" aria-label="{{r.keyLabel}}" aria-pressed="{{r.capS}}" onClick="{{r.flip}}" onKeyDown="{{r.keyDown}}"><sc-if value="{{r.capturing}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: $t3">Press the keys…</span></sc-if><sc-for list="{{r.caps}}" as="k" hint-placeholder-count="2"><kbd>{{k.k}}</kbd></sc-for></button></sc-if>
+<sc-if value="{{r.isPick}}" hint-placeholder-val="{{false}}"><span style="flex: none; position: relative; display: inline-flex">
+<button class="b line" aria-haspopup="listbox" aria-expanded="{{r.openS}}" onClick="{{r.flip}}"><sc-if value="{{r.hasFace}}" hint-placeholder-val="{{false}}"><span style="flex: none; display: block; width: 16px; height: 16px"><dc-import name="T3Face" who="{{r.value}}" size="16" tip="false" hint-size="16px,16px"></dc-import></span></sc-if>{{r.value}}<span style="color: $t4">{{r.value2}}</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{r.listOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="listbox" aria-label="{{r.name}}" style="position: absolute; right: 0; top: calc(100% + 6px); z-index: 12; min-width: 220px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top right"><sc-for list="{{r.opts}}" as="o" hint-placeholder-count="3"><button class="opt" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}"><span style="flex: 1">{{o.name}}</span><sc-if value="{{o.isOn}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t1" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button></sc-for></div></sc-if>
+<sc-if value="{{r.modelsOpen}}" hint-placeholder-val="{{false}}"><div style="position: absolute; right: 0; top: calc(100% + 6px); z-index: 12"><dc-import name="T3Models" cur="{{r.value}}" effort="{{r.value2}}" on-pick="{{pickModel}}" on-effort="{{pickEffort}}" from="top right" tall="440px" hint-size="300px,440px"></dc-import></div></sc-if>
+</span></sc-if>
+<sc-if value="{{r.isWays}}" hint-placeholder-val="{{false}}"><span role="radiogroup" aria-label="{{r.name}}" style="flex: none; display: inline-flex; gap: 8px; padding: 4px 0"><sc-for list="{{r.ways}}" as="w" hint-placeholder-count="2"><button class="way" role="radio" aria-checked="{{w.on}}" onClick="{{w.pick}}"><span class="{{w.scr}}" aria-hidden="true"><span></span><span></span><span></span></span>{{w.name}}</button></sc-for></span></sc-if>
+<sc-if value="{{r.isBtn}}" hint-placeholder-val="{{false}}"><button class="{{r.btnCls}}" onClick="{{r.flip}}">{{r.btn}}</button><sc-if value="{{r.hasBtn2}}" hint-placeholder-val="{{false}}"><button class="{{r.btn2Cls}}" onClick="{{r.flip2}}">{{r.btn2}}</button></sc-if></sc-if>
+</div>
+</sc-for>
+</sc-for>
+
+</div>
+</div>
+</div>
+</main>
+<sc-if value="{{anyPop}}" hint-placeholder-val="{{false}}"><button aria-label="Close the list" onClick="{{closePop}}" style="position: absolute; inset: 0; z-index: 5; cursor: default"></button></sc-if>
+
+<sc-if value="{{twoOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center">
+<button class="shade" aria-label="Close" onClick="{{closeTwo}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="dlg" role="dialog" aria-label="Two-step sign-in" style="position: relative; width: 440px; box-sizing: border-box; padding: 20px; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div style="display: flex; align-items: center"><span style="flex: 1; font-size: 14px; font-weight: 600; color: $t1">Two-step sign-in</span><button class="ic" aria-label="Close without saving" onClick="{{closeTwo}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="display: flex; gap: 18px; margin-top: 14px">
+<div role="img" aria-label="A code to scan with an authenticator app" style="flex: none; display: grid; grid-template-columns: repeat({{qrN}}, {{qrPx}}); grid-auto-rows: {{qrPx}}; padding: 9px; border-radius: 8px; background: #f7f8f8"><sc-for list="{{qr}}" as="q" hint-placeholder-count="441"><span style="background: {{q.bg}}"></span></sc-for></div>
+<div style="flex: 1; min-width: 0">
+<div style="color: $t1">Scan it with an authenticator app</div>
+<div style="margin-top: 2px; font-size: 12px; color: $t4">or type this key into the app</div>
+<div class="mono" style="margin-top: 6px; font-size: 12px; color: $t2; overflow-wrap: anywhere">{{twoKey}}</div>
+<input class="field mono" aria-label="The six digits the app shows" placeholder="6 digits from the app" value="{{code}}" onChange="{{typeCode}}" style="width: 100%; margin-top: 16px; letter-spacing: .12em">
+<sc-if value="{{twoBad}}" hint-placeholder-val="{{false}}"><div class="warn" role="alert" style="margin-top: 8px">{{twoBad}}</div></sc-if>
+</div>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px"><button class="b" onClick="{{closeTwo}}">Cancel</button><button class="b main" aria-disabled="{{twoDeadS}}" onClick="{{turnOn}}" style="opacity: {{twoOp}}">Turn on</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{fdOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center">
+<button class="shade" aria-label="Close" onClick="{{fdClose}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="dlg" role="dialog" aria-label="{{fdTitle}}" style="position: relative; width: 400px; box-sizing: border-box; padding: 20px; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div style="display: flex; align-items: center"><span style="flex: 1; font-size: 14px; font-weight: 600; color: $t1">{{fdTitle}}</span><button class="ic" aria-label="Close without saving" onClick="{{fdClose}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<sc-if value="{{fdText}}" hint-placeholder-val="{{false}}"><div style="margin-top: 8px; font-size: 12px; color: $t3">{{fdText}}</div></sc-if>
+<sc-for list="{{fdFields}}" as="f" hint-placeholder-count="2"><input class="field" type="{{f.type}}" aria-label="{{f.label}}" placeholder="{{f.label}}" autocomplete="off" spellcheck="false" value="{{f.value}}" onChange="{{f.type_}}" onKeyDown="{{fdKey}}" style="display: block; width: 100%; margin-top: 12px"></sc-for>
+<sc-if value="{{fdBad}}" hint-placeholder-val="{{false}}"><div class="warn" role="alert" style="margin-top: 10px">{{fdBad}}</div></sc-if>
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px"><button class="b" onClick="{{fdClose}}">Cancel</button><button class="{{fdCls}}" onClick="{{fdRun}}">{{fdVerb}}</button></div>
+</div>
+</div>
+</sc-if>
+</div>
+@logic
+renderVals() {
+const pr = this.props || {};
+// Settings: a list of parts at the left of the page, the chosen part beside it. Every switch works at once; nothing to save.
+// What is here was gathered by going through every screen and asking where a default or a choice for the whole program is needed:
+//   General        the left side folds by itself; start with the computer; keep working when the window is closed; keep the
+//                  computer awake while agents work; where downloads go; which program opens which kind of file
+//   Appearance     six appearances (Ink is the one drawn everywhere), each shown on a small window; the size of the text
+//   Agents         one key that opens a new conversation at once, and the model and mode it starts with; resume when the
+//                  tokens are back; how a lead adds agents; whether one conversation may read another without asking
+//   Keys           the keys of the program; a press on one, then the new keys, changes it
+//   Notifications  for an agent that needs him, an agent that replied, a person who writes, a call: a notice, a sound
+//   Calls          microphone, headset, camera, noise reduction
+//   Account        he himself (opens the pop-up of the left side); e-mail and password; two-step sign-in with an
+//                  authenticator app, and a phone number as the way back in; where he is signed in; who may write to him
+//                  and invite him; sign out; delete the account
+//   About          where Branchy's service runs, the version, the log of actions
+// Taken out: "Privacy, archived conversations". Nothing in the program archives a conversation any more.
+const pre = {
+appearance: { sec: 'looks' }, paper: { sec: 'looks', look: 'paper' }, agents: { sec: 'agents' }, agentskey: { sec: 'agents', cap: 'k_new' }, agentsmodel: { sec: 'agents', pop: 'model' },
+keys: { sec: 'keys' }, notifications: { sec: 'notes' }, calls: { sec: 'calls' }, callsmic: { sec: 'calls', pop: 'mic' },
+account: { sec: 'account' }, twostep: { sec: 'account', pop: 'two' }, twostepon: { sec: 'account', two: true }, about: { sec: 'about' }, folds: { sec: 'general', on: { fold: true } }
+};
+const s = { sec: 'general', look: 'ink', size: 'Normal', pop: '', cap: '', on: {}, keys: {}, model: 'Fable 5.2', effort: 'High', mode: 'Manual', lead: 'Ask me each time', reach: 'People in my groups', mic: 'Headset (USB)', out: 'Headset (USB)', cam: 'Integrated camera', two: false, code: '', gone: [], asked: 0, railOpen: '', ...(pre[pr.start] || {}), ...(this.state || {}) };
+// the switches and how they stand at first
+const first = { fold: false, boot: false, bg: true, awake: true, askSave: false, resume: true, readAsk: true, noise: true, n_need: true, s_need: true, n_reply: true, s_reply: false, n_person: true, s_person: true, n_call: true, s_call: true };
+const isOn = (id) => (s.on[id] !== undefined ? s.on[id] : first[id]);
+const sw = (id) => { const on = isOn(id); return { on: on ? 'true' : 'false', track: on ? '$t1' : '$strong', x: on ? '14px' : '2px', knob: on ? '$ground' : '$t2', flip: () => this.setState({ on: { ...s.on, [id]: !on } }) }; };
+const noop = () => {};
+const blank = { name: '', hasSub: false, sub: '', subCls: '', hasPic: false, pic: 'Er', picBg: '$t1', hasMeter: false, meter: [], isSw: false, on: 'false', track: '$strong', x: '2px', knob: '$t2', flip: noop, isTwo: false, pair: [], isSeg: false, opts: [], isKey: false, keyLabel: '', capS: 'false', capturing: false, caps: [], keyDown: noop, isPick: false, hasFace: false, value: '', value2: '', openS: 'false', listOpen: false, modelsOpen: false, isBtn: false, btn: '', btnCls: 'b line', hasBtn2: false, btn2: '', btn2Cls: 'b bad', flip2: noop, isWays: false, ways: [], z: 'auto' };
+const row = (name, more) => ({ ...blank, name, ...more });
+const swRow = (name, id, sub) => row(name, { isSw: true, ...sw(id), hasSub: !!sub, sub: sub || '' });
+const pickRow = (name, id, value, list) => { const open = s.pop === id; return row(name, { isPick: true, value, openS: open ? 'true' : 'false', listOpen: open, z: open ? '8' : 'auto', flip: () => this.setState({ pop: open ? '' : id, cap: '' }),
+opts: list.map((o) => ({ name: o, isOn: o === value, on: o === value ? 'true' : 'false', pick: () => this.setState({ pop: '', [id]: o }) })) }); };
+const segRow = (name, id, value, list) => row(name, { isSeg: true, opts: list.map((o) => ({ name: o, isOn: o === value, on: o === value ? 'true' : 'false', pick: () => this.setState({ [id]: o }) })) });
+const twoRow = (name, id) => row(name, { isTwo: true, pair: [['Notice', 'n_'], ['Sound', 's_']].map((p) => ({ name: p[0], label: name + ': ' + p[0].toLowerCase(), ...sw(p[1] + id) })) });
+const btnRow = (name, sub, btn, run, more) => row(name, { hasSub: !!sub, sub: sub || '', isBtn: !!btn, btn: btn || '', flip: run || noop, ...(more || {}) });
+// the keys: a press on one waits for the new keys; Escape leaves it as it was
+const keyFirst = { k_new: 'Ctrl N', k_switch: 'Ctrl K', k_fold: 'Ctrl B', k_places: 'Ctrl 1…5', k_stop: 'Esc', k_line: 'Shift Enter', k_sel: 'V', k_hand: 'H', k_text: 'T', k_pen: 'P' };
+const keyOf = (id) => s.keys[id] || keyFirst[id];
+const keyRow = (name, id, sub) => { const cap = s.cap === id; return row(name, { hasSub: !!sub, sub: sub || '', isKey: true, keyLabel: name + ': ' + keyOf(id) + '. Press to change', capS: cap ? 'true' : 'false', capturing: cap, caps: cap ? [] : keyOf(id).split(' ').map((k) => ({ k })),
+flip: () => this.setState({ cap: cap ? '' : id, pop: '' }),
+keyDown: (e) => { if (!cap || !e) return; const k = String(e.key || ''); if (['Control', 'Shift', 'Alt', 'Meta', ''].includes(k)) return; if (e.preventDefault) e.preventDefault(); if (k === 'Escape') { this.setState({ cap: '' }); return; }
+const combo = [e.ctrlKey ? 'Ctrl' : '', e.altKey ? 'Alt' : '', e.shiftKey ? 'Shift' : '', k.length === 1 ? k.toUpperCase() : k].filter(Boolean).join(' '); this.setState({ cap: '', keys: { ...s.keys, [id]: combo } }); } }); };
+const modes = ['Manual', 'Accept edits', 'Plan', 'Auto'];
+const modelOpen = s.pop === 'model';
+const devices = [['This computer', 'Windows · now', ''], ['Notebook', 'Linux · 2 days ago', 'Sign out']].filter((d) => !s.gone.includes(d[0]));
+const parts = {
+general: [
+['Left side', [swRow('Folds by itself', 'fold', 'It opens while the pointer is over it')]],
+['This computer', [swRow('Start Branchy when the computer starts', 'boot'), swRow('Keep working when the window is closed', 'bg', 'Agents and schedules go on; Branchy stays beside the clock'), swRow('Keep the computer awake while agents work', 'awake')]],
+['Files', [
+btnRow('Downloads go to', 'C:\\Users\\Erich\\Downloads', 'Change…', noop, { subCls: 'mono' }),
+swRow('Ask where to save every time', 'askSave'),
+btnRow('Pictures open in', 'Photos', 'Change…'), btnRow('Text opens in', 'Visual Studio Code', 'Change…'), btnRow('3D models open in', 'Blender', 'Change…')
+]]
+],
+looks: [['Text', [segRow('Size of the text', 'size', s.size, ['Small', 'Normal', 'Large'])]]],
+agents: [
+['A new conversation with one key', [
+keyRow('The key', 'k_new', 'Opens a new conversation at once, with the model and mode below'),
+row('Model', { isPick: true, hasFace: true, value: s.model, value2: s.effort, openS: modelOpen ? 'true' : 'false', modelsOpen: modelOpen, z: modelOpen ? '8' : 'auto', flip: () => this.setState({ pop: modelOpen ? '' : 'model', cap: '' }) }),
+pickRow('Mode', 'mode', s.mode, modes)
+]],
+['While they work', [
+swRow('Resume by themselves when the tokens are back', 'resume'),
+segRow('A lead adds agents', 'lead', s.lead, ['Ask me each time', 'Without asking']),
+swRow('Ask before one conversation reads another', 'readAsk')
+]],
+['Side by side view', [row('Another agent opens', { isWays: true, ways: [['right', 'To the right', 'scr'], ['down', 'Down', 'scr dn']].map((w) => ({ name: w[1], scr: w[2], on: (s.sideWay || 'right') === w[0] ? 'true' : 'false', pick: () => this.setState({ sideWay: w[0] }) })) })]]
+],
+keys: [
+['Everywhere', [keyRow('New conversation', 'k_new'), keyRow('Switch conversation', 'k_switch'), keyRow('Fold the left side', 'k_fold'), keyRow('Go to a place', 'k_places', 'Home, Groups, Terminal, Studio, Market'), keyRow('Stop the agent', 'k_stop'), keyRow('A new line in the box', 'k_line')]],
+['In the Studio', [keyRow('Select', 'k_sel'), keyRow('Hand', 'k_hand'), keyRow('Text', 'k_text'), keyRow('Pen', 'k_pen')]]
+],
+notes: [['Tell me when', [twoRow('An agent needs you', 'need'), twoRow('An agent replied', 'reply'), twoRow('A person writes to you', 'person'), twoRow('Someone calls', 'call')]]],
+calls: [['Devices', [
+{ ...pickRow('Microphone', 'mic', s.mic, ['Headset (USB)', 'Microphone array (built in)']), hasMeter: true, meter: [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0].map((m) => ({ bg: m ? '$t2' : '$frame' })) },
+pickRow('Headset', 'out', s.out, ['Headset (USB)', 'Speakers (built in)']),
+pickRow('Camera', 'cam', s.cam, ['Integrated camera', 'No camera']),
+swRow('Noise reduction', 'noise')
+]]],
+account: [
+['You', [btnRow('Erich', 'erich#4821', 'Edit', () => this.setState({ asked: s.asked + 1, railOpen: 'me:x:' + (s.asked + 1) }), { hasPic: true, subCls: 'mono' })]],
+['Sign-in', [
+btnRow('E-mail', 'erich@example.com', 'Change…', noop, { subCls: 'mono' }),
+btnRow('Password', 'Changed 3 months ago', 'Change…'),
+s.two ? btnRow('Two-step sign-in', 'On, with an authenticator app', 'Turn off', () => this.setState({ two: false })) : btnRow('Two-step sign-in', 'Off', 'Set up…', () => this.setState({ pop: 'two', code: '' })),
+btnRow('Phone number', 'A way back in when the authenticator is lost', 'Add…')
+]],
+['Signed in on', devices.map((d) => btnRow(d[0], d[1], d[2], () => this.setState({ gone: s.gone.concat(d[0]) })))],
+['Other people', [segRow('Who may write to you and invite you', 'reach', s.reach, ['Everyone on Branchy', 'People in my groups'])]],
+['Leaving', [btnRow('Sign out on this computer', '', 'Sign out'), btnRow('Delete your account', 'Your conversations, the groups you own and your files go', 'Delete…', noop, { btnCls: 'b bad' })]]
+],
+about: [
+['Branchy', [btnRow('Runs on', 'This computer', 'Change…'), btnRow('Version 0.1', 'Up to date', 'Check for updates'), btnRow('Log of actions', 'Everything Branchy and your agents did on this computer', 'Open')]]
+]
+};
+const secDefs = [
+['general', 'General', 'M4 6h16M4 12h16M4 18h16M8 4v4M15 10v4M10 16v4'],
+['looks', 'Appearance', 'M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-.5-2 1-2h2a4 4 0 004-4c0-5-4-8-9-8zM7.5 12v.1M9.5 8v.1M14 7v.1'],
+['agents', 'Agents', 'M8 4h8v5H8zM6 13h12v7H6zM12 9v4M10 6.5v.1M14 6.5v.1'],
+['keys', 'Keys', 'M3 7h18v10H3zM7 11v.1M11 11v.1M15 11v.1M8 14h8'],
+['notes', 'Notifications', 'M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20h4'],
+['calls', 'Calls', 'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z'],
+['account', 'Account', 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'],
+['about', 'About', 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 7.6v.4']
+];
+const lookNames = [['ink', 'Ink'], ['graphite', 'Graphite'], ['midnight', 'Midnight'], ['moss', 'Moss'], ['paper', 'Paper'], ['sand', 'Sand']];
+// the code to scan: a drawing only, the same every time
+const qr = [];
+for (let y = 0; y < 21; y += 1) for (let x = 0; x < 21; x += 1) {
+const eye = (ax, ay) => { const dx = x - ax; const dy = y - ay; if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return null; return dx === 0 || dy === 0 || dx === 6 || dy === 6 || (dx > 1 && dx < 5 && dy > 1 && dy < 5); };
+const e = [eye(0, 0), eye(14, 0), eye(0, 14)].find((v) => v !== null);
+const near = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+const dark = e !== undefined ? e : near ? false : ((x * 7 + y * 13 + (x * y) % 5 + (x ^ y)) % 3 === 0);
+qr.push({ bg: dark ? '$ground' : 'transparent' });
+}
+const codeOk = /^\d{6}$/.test(s.code);
+return {
+railOpen: s.railOpen, railSmall: isOn('fold'),
+secs: secDefs.map((d) => ({ name: d[1], d: d[2], on: s.sec === d[0] ? 'true' : 'false', go: () => this.setState({ sec: d[0], pop: '', cap: '' }) })),
+isLooks: s.sec === 'looks', lookId: s.look,
+looks: lookNames.map((l) => ({ id: l[0], name: l[1], isOn: s.look === l[0], on: s.look === l[0] ? 'true' : 'false', fg: s.look === l[0] ? '$t1' : '$t2', pick: () => this.setState({ look: l[0] }) })),
+groups: (parts[s.sec] || []).map((g, i) => ({ name: g[0], top: i === 0 && s.sec !== 'looks' ? '0' : '26px', rows: g[1] })),
+pickModel: (m) => this.setState({ model: String(m || s.model), pop: '' }), pickEffort: (e) => this.setState({ effort: String(e || s.effort) }),
+anyPop: !!s.pop && s.pop !== 'two', closePop: () => this.setState({ pop: '' }),
+qrN: '21', qrPx: '6px', twoKey: 'J4KX 2MRT 9QPL 7WBD', twoBad: '', fdOpen: false, fdTitle: '', fdText: '', fdFields: [], fdBad: '', fdCls: 'b main', fdVerb: '', fdClose: noop, fdRun: noop, fdKey: noop,
+twoOpen: s.pop === 'two', closeTwo: () => this.setState({ pop: '', code: '' }), qr, code: s.code, typeCode: (e) => this.setState({ code: String((e && e.target && e.target.value) || '').replace(/\D/g, '').slice(0, 6) }),
+twoDeadS: codeOk ? 'false' : 'true', twoOp: codeOk ? '1' : '.45', turnOn: () => { if (codeOk) this.setState({ pop: '', two: true, code: '' }); }
+};
+}

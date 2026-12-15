@@ -1,0 +1,130 @@
+@title Branchy, third look: the standard
+@body
+<div style="width: 1440px; height: 900px; box-sizing: border-box; overflow: hidden; padding: 44px 56px; background: $ground; color: $t2; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; color-scheme: dark; -webkit-font-smoothing: antialiased">
+
+<h1 style="margin: 0; font-family: $serif; font-size: 40px; font-weight: 500; line-height: 1.1; letter-spacing: 0; color: $t1">Branchy, third look</h1>
+<div style="padding: 6px 0 30px; color: $t4">The page is a panel. A face shows what its agent does. A word, a number or a ring calls you, never a bare dot.</div>
+
+<div style="display: grid; grid-template-columns: 318px minmax(0, 1fr) 384px; column-gap: 48px">
+
+<div>
+<div style="font-size: 12px; font-weight: 500; color: $t4; padding-bottom: 10px">Type</div>
+<div style="font-family: $serif; font-size: 28px; font-weight: 500; line-height: 1.15; letter-spacing: 0; color: $t1">Cormorant Garamond</div>
+<div style="font-size: 12px; color: $t4; padding-bottom: 12px">The greeting and the name of the program. Nowhere else.</div>
+<div style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: $t1">Inter</div>
+<div style="font-size: 12px; color: $t4; padding-bottom: 12px">All you read and press: 14 a title, 13 the rest, 12 a label.</div>
+<div class="mono" style="font-size: 15px; color: $t1">IBM Plex Mono 09:30 +12 −4</div>
+<div style="font-size: 12px; color: $t4">What a machine wrote. Numbers keep their width.</div>
+
+<div style="font-size: 12px; font-weight: 500; color: $t4; padding: 28px 0 10px">Colour</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 8px">
+<sc-for list="{{tones}}" as="c" hint-placeholder-count="12">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="height: 28px; border-radius: 4px; box-sizing: border-box; border: 1px solid $frame; background: {{c.hex}}"></span><span style="font-size: 11px; color: $t3; white-space: nowrap">{{c.use}}</span></div>
+</sc-for>
+</div>
+
+<div style="font-size: 12px; font-weight: 500; color: $t4; padding: 28px 0 10px">A shape before a name</div>
+<div style="display: flex; align-items: center; gap: 22px; white-space: nowrap">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="display: block; width: 26px; height: 26px"><dc-import name="T3Face" who="Fable 5.2" size="26" hint-size="26px,26px"></dc-import></span>Agent</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 26px; height: 26px; box-sizing: border-box; border-radius: 8px; border: 1px solid $frame; background: $raised; color: $t1; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">A</span>Group</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: #1f3d3a; color: $t1; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">LE</span>Person</span>
+</div>
+
+<div style="font-size: 12px; font-weight: 500; color: $t4; padding: 28px 0 10px">Parts</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span class="b main">Send</span><span class="b line">Cancel</span><span class="b">Stop</span>
+<span style="display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: $lift; border: 1px solid $hair"><span class="tab" aria-selected="true" style="height: 24px">Chat</span><span class="tab" style="height: 24px">Terminal</span></span>
+<span class="chip">Design</span>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; padding-top: 14px; font-size: 12px; color: $t3"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>Worked for <span class="num">2:10</span><span style="color: $t4">· 7 steps</span></div>
+</div>
+
+<div>
+<div style="font-size: 12px; font-weight: 500; color: $t4; padding-bottom: 12px">A face shows what its agent does</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 18px">
+<sc-for list="{{states}}" as="f" hint-placeholder-count="8">
+<div><span style="display: block; width: 56px; height: 56px"><dc-import name="T3Face" who="{{f.who}}" size="56" state="{{f.state}}" ring="{{f.ring}}" hint-size="56px,56px"></dc-import></span><div style="padding-top: 9px; font-weight: 500; color: $t1">{{f.name}}</div><div style="font-size: 12px; line-height: 1.4; color: $t4; text-wrap: pretty">{{f.how}}</div></div>
+</sc-for>
+</div>
+
+<div style="font-size: 12px; font-weight: 500; color: $t4; padding: 30px 0 12px">What calls you: a word, a number or a ring</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; white-space: nowrap">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span class="badge ask">Approve</span><span class="badge ask">Asks</span><span class="badge ask">Replied</span><span style="font-size: 12px; color: $t4">an agent needs you</span></span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span class="count">3</span><span style="font-size: 12px; color: $t4">messages from people</span></span>
+<span style="display: inline-flex; align-items: center; gap: 10px"><span style="display: block; width: 22px; height: 22px"><dc-import name="T3Face" who="Sol 6.1" size="22" state="ask" ring="true" hint-size="22px,22px"></dc-import></span><span style="font-size: 12px; color: $t4">where no word fits</span></span>
+</div>
+
+<div style="font-size: 12px; font-weight: 500; color: $t4; padding: 26px 0 12px">The state of a group of things</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; white-space: nowrap">
+<sc-for list="{{signs}}" as="g" hint-placeholder-count="5">
+<span style="display: inline-flex; align-items: center; gap: 8px; color: $t2"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="{{g.ring}}" stroke-width="1.5" stroke-dasharray="{{g.dash}}" fill="{{g.disc}}"></circle><path d="{{g.d}}" fill="{{g.fill}}" stroke="{{g.line}}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{g.name}}</span>
+</sc-for>
+</div>
+
+<div style="font-size: 12px; font-weight: 500; color: $t4; padding: 26px 0 8px">What it does this moment</div>
+<div style="display: flex; align-items: center; gap: 10px; max-width: 520px; height: 34px; white-space: nowrap"><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="Fable 5.2" size="20" state="write" hint-size="20px,20px"></dc-import></span><span style="color: $t1">Writing…</span><span class="mono cut" style="flex: 1; font-size: 12px; color: $t3">src/checkout/Delivery.tsx<span style="margin-left: 10px; color: $green">+9</span><span style="margin-left: 6px; color: $red">−3</span></span><span class="mono" style="font-size: 12px; color: $t4">0:48</span></div>
+</div>
+
+<div>
+<div style="font-size: 12px; font-weight: 500; color: $t4; padding-bottom: 4px">Movement</div>
+<sc-for list="{{moves}}" as="m" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 12px; padding: 5px 0; border-bottom: 1px solid $hair; line-height: 1.4"><span style="font-weight: 500; color: $t1">{{m.what}}</span><span style="font-size: 12px; color: $t3">{{m.how}}</span></div>
+</sc-for>
+<div class="mono" style="padding-top: 8px; font-size: 12px; color: $t4">ease out: cubic-bezier(0.23, 1, 0.32, 1)</div>
+
+<div style="font-size: 12px; font-weight: 500; color: $t4; padding: 24px 0 4px">Rules</div>
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="8">
+<div style="padding: 5px 0; border-bottom: 1px solid $hair; line-height: 1.4"><span style="font-weight: 500; color: $t1">{{r.rule}}</span><span style="margin-left: 8px; font-size: 12px; color: $t4">{{r.why}}</span></div>
+</sc-for>
+</div>
+
+</div>
+</div>
+@logic
+renderVals() {
+// The third look, made from what he sent on 27 November: Linear's design file and agent pages, OpenBot, the animation
+// skills of Emil Kowalski and the interface rules of Vercel, on top of what he already decided. Branchy's own stays:
+// black and grey, green and red as the only signals, a serif greeting, a face for every model, three shapes.
+const glyphs = [
+['Waiting for you', '$red', 'none', 'none', 'M7 4.2v3.2M7 9.7v.1', 'none', '$red'],
+['Working', '$green', 'none', 'none', 'M7 3.5a3.5 3.5 0 010 7z', '$green', 'none'],
+['Paused', '$t4', 'none', 'none', 'M5.7 5v4M8.3 5v4', 'none', '$t4'],
+['Not started', '$t4', '1.4 2.3', 'none', '', 'none', 'none'],
+['Done', '$t3', 'none', '$t3', 'M4.6 7.2l1.7 1.7 3.1-3.6', 'none', '$ground']
+];
+return {
+tones: [['$ground', 'Ground'], ['$panel', 'Panel'], ['$raised', 'Raised'], ['$pick', 'Picked'], ['$hair', 'Hairline'], ['$frame', 'Frame'], ['$t1', 'Names'], ['$t2', 'Reading'], ['$t3', 'Controls'], ['$t4', 'Labels'], ['$green', 'Runs'], ['$red', 'Needs you']].map((t) => ({ hex: t[0], use: t[1] })),
+states: [
+['Fable 5.2', 'think', 'Thinking', 'The eyes look up, to one side, then the other.'],
+['Opus 5.5', 'read', 'Reading', 'The eyes follow a line and jump back.'],
+['Sonnet 5.5', 'write', 'Writing', 'The eyes look down and move along.'],
+['Haiku 5.5', 'run', 'Running', 'A green point crosses the chest.'],
+['Sol 6.1', 'ask', 'Needs you', 'It looks at you and blinks.'],
+['Terra 6.1', '', 'Awake', 'Still. It blinks now and then.'],
+['Gemini 3.1 Pro', 'stop', 'Stopped', 'Eyes half closed, greyer.'],
+['Grok', 'rest', 'At rest, paused', 'Eyes closed, the face dim.']
+].map((f) => ({ who: f[0], state: f[1], name: f[2], how: f[3], ring: 'false' })),
+signs: glyphs.map((g) => ({ name: g[0], ring: g[1], dash: g[2], disc: g[3], d: g[4], fill: g[5], line: g[6] })),
+moves: [
+['A press', 'Shrinks to 97%, 0.16 s.'],
+['A pop-up', 'Grows out of its button from 95%, 0.2 s.'],
+['A dialog', 'From 96%, 0.25 s. It leaves faster.'],
+['A name under the pointer', '0.125 s. Only the first one waits.'],
+['A colour under the pointer', '0.12 s.'],
+['A step that changes', 'Rises 4 px and fades in, 0.2 s.'],
+['A face at work', 'Jumps point by point. It never glides.'],
+['From the keyboard', 'Nothing moves.'],
+['Reduced motion', 'Fades stay, movement goes.']
+].map((m) => ({ what: m[0], how: m[1] })),
+rules: [
+['The page is a panel', 'The left side stands on the window.'],
+['One line per thing', 'A bar with a sign and a count over each group.'],
+['The face says it', 'No lamp and no line beside an agent.'],
+['Green runs, red needs you', 'Red only as a word, or a ring.'],
+['Nothing unasked', 'What is not set is not shown.'],
+['A pop-up, not a page', 'It opens at its button, closes beside it.'],
+['One person answers', 'A task has a maker. Agents have one lead, or none.'],
+['Nothing starts from nothing', 'No part grows from zero size.']
+].map((r) => ({ rule: r[0], why: r[1] }))
+};
+}

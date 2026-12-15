@@ -1,0 +1,146 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Branchy film</title>
+<style>
+  @font-face { font-family: 'Inter Variable'; font-weight: 100 900; src: url(../../site/fonts/inter-latin-wght-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-weight: 500; src: url(../../site/fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2'); }
+  @font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url(../../site/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2'); }
+  html, body { margin: 0; background: #08090a; }
+  canvas { display: block; width: 100vw; height: 56.25vw; }
+</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// The film of Branchy: the example screens, one part at a time, with a line of words to each.
+// draw(t) paints the picture for second t and nothing else, so it can be filmed live or frame by frame.
+const W = 1920, H = 1080
+const GROUND = '#08090a', T1 = '#f7f8f8', T3 = '#9c9da1', T4 = '#85878f', FRAME = '#2a2c31', GREEN = '#4cc38a'
+const SANS = "'Inter Variable', 'Segoe UI', sans-serif", SERIF = "'Cormorant Garamond', Georgia, serif", MONO = "'IBM Plex Mono', Consolas, monospace"
+const END = new URLSearchParams(location.search).get('end') || 'branchy.net'
+const ctx = document.getElementById('c').getContext('2d')
+const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
+const out = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3))
+const span = (t, a, b) => (t - a) / (b - a)
+const pics = {}
+const load = (name) => new Promise((done, fail) => { const i = new Image(); i.onload = () => { pics[name] = i; done() }; i.onerror = fail; i.src = (name === 'branchy-icon' ? '../../public/' : '../pitch/') + name + '.png' })
+
+// A screen: the picture, where the eye starts (the whole window) and where it goes. cx, cy and w are in the picture's own pixels.
+const SCREENS = [
+  { from: 4.0, to: 10.9, pic: 'home-top', focus: { cx: 1750, cy: 560, w: 2150 }, words: 'Everything that waits for you, in one place.' },
+  { from: 10.4, to: 17.9, pic: 'term', focus: { cx: 1860, cy: 700, w: 2100 }, words: 'Talk to Claude Code, Codex or a local model. Every step is one line.' },
+  { from: 20.6, to: 28.9, pic: 'work', focus: { cx: 2330, cy: 640, w: 2000 }, words: 'People and their agents on one task. One agent leads the others.' },
+  { from: 28.4, to: 36.4, pic: 'studio', focus: { cx: 1560, cy: 800, w: 2150 }, words: 'The folder an agent works in, as a board. Point at what you mean.' },
+]
+const TOTAL = 46.5
+const FADE = 0.55
+
+function rounded(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r) }
+
+function screen(s, t) {
+  const pic = pics[s.pic]
+  const alpha = Math.min(out(span(t, s.from, s.from + FADE)), 1 - ease(span(t, s.to - FADE, s.to)))
+  if (alpha <= 0) return
+  // The whole window with air around it, then towards the part that matters.
+  const whole = { cx: pic.width / 2, cy: pic.height / 2 + 40, w: Math.max(pic.width * 1.16, (pic.height + 360) * 16 / 9) }
+  const k = ease(span(t, s.from + 1.2, s.from + 4.6))
+  const cam = { cx: whole.cx + (s.focus.cx - whole.cx) * k, cy: whole.cy + (s.focus.cy - whole.cy) * k, w: whole.w + (s.focus.w - whole.w) * k }
+  const scale = W / cam.w
+  const x = W / 2 - cam.cx * scale, y = H / 2 - cam.cy * scale
+  ctx.save()
+  ctx.globalAlpha = alpha
+  ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 80 * scale * 3; ctx.shadowOffsetY = 30 * scale * 3
+  ctx.fillStyle = GROUND; rounded(x, y, pic.width * scale, pic.height * scale, 22 * scale * 2); ctx.fill()
+  ctx.shadowColor = 'transparent'
+  ctx.save(); rounded(x, y, pic.width * scale, pic.height * scale, 22 * scale * 2); ctx.clip()
+  ctx.imageSmoothingQuality = 'high'
+  ctx.drawImage(pic, x, y, pic.width * scale, pic.height * scale)
+  ctx.restore()
+  ctx.strokeStyle = FRAME; ctx.lineWidth = 2; rounded(x, y, pic.width * scale, pic.height * scale, 22 * scale * 2); ctx.stroke()
+  // The words, on a veil so that they read over any screen.
+  const veil = ctx.createLinearGradient(0, H - 330, 0, H)
+  veil.addColorStop(0, 'rgba(8,9,10,0)'); veil.addColorStop(0.55, 'rgba(8,9,10,.86)'); veil.addColorStop(1, 'rgba(8,9,10,.97)')
+  const said = out(span(t, s.from + 0.9, s.from + 1.6))
+  ctx.globalAlpha = alpha * said
+  ctx.fillStyle = veil; ctx.fillRect(0, H - 330, W, 330)
+  ctx.fillStyle = T1; ctx.font = `500 46px ${SANS}`; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'
+  ctx.fillText(s.words, 96, H - 92 + (1 - said) * 14)
+  ctx.fillStyle = T4; ctx.font = `400 20px ${MONO}`; ctx.textAlign = 'right'
+  ctx.fillText('example content', W - 96, H - 96)
+  ctx.restore()
+}
+
+function typed(text, t, from, speed) { return text.slice(0, Math.max(0, Math.floor((t - from) * speed))) }
+
+function card(t, from, to, big, small) {
+  const alpha = Math.min(out(span(t, from, from + 0.4)), 1 - ease(span(t, to - 0.5, to)))
+  if (alpha <= 0) return
+  ctx.save(); ctx.globalAlpha = alpha
+  ctx.fillStyle = T1; ctx.font = `500 118px ${SERIF}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'
+  const full = ctx.measureText(big).width
+  const now = typed(big, t, from + 0.35, 26)
+  const x = (W - full) / 2, y = small ? H / 2 - 6 : H / 2 + 36
+  ctx.fillText(now, x, y)
+  if (now.length < big.length || Math.floor(t * 2) % 2 === 0) { ctx.fillStyle = GREEN; ctx.fillRect(x + ctx.measureText(now).width + 10, y - 84, 5, 96) }
+  if (small) {
+    const shown = out(span(t, from + 0.35 + big.length / 26 + 0.3, from + 0.35 + big.length / 26 + 1.0))
+    ctx.globalAlpha = alpha * shown
+    ctx.fillStyle = T3; ctx.font = `400 38px ${SANS}`; ctx.textAlign = 'center'
+    ctx.fillText(small, W / 2, y + 96 + (1 - shown) * 12)
+  }
+  ctx.restore()
+}
+
+function name(t, from, to, lines) {
+  const alpha = Math.min(out(span(t, from, from + 0.7)), 1 - ease(span(t, to - 0.5, to)))
+  if (alpha <= 0) return
+  ctx.save(); ctx.globalAlpha = alpha
+  const grow = 1 + 0.03 * out(span(t, from, to))
+  ctx.translate(W / 2, H / 2 - 70); ctx.scale(grow, grow)
+  ctx.font = `500 168px ${SERIF}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'
+  const word = ctx.measureText('Branchy').width, mark = 124, gap = 34
+  const left = -(mark + gap + word) / 2
+  ctx.drawImage(pics['branchy-icon'], left, -mark / 2 - 4, mark, mark)
+  ctx.fillStyle = T1; ctx.fillText('Branchy', left + mark + gap, 0)
+  ctx.restore()
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'
+  lines.forEach((line, i) => {
+    const shown = out(span(t, from + 0.9 + i * 0.7, from + 1.6 + i * 0.7))
+    ctx.globalAlpha = alpha * shown
+    ctx.fillStyle = line.colour; ctx.font = line.font
+    const y = H / 2 + 108 + i * 78
+    // Typed words grow from where the whole line will begin, so they do not slide while they are written.
+    if (line.type) { ctx.textAlign = 'left'; ctx.fillText(typed(line.text, t, from + 0.9 + i * 0.7, 30), (W - ctx.measureText(line.text).width) / 2, y); ctx.textAlign = 'center' } else ctx.fillText(line.text, W / 2, y + (1 - shown) * 12)
+  })
+  ctx.restore()
+}
+
+function draw(t) {
+  ctx.globalAlpha = 1; ctx.fillStyle = GROUND; ctx.fillRect(0, 0, W, H)
+  name(t, 0.3, 4.2, [{ text: 'One workspace for you, your team and your AI agents.', colour: T3, font: `400 42px ${SANS}`, type: true }])
+  for (const s of SCREENS) screen(s, t)
+  card(t, 17.7, 20.9, 'Then bring your team.')
+  card(t, 36.2, 41.2, 'Your work stays on your computer.', 'Agents run on your machine. The hub you share never sees what they did.')
+  name(t, 41.0, TOTAL + 1, [{ text: 'Open source.', colour: T1, font: `500 46px ${SANS}` }, { text: END, colour: T3, font: `400 34px ${MONO}` }])
+}
+
+const ready = Promise.all([...['home-top', 'term', 'work', 'studio', 'branchy-icon'].map(load), document.fonts.load(`500 40px ${SANS}`), document.fonts.load(`500 40px ${SERIF}`), document.fonts.load(`400 20px ${MONO}`)]).then(() => { draw(0); return true })
+window.film = { TOTAL, draw, ready }
+
+// Filmed live: the canvas is recorded while the clock runs, and the file is handed to the page's own server.
+window.record = async (type, bits) => {
+  await ready
+  const stream = document.getElementById('c').captureStream(30)
+  const recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: bits })
+  const parts = []
+  recorder.ondataavailable = (e) => e.data.size && parts.push(e.data)
+  const stopped = new Promise((r) => (recorder.onstop = r))
+  draw(0); recorder.start(1000)
+  const began = performance.now()
+  let frames = 0
+  await new Promise((done) => { const tick = () => { const t = (performance.now() - began) / 1000; draw(Math.min(t, TOTAL)); frames++; t >= TOTAL + 0.3 ? done() : requestAnimationFrame(tick) }; requestAnimationFrame(tick) })
+  recorder.stop(); await stopped
+  const blob = new Blob(parts, { type })
+  const name = 'branchy.' + (type.includes('mp4') ? 'mp4' : 'webm')
+  await fetch('/put/' + name, { method: 'PUT', body: blob })
+  return name + ' ' + blob.size + ' bytes, ' + frames + ' frames drawn in ' + ((performance.now() - began) / 1000).toFixed(1) + ' s'
+}
+</script>

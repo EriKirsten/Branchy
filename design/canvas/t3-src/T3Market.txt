@@ -1,0 +1,943 @@
+@title Market in the third look: models, kits, skills, connections, applications
+@props start
+@css
+.box{transition:border-color .12s ease}
+.box:focus-within{border-color:$strong}
+.tog{display:inline-flex;align-items:center;gap:6px;height:26px;box-sizing:border-box;padding:0 9px 0 5px;border-radius:13px;border:1px solid $frame;color:$t3;font-size:12px;white-space:nowrap;transition:background-color .12s ease,color .12s ease,border-color .12s ease,transform .16s $out}
+.tog:active{transform:scale(.97)}
+.tog[aria-pressed="true"]{background:$pick;border-color:$strong;color:$t1}
+.knob{transition:transform .16s $out,background-color .12s ease}
+.turn{transition:transform .16s $out}
+.clamp3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere;white-space:normal}
+.sw{flex:none;width:26px;height:14px;border-radius:7px;transition:background-color .12s ease}
+.sw>span{display:block;width:10px;height:10px;margin:2px;border-radius:50%}
+.own{display:inline-flex;align-items:center;box-sizing:border-box;border:1px solid $frame;border-radius:6px;background:$ground;color:$t4;transition:border-color .12s ease}
+.own:focus-within{border-color:$strong}
+.grow{display:block;box-sizing:border-box;background:none;border:0;outline:none;resize:none;overflow-y:auto}
+.job{transition:background-color .12s ease,color .12s ease}
+.mk{display:flex;flex-direction:column;justify-content:space-between;height:76px;box-sizing:border-box;padding:12px;border:1px solid $frame;border-radius:8px;transition:background-color .12s ease,border-color .12s ease,transform .16s $out}
+.mk:active{transform:scale(.98)}
+.mk[aria-pressed="true"]{background:$pick;border-color:$strong}
+.opt[aria-selected="true"]{background:$pick;color:$t1}
+.opt.del{color:#f27f7f}
+@media (hover:hover) and (pointer:fine){.tog:hover{border-color:$strong;color:$t1}.job:hover{background:$pick;color:$t1}.opt.del:hover{background:$rtint;color:#f27f7f}.mk:hover{border-color:$strong}}
+@media (prefers-reduced-motion:reduce){.mk:active{transform:none}}
+@body
+<div style="position: relative; display: flex; height: 900px; overflow: hidden; background: $ground; color: $t2; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; color-scheme: dark; -webkit-font-smoothing: antialiased">
+<dc-import name="T3Rail" place="market" hint-size="240px,900px"></dc-import>
+<main style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; margin: 8px 8px 8px 0; border: 1px solid $hair; border-radius: 10px; background: $panel; overflow: hidden">
+
+<header style="flex: none; display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 12px 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<h1 style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">Market</h1>
+<span role="tablist" aria-label="What the Market holds" style="display: inline-flex; gap: 2px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button class="tab" role="tab" aria-selected="{{t.on}}" onClick="{{t.set}}">{{t.name}}<span class="num" style="font-weight: 400; color: $t4">{{t.num}}</span></button></sc-for>
+</span>
+<span style="flex: 1"></span>
+<span style="position: relative; display: inline-flex">
+<button class="b line" aria-haspopup="{{addHas}}" aria-expanded="{{popOpen}}" onClick="{{pressAdd}}" style="padding: 0 10px 0 8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{addWord}}</button>
+<sc-if value="{{popOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="{{addWord}}" style="position: absolute; right: 0; top: calc(100% + 6px); z-index: 12; width: {{popW}}; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top right">
+<sc-if value="{{popIsWays}}" hint-placeholder-val="{{true}}"><sc-for list="{{ways}}" as="m" hint-placeholder-count="3"><button class="opt" role="menuitem" onClick="{{m.go}}" style="min-height: 32px; gap: 10px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; opacity: .75"><path d="{{m.d}}"></path></svg><span class="cut" style="flex: 0 1 auto; color: $t1">{{m.name}}</span><span class="cut" style="flex: 1 1 0; font-size: 12px; color: $t4">{{m.sub}}</span><sc-if value="{{m.paid}}" hint-placeholder-val="{{false}}"><span class="badge soft">Paid plan</span></sc-if><sc-if value="{{m.more}}" hint-placeholder-val="{{false}}"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></sc-if></button></sc-for></sc-if>
+<sc-if value="{{popIsList}}" hint-placeholder-val="{{false}}">
+<button class="opt" onClick="{{popBack}}" style="gap: 8px; font-size: 12px; font-weight: 500; color: $t4"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg>{{popTitle}}</button>
+<div style="height: 1px; margin: 4px -4px; background: $frame"></div>
+<sc-for list="{{popRows}}" as="r" hint-placeholder-count="3"><button class="opt" role="menuitem" onClick="{{r.go}}" style="min-height: 32px; gap: 10px"><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{r.model}}" size="20" hint-size="20px,20px"></dc-import></span><span class="cut" style="flex: 1; color: $t1">{{r.name}}</span><span style="flex: none; font-size: 12px; color: $t4">{{r.note}}</span></button></sc-for>
+</sc-if>
+</div></sc-if>
+</span>
+</header>
+
+<div class="scroll" style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 24px">
+
+<sc-if value="{{isModels}}" hint-placeholder-val="{{true}}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 20px 20px 0">
+<sc-for list="{{subs}}" as="k" hint-placeholder-count="8">
+<button class="{{k.cls}}" aria-haspopup="dialog" onClick="{{k.open}}" style="position: relative; display: flex; flex-direction: column; align-items: stretch; min-height: 214px; box-sizing: border-box; padding: 15px 16px 16px; border: 1px solid $hair; border-radius: 10px; background: $lift">
+<span class="{{k.arrowCls}}" aria-hidden="true" style="position: absolute; right: 13px; top: 13px; display: flex; color: $t3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L17 7M9.5 7H17v7.5"></path></svg></span>
+<span style="display: block; height: 18px; font-size: 12px; font-weight: 500; color: $t4">{{k.maker}}</span>
+<span style="display: flex; align-items: center; height: 26px; margin-top: 1px; padding-right: 20px; white-space: nowrap">
+<span class="cut" style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: $t1">{{k.name}}</span>
+<sc-if value="{{k.isNamed}}" hint-placeholder-val="{{true}}"><span style="flex: none; margin-left: 6px; font-size: 15px; color: $t3">“{{k.mark}}”</span></sc-if>
+</span>
+<sc-if value="{{k.hasUse}}" hint-placeholder-val="{{true}}">
+<span style="display: flex; align-items: baseline; gap: 8px; height: 30px; margin-top: 12px; white-space: nowrap"><span class="num" style="font-size: 22px; font-weight: 600; line-height: 30px; letter-spacing: -0.02em; color: {{k.useFg}}">{{k.use}}</span><span style="flex: 1"></span><span class="num" style="font-size: 12px; color: {{k.noteFg}}">{{k.note}}</span></span>
+<span role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{k.useNum}}" aria-label="{{k.useTip}}" style="display: flex; gap: 3px; margin-top: 7px"><sc-for list="{{k.segs}}" as="g" hint-placeholder-count="20"><span style="flex: 1; height: 6px; border-radius: 1.5px; background: {{g.bg}}"></span></sc-for></span>
+</sc-if>
+<sc-if value="{{k.hasWord}}" hint-placeholder-val="{{false}}">
+<span style="display: flex; align-items: center; gap: 8px; height: 30px; margin-top: 12px; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{k.d}}"></path></svg><span class="mono cut" style="font-size: 12px; color: $t3">{{k.word}}</span></span>
+</sc-if>
+<span style="flex: 1; min-height: 14px"></span>
+<span style="display: flex; flex-wrap: wrap; gap: 10px 16px; padding-top: 13px; border-top: 1px solid $hair">
+<sc-for list="{{k.models}}" as="m" hint-placeholder-count="3"><span style="display: flex; flex-direction: column; gap: 5px"><span style="display: block; width: 28px; height: 28px"><dc-import name="T3Face" who="{{m.name}}" size="28" tip="false" hint-size="28px,28px"></dc-import></span><span style="font-size: 12px; line-height: 1.3; color: $t3; white-space: nowrap">{{m.name}}<sc-if value="{{m.hasOwn}}" hint-placeholder-val="{{false}}"><span style="margin-left: 4px; color: $t4">“{{m.own}}”</span></sc-if></span></span></sc-for>
+</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isKits}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{kitGroups}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 8px; height: 28px; margin: 18px 20px 6px; font-size: 12px; font-weight: 500; color: $t4">{{g.name}}<span class="num" style="font-weight: 400">{{g.count}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0 20px">
+<sc-for list="{{g.rows}}" as="k" hint-placeholder-count="3">
+<div class="hov" style="position: relative; min-width: 0">
+<button class="{{k.cls}}" aria-haspopup="dialog" onClick="{{k.open}}" style="display: flex; flex-direction: column; width: 100%; height: 168px; box-sizing: border-box; padding: 16px; border: 1px solid $hair; border-radius: 10px; background: $lift">
+<span class="cut" style="max-width: calc(100% - 26px); font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">{{k.name}}</span>
+<span style="margin-top: 3px; font-size: 12px; line-height: 1.45; color: $t3; text-wrap: pretty">{{k.what}}</span>
+<span style="flex: 1"></span>
+<span style="display: flex; gap: 4px; height: 24px"><sc-for list="{{k.agents}}" as="a" hint-placeholder-count="3"><span style="display: block; width: 24px; height: 24px"><dc-import name="T3Face" who="{{a.model}}" size="24" note="{{a.note}}" hint-size="24px,24px"></dc-import></span></sc-for></span>
+<span style="display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 10px; font-size: 12px; color: $t4; white-space: nowrap"><span class="num cut" style="flex: 1">{{k.sum}}</span><span aria-label="{{k.ownerTip}}" style="flex: none; display: inline-flex; align-items: center; gap: 6px">{{k.ownerWord}}<span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: {{k.oBg}}; color: {{k.oFg}}; font-size: 7.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{k.oMark}}</span></span></span>
+</button>
+<button class="ic onhov" aria-haspopup="menu" aria-expanded="{{k.menuOpen}}" aria-label="{{k.menuLabel}}" onClick="{{k.toggleMenu}}" style="position: absolute; right: 8px; top: 9px"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg></button>
+<sc-if value="{{k.hasMenu}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="{{k.menuLabel}}" style="position: absolute; right: 8px; top: 41px; z-index: 12; width: 168px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top right"><sc-for list="{{k.menu}}" as="o" hint-placeholder-count="3"><sc-if value="{{o.line}}" hint-placeholder-val="{{false}}"><div style="height: 1px; margin: 4px -4px; background: $frame"></div></sc-if><button class="{{o.cls}}" role="menuitem" onClick="{{o.go}}">{{o.name}}</button></sc-for></div></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{isSkills}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{skillGroups}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 8px; height: 28px; margin: 18px 20px 6px; font-size: 12px; font-weight: 500; color: $t4">{{g.name}}<span class="num" style="font-weight: 400">{{g.count}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 20px">
+<sc-for list="{{g.rows}}" as="k" hint-placeholder-count="4">
+<div class="hov" style="position: relative">
+<button class="{{k.cls}}" aria-haspopup="dialog" onClick="{{k.open}}" style="display: grid; grid-template-columns: 250px minmax(0, 1fr) 110px 86px 28px; column-gap: 14px; align-items: center; width: 100%; height: 52px; box-sizing: border-box; padding: 0 10px 0 16px; border: 1px solid $frame; border-radius: 8px; white-space: nowrap">
+<span class="mono cut" style="font-size: 13px; color: $t1">{{k.name}}</span>
+<span class="cut" style="color: $t3">{{k.what}}</span>
+<span class="cut num" style="font-size: 12px; color: $t4">{{k.used}}</span>
+<span style="display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 12px; color: $t4">{{k.ownerWord}}<sc-if value="{{k.locked}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Comes with Branchy: it cannot be changed" style="flex: none"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3"></path></svg></sc-if><sc-if value="{{k.open2}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: {{k.oBg}}; color: {{k.oFg}}; font-size: 7.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{k.oMark}}</span></sc-if></span>
+<span></span>
+</button>
+<sc-if value="{{k.mine}}" hint-placeholder-val="{{true}}"><button class="ic onhov" aria-haspopup="menu" aria-expanded="{{k.menuOpen}}" aria-label="{{k.menuLabel}}" onClick="{{k.toggleMenu}}" style="position: absolute; right: 10px; top: 12px"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg></button></sc-if>
+<sc-if value="{{k.hasMenu}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="{{k.menuLabel}}" style="position: absolute; right: 10px; top: 44px; z-index: 12; width: 168px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top right"><sc-for list="{{k.menu}}" as="o" hint-placeholder-count="2"><sc-if value="{{o.line}}" hint-placeholder-val="{{false}}"><div style="height: 1px; margin: 4px -4px; background: $frame"></div></sc-if><button class="{{o.cls}}" role="menuitem" onClick="{{o.go}}">{{o.name}}</button></sc-for></div></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{isConns}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{conns}}" as="k" hint-placeholder-count="5">
+<sc-if value="{{k.on}}" hint-placeholder-val="{{true}}">
+<button class="{{k.cls}}" aria-haspopup="dialog" onClick="{{k.open}}" style="display: grid; grid-template-columns: 24px 150px minmax(0, 1fr) auto 104px; column-gap: 14px; align-items: center; width: 100%; height: 46px; box-sizing: border-box; padding: 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span aria-hidden="true" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 1px solid $frame; background: $raised; color: $t1; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{k.mark}}</span>
+<span class="cut" style="font-weight: 500; color: $t1">{{k.name}}</span>
+<span class="cut" style="color: $t3">{{k.what}}</span>
+<span style="display: inline-flex; gap: 6px"><sc-for list="{{k.accounts}}" as="a" hint-placeholder-count="2"><span class="chip mono" style="font-size: 11px">{{a.name}}<sc-if value="{{a.hasWord}}" hint-placeholder-val="{{false}}"><span style="font-family: $font; font-size: 11px; font-weight: 500; color: {{a.wordFg}}">{{a.word}}</span></sc-if></span></sc-for></span>
+<span style="display: flex; justify-content: flex-end"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: $t3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Connected</span></span>
+</button>
+</sc-if>
+<sc-if value="{{k.off}}" hint-placeholder-val="{{false}}">
+<div class="{{k.cls}}" style="display: grid; grid-template-columns: 24px 150px minmax(0, 1fr) auto 104px; column-gap: 14px; align-items: center; height: 46px; padding: 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span aria-hidden="true" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 1px solid $frame; background: $raised; color: $t1; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{k.mark}}</span>
+<span class="cut" style="font-weight: 500; color: $t1">{{k.name}}</span>
+<span class="cut" style="color: $t3">{{k.what}}</span>
+<span></span>
+<span style="display: flex; justify-content: flex-end"><button class="b line" aria-haspopup="dialog" onClick="{{k.connect}}" style="height: 26px">Connect</button></span>
+</div>
+</sc-if>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{isApps}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{apps}}" as="k" hint-placeholder-count="4">
+<button class="{{k.cls}}" aria-haspopup="dialog" onClick="{{k.open}}" style="display: grid; grid-template-columns: 24px {{k.w}} 220px minmax(0, 1fr); column-gap: 14px; align-items: center; width: 100%; height: 46px; box-sizing: border-box; padding: 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span aria-hidden="true" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 1px solid $frame; background: $raised; color: $t1; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{k.mark}}</span>
+<span class="cut" style="font-weight: 500; color: $t1">{{k.name}}</span>
+<span class="cut" style="color: $t3">{{k.opens}}</span>
+<span class="mono cut" style="font-size: 12px; color: $t4">{{k.path}}</span>
+</button>
+</sc-for>
+</sc-if>
+
+</div>
+</main>
+
+<sc-if value="{{anyPop}}" hint-placeholder-val="{{false}}"><button aria-label="Close" onClick="{{closePops}}" style="position: absolute; inset: 0; z-index: 5; cursor: default"></button></sc-if>
+
+<sc-if value="{{dlgOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding-top: {{dlgTop}}">
+<button class="shade" aria-label="Close" onClick="{{pressShade}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="{{dlgCls}}" role="dialog" aria-modal="true" aria-label="{{dlgTitle}}" onDragOver="{{dragOver}}" onDragLeave="{{dragLeave}}" onDrop="{{dropFile}}" style="position: relative; width: {{dlgW}}; box-sizing: border-box; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<sc-if value="{{dpop}}" hint-placeholder-val="{{false}}"><button aria-label="Close the list" onClick="{{closeDpop}}" style="position: absolute; inset: -600px; z-index: 2; cursor: default"></button></sc-if>
+<sc-if value="{{dlgBusy}}" hint-placeholder-val="{{false}}"><div aria-hidden="true" style="position: absolute; inset: 0; z-index: 4; border-radius: 12px; cursor: progress"></div></sc-if>
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px 0 16px; font-size: 12px; color: $t3; white-space: nowrap">Market<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
+<sc-if value="{{dlgHasMid}}" hint-placeholder-val="{{false}}"><button class="b" onClick="{{dlgMid}}" style="height: 24px; margin: 0 -6px; padding: 0 6px; font-size: 13px; font-weight: 400">{{dlgMidWord}}</button><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></sc-if>
+<sc-if value="{{dlgHasMark}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="flex: none; width: 18px; height: 18px; box-sizing: border-box; border-radius: 5px; border: 1px solid $frame; background: $pick; color: $t1; font-size: 9.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{dlgMark}}</span></sc-if>
+<span style="color: $t1">{{dlgTitle}}</span>
+<sc-if value="{{dlgHasFrom}}" hint-placeholder-val="{{false}}"><span class="cut" style="color: $t4">{{dlgFrom}}</span></sc-if>
+<sc-if value="{{dlgPaid}}" hint-placeholder-val="{{false}}"><span class="badge soft">Paid plan</span></sc-if>
+<span style="flex: 1"></span>
+<sc-if value="{{mxHasRefresh}}" hint-placeholder-val="{{false}}"><button class="ic" aria-label="Refresh" data-tip="Refresh" onClick="{{mxRefresh}}"><svg class="{{mxSpinCls}}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 11-2.340-5.660M20 4v5h-5"></path></svg></button></sc-if>
+<button class="ic" aria-label="Close" onClick="{{closeDlg}}" style="opacity: {{dlgCloseOp}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+
+<sc-if value="{{isKitDlg}}" hint-placeholder-val="{{false}}">
+<div style="padding: 4px 16px 0">
+<input type="text" aria-label="Name of the kit" placeholder="Kit name…" autocomplete="off" value="{{kName}}" onChange="{{typeKName}}" style="display: block; width: 100%; box-sizing: border-box; background: none; border: 0; outline: none; padding: 4px 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: $t1">
+<textarea class="grow scroll" rows="1" aria-label="What the kit is for" placeholder="What is it for…" value="{{kWhat}}" onChange="{{typeKWhat}}" style="width: 100%; height: {{kWhatH}}; margin: 4px 0 12px; padding: 0; font-size: 14px; line-height: 22px; color: $t2"></textarea>
+</div>
+<div style="padding: 12px 16px 6px; border-top: 1px solid $frame">
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; margin-bottom: 8px">
+<span style="font-size: 12px; color: $t4">How they work</span>
+<span role="group" aria-label="How they work" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{kHow}}" as="h" hint-placeholder-count="3"><button class="tog" aria-pressed="{{h.on}}" onClick="{{h.set}}" style="padding: 0 10px 0 {{h.padL}}"><sc-if value="{{h.hasFace}}" hint-placeholder-val="{{false}}"><span style="flex: none; display: block; width: 16px; height: 16px"><dc-import name="T3Face" who="{{h.model}}" size="16" tip="false" hint-size="16px,16px"></dc-import></span></sc-if>{{h.name}}</button></sc-for></span>
+</div>
+<sc-for list="{{kAgents}}" as="a" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 24px 150px minmax(0, 1fr) auto 84px 28px; column-gap: 10px; align-items: center; height: 40px; white-space: nowrap">
+<span style="display: block; width: 24px; height: 24px"><dc-import name="T3Face" who="{{a.model}}" size="24" tip="false" hint-size="24px,24px"></dc-import></span>
+<span style="position: relative; display: inline-flex; min-width: 0">
+<button class="b" aria-haspopup="dialog" aria-expanded="{{a.mOpen}}" aria-label="{{a.modelLabel}}" onClick="{{a.toggleModel}}" style="max-width: 100%; margin-left: -6px; padding: 0 6px 0 6px; color: $t1"><span class="cut">{{a.model}}</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{a.mOpen}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: -6px; top: calc(100% + 4px); z-index: 3"><dc-import name="T3Models" cur="{{a.model}}" many="true" on-pick="{{a.pick}}" from="top left" tall="330px" hint-size="300px,330px"></dc-import></div></sc-if>
+</span>
+<button class="job" aria-expanded="{{a.open}}" aria-label="{{a.jobLabel}}" onClick="{{a.toggle}}" style="display: flex; align-items: center; gap: 6px; min-width: 0; height: 28px; padding: 0 8px; border-radius: 6px; color: {{a.jobFg}}"><span class="cut">{{a.job}}</span><svg class="turn" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: {{a.turn}}"><path d="M9 6l6 6-6 6"></path></svg></button>
+<span><sc-if value="{{a.lead}}" hint-placeholder-val="{{false}}"><span class="badge soft">Leads</span></sc-if></span>
+<span style="position: relative; display: flex; justify-content: flex-end">
+<button class="b" aria-haspopup="menu" aria-expanded="{{a.eOpen}}" aria-label="{{a.effortLabel}}" data-tip="Effort" onClick="{{a.toggleEffort}}" style="padding: 0 6px 0 8px; font-weight: 400; color: $t2">{{a.effort}}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{a.eOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="Effort" style="position: absolute; right: 0; top: calc(100% + 4px); z-index: 3; width: 128px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top right"><sc-for list="{{a.efforts}}" as="e" hint-placeholder-count="4"><button class="opt" role="menuitemradio" aria-checked="{{e.on}}" onClick="{{e.set}}"><span style="flex: 1">{{e.name}}</span><sc-if value="{{e.picked}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t1" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button></sc-for></div></sc-if>
+</span>
+<button class="ic" aria-label="{{a.dropLabel}}" data-tip="Take out" onClick="{{a.drop}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<sc-if value="{{a.open}}" hint-placeholder-val="{{false}}"><div class="msgin" style="padding: 2px 0 10px 34px"><div class="box" style="border: 1px solid $frame; border-radius: 8px; background: $ground">
+<textarea class="grow scroll" rows="1" aria-label="{{a.promptLabel}}" placeholder="What should it do…" value="{{a.prompt}}" onChange="{{a.type}}" style="width: 100%; height: {{a.promptH}}; margin: 10px 0 0; padding: 0 12px; font-size: 13px; line-height: 21px; color: $t2"></textarea>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px 8px"><button class="ic" aria-label="Add a file" data-tip="Add a file" onClick="{{a.addFile}}" style="width: 24px; height: 24px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><sc-for list="{{a.files}}" as="f" hint-placeholder-count="1"><span class="chip msgin" style="height: 22px; padding: 0 3px 0 8px; gap: 3px; color: $t2"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4"></path></svg><span style="margin: 0 2px 0 3px">{{f.name}}</span><button aria-label="{{f.label}}" onClick="{{f.drop}}" style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 8px; color: $t4"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span></sc-for></div>
+</div></div></sc-if>
+</sc-for>
+<div style="position: relative; display: flex; align-items: center; height: 36px">
+<button class="b" aria-haspopup="dialog" aria-expanded="{{kAddOpen}}" onClick="{{toggleKAdd}}" style="margin-left: -8px; padding: 0 8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add agent</button>
+<sc-if value="{{kAddOpen}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: -8px; top: calc(100% + 2px); z-index: 3"><dc-import name="T3Models" many="true" on-pick="{{addAgent}}" from="top left" tall="330px" hint-size="300px,330px"></dc-import></div></sc-if>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); row-gap: 10px; align-items: center; padding: 12px 16px 14px; border-top: 1px solid $frame">
+<span style="font-size: 12px; color: $t4">Skills</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{kSkills}}" as="x" hint-placeholder-count="2"><button class="tog mono" aria-pressed="true" aria-label="{{x.label}}" onClick="{{x.drop}}" style="padding: 0 8px 0 10px; font-size: 12px">{{x.name}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-for>
+<span style="position: relative; display: inline-flex"><button class="tog" aria-haspopup="menu" aria-expanded="{{kSkOpen}}" aria-label="Add a skill" onClick="{{toggleKSk}}" style="padding: 0 9px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.27" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button>
+<sc-if value="{{kSkOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="Skills" style="position: absolute; left: 0; top: calc(100% + 6px); z-index: 3; width: 200px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top left"><sc-for list="{{kSkLeft}}" as="o" hint-placeholder-count="4"><button class="opt mono" role="menuitem" onClick="{{o.add}}" style="font-size: 12px">{{o.name}}</button></sc-for><sc-if value="{{kSkNone}}" hint-placeholder-val="{{false}}"><div style="padding: 6px 8px; color: $t4">It has them all.</div></sc-if></div></sc-if></span></span>
+<span style="font-size: 12px; color: $t4">Connections</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{kConns}}" as="x" hint-placeholder-count="2"><button class="tog" aria-pressed="true" aria-label="{{x.label}}" onClick="{{x.drop}}" style="padding: 0 8px 0 10px">{{x.name}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-for>
+<span style="position: relative; display: inline-flex"><button class="tog" aria-haspopup="menu" aria-expanded="{{kCnOpen}}" aria-label="Add a connection" onClick="{{toggleKCn}}" style="padding: 0 9px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.27" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button>
+<sc-if value="{{kCnOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="Connections" style="position: absolute; left: 0; top: calc(100% + 6px); z-index: 3; width: 200px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top left"><sc-for list="{{kCnLeft}}" as="o" hint-placeholder-count="3"><button class="opt" role="menuitem" onClick="{{o.add}}">{{o.name}}</button></sc-for><sc-if value="{{kCnNone}}" hint-placeholder-val="{{false}}"><div style="padding: 6px 8px; color: $t4">It has them all.</div></sc-if></div></sc-if></span></span>
+</div>
+<div style="padding: 10px 16px 8px; border-top: 1px solid $frame">
+<div style="height: 24px; font-size: 12px; color: $t4">Tasks it starts with</div>
+<sc-for list="{{kTasks}}" as="x" hint-placeholder-count="3">
+<div style="display: flex; align-items: flex-start; gap: 10px; min-height: 32px"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex: none; margin-top: 9px"><circle cx="7" cy="7" r="5.5" stroke="$t4" stroke-width="1.5" stroke-dasharray="1.4 2.3"></circle></svg>
+<sc-if value="{{x.shown}}" hint-placeholder-val="{{true}}"><button class="job" aria-label="{{x.label}}" onClick="{{x.edit}}" style="flex: 1; min-width: 0; margin: 0 -6px; padding: 5px 6px 6px; border-radius: 6px; line-height: 21px; color: $t2; cursor: text"><span class="clamp3">{{x.name}}</span></button></sc-if>
+<sc-if value="{{x.editing}}" hint-placeholder-val="{{false}}"><textarea class="grow scroll" rows="1" aria-label="{{x.label}}" autofocus value="{{x.name}}" onChange="{{x.type}}" onKeyDown="{{x.key}}" onBlur="{{x.done}}" style="flex: 1; min-width: 0; height: {{x.h}}; margin: 5px 0 6px; padding: 0; line-height: 21px; color: $t1"></textarea></sc-if>
+<button class="ic" aria-label="{{x.dropLabel}}" data-tip="Take out" onClick="{{x.drop}}" style="margin-top: 2px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+</sc-for>
+<div style="display: flex; align-items: flex-start; gap: 10px; min-height: 32px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.57" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 9px"><path d="M12 5v14M5 12h14"></path></svg><textarea class="grow scroll" rows="1" aria-label="Another task" placeholder="Add a task…" value="{{kNewTask}}" onChange="{{typeNewTask}}" onKeyDown="{{keyNewTask}}" style="flex: 1; min-width: 0; height: {{kNewH}}; margin: 5px 0 6px; padding: 0; line-height: 21px; color: $t1"></textarea><sc-if value="{{kHasNewTask}}" hint-placeholder-val="{{false}}"><button class="b" onClick="{{addTask}}" style="height: 24px; margin-top: 4px; padding: 0 8px; font-size: 12px">Add</button></sc-if></div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-top: 1px solid $frame"><span class="cut" style="flex: none; max-width: 260px; font-size: 12px; color: $t4">{{kFrom}}</span><span style="flex: 1; min-width: 0; text-align: center; white-space: nowrap"><sc-if value="{{warnOn}}" hint-placeholder-val="{{false}}"><span class="warn" role="alert">Save your changes, or close with ×</span></sc-if></span>
+<sc-if value="{{kIsOld}}" hint-placeholder-val="{{true}}"><a class="b line" href="{{kTalkHref}}">Start a conversation</a><a class="{{kUseCls}}" href="{{kUseHref}}" style="padding: 0 12px">Use in a new task</a></sc-if>
+<sc-if value="{{kIsNew}}" hint-placeholder-val="{{false}}"><button class="b" onClick="{{closeDlg}}">Cancel</button></sc-if>
+<button class="{{kSaveCls}}" onClick="{{saveKit}}" style="padding: 0 12px">{{kSaveWord}}</button></div>
+<sc-if value="{{kDrop}}" hint-placeholder-val="{{false}}"><div class="drop"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"></path></svg>Drop the file here</div></sc-if>
+</sc-if>
+
+<sc-if value="{{isSkillDlg}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{skIsAsk}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 16px 14px; opacity: {{skAskOp}}">
+<sc-if value="{{skAskHasName}}" hint-placeholder-val="{{true}}"><div style="display: flex; align-items: center; height: 34px"><span class="mono" aria-hidden="true" style="font-size: 16px; font-weight: 500; color: $t4">/</span><input class="mono" type="text" aria-label="Name of the skill" placeholder="name" autocomplete="off" spellcheck="false" value="{{skName}}" onChange="{{typeSkName}}" onBlur="{{fixSkName}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0; font-size: 16px; font-weight: 500; color: $t1"></div></sc-if>
+<textarea class="grow scroll box" rows="1" aria-label="What the skill should do" placeholder="What should it do…" value="{{skAsk}}" onChange="{{typeSkAsk}}" style="width: 100%; height: {{skAskH}}; margin-top: 4px; padding: 10px 12px; border: 1px solid $frame; border-radius: 8px; background: $ground; font-size: 13.5px; line-height: 22px; color: $t1"></textarea>
+</div>
+</sc-if>
+<sc-if value="{{skIsPick}}" hint-placeholder-val="{{false}}">
+<div role="listbox" aria-label="Your conversations and tasks" style="padding: 0 8px 8px; opacity: {{skOp}}">
+<sc-for list="{{skGroups}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; font-size: 12px; font-weight: 500; color: $t4; white-space: nowrap"><sc-if value="{{g.hasMark}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="flex: none; width: 16px; height: 16px; box-sizing: border-box; border-radius: 5px; border: 1px solid $frame; background: $pick; color: $t1; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{g.mark}}</span></sc-if>{{g.name}}<span class="num" style="font-weight: 400">{{g.count}}</span></div>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3"><button class="opt" role="option" aria-selected="{{r.on}}" onClick="{{r.pick}}" style="min-height: 36px; gap: 10px"><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{r.model}}" size="20" tip="false" hint-size="20px,20px"></dc-import></span><span class="cut" style="flex: none; max-width: 300px; font-weight: 500; color: $t1">{{r.title}}</span><span class="cut" style="flex: 1; font-size: 12px; color: $t4">{{r.sub}}</span><sc-if value="{{r.picked}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t1" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><span class="mono" style="flex: none; width: 44px; text-align: right; font-size: 12px; color: $t4">{{r.time}}</span></button></sc-for>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{skIsLine}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px 0 16px; white-space: nowrap; opacity: {{skOp}}"><span style="font-size: 12px; color: $t4">From</span><span style="flex: none; display: block; width: 18px; height: 18px"><dc-import name="T3Face" who="{{skSrcModel}}" size="18" hint-size="18px,18px"></dc-import></span><span class="cut" style="font-weight: 500; color: $t1">{{skSrcTitle}}</span><span style="flex: 1"></span><button class="b" onClick="{{skRepick}}" style="height: 26px">Pick another</button></div>
+</sc-if>
+<sc-if value="{{skHasDraft}}" hint-placeholder-val="{{false}}">
+<div class="{{skDraftCls}}" style="padding: {{skDraftPad}}; border-top: 1px solid {{skDraftLine}}; opacity: {{skOp}}">
+<div style="display: flex; align-items: center; height: 34px"><sc-if value="{{skByModel}}" hint-placeholder-val="{{false}}"><span style="flex: none; display: block; width: 18px; height: 18px; margin-right: 9px"><dc-import name="T3Face" who="{{skModel}}" size="18" note="wrote this" hint-size="18px,18px"></dc-import></span></sc-if><span class="mono" aria-hidden="true" style="font-size: 16px; font-weight: 500; color: $t4">/</span><input class="mono" type="text" aria-label="Name of the skill" placeholder="name" autocomplete="off" spellcheck="false" value="{{skName}}" onChange="{{typeSkName}}" onBlur="{{fixSkName}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0; font-size: 16px; font-weight: 500; color: $t1"><span class="mono" style="flex: none; margin-left: 10px; font-size: 12px; color: $t4">{{skFile}}</span></div>
+<textarea class="mono scroll box" rows="{{skRows}}" aria-label="Text of the skill" placeholder="What it does, step by step…" spellcheck="false" value="{{skText}}" onChange="{{typeSkText}}" style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 12px 14px; border: 1px solid $frame; border-radius: 8px; background: $ground; outline: none; resize: none; font-size: 12px; line-height: 1.65; color: $t2"></textarea>
+</div>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-top: 1px solid $frame">
+<sc-if value="{{skHasModel}}" hint-placeholder-val="{{false}}"><span style="position: relative; display: inline-flex; margin-left: -4px">
+<button class="b line" aria-haspopup="dialog" aria-expanded="{{skModelOpen}}" aria-label="{{skModelLabel}}" onClick="{{toggleSkModel}}" style="padding: 0 8px 0 4px"><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{skModel}}" size="20" state="{{skFaceState}}" tip="false" hint-size="20px,20px"></dc-import></span>{{skModel}}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{skModelOpen}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 0; top: {{skPopTop}}; bottom: {{skPopBottom}}; z-index: 3"><dc-import name="T3Models" cur="{{skModel}}" many="true" on-pick="{{pickSkModel}}" from="{{skPopFrom}}" tall="330px" hint-size="300px,330px"></dc-import></div></sc-if>
+</span></sc-if>
+<sc-if value="{{skCanAgain}}" hint-placeholder-val="{{false}}"><button class="b" onClick="{{skAgain}}">{{skAgainWord}}</button></sc-if>
+<span class="cut" style="flex: 1; font-size: 12px; color: $t4">{{skNote}}</span>
+<sc-if value="{{skBusy}}" hint-placeholder-val="{{false}}"><span role="status" style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 6px 0 2px; white-space: nowrap"><svg class="spin" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex: none"><circle cx="7" cy="7" r="5.5" stroke="$t2" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="25 10"></circle></svg><span class="shine">{{skBusyWord}}</span></span></sc-if>
+<sc-if value="{{skIdle}}" hint-placeholder-val="{{true}}"><button class="b" onClick="{{closeDlg}}">Cancel</button>
+<button class="{{skMainCls}}" onClick="{{skMain}}" style="padding: 0 12px">{{skMainWord}}</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isConnGrid}}" hint-placeholder-val="{{false}}">
+<div style="padding: 2px 16px 0"><label class="box" style="display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border: 1px solid $frame; border-radius: 8px; background: $ground"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.57" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4"></path></svg><input type="text" aria-label="Search connections" placeholder="Search connections…" autocomplete="off" spellcheck="false" value="{{cq}}" onChange="{{typeCq}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0; color: $t1"></label></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 12px 16px 16px">
+<sc-for list="{{cGrid}}" as="c" hint-placeholder-count="24"><button class="card" aria-label="{{c.label}}" onClick="{{c.add}}" style="display: flex; align-items: center; gap: 9px; height: 46px; box-sizing: border-box; padding: 0 11px 0 9px; border: 1px solid $hair; border-radius: 8px; background: $lift; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 1px solid $frame; background: $raised; color: $t1; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{c.mark}}</span><span class="cut" style="flex: 1; font-weight: 500; color: $t1">{{c.name}}</span><sc-if value="{{c.has}}" hint-placeholder-val="{{false}}"><span class="num" style="flex: none; font-size: 12px; color: $t4">{{c.note}}</span></sc-if><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t3" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{c.d}}"></path></svg></button></sc-for>
+</div>
+<sc-if value="{{cNone}}" hint-placeholder-val="{{false}}"><div style="padding: 0 16px 20px; color: $t4">No connection with that name.</div></sc-if>
+</sc-if>
+
+<sc-if value="{{isConnItem}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{cxHasSteps}}" hint-placeholder-val="{{true}}">
+<div style="padding: 2px 16px 10px">
+<sc-for list="{{cxSteps}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 10px; height: 44px; white-space: nowrap">
+<sc-if value="{{g.hasBtn}}" hint-placeholder-val="{{false}}"><button class="b main" onClick="{{g.press}}" style="padding: 0 12px">{{g.btn}}<sc-if value="{{g.out}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L17 7M9.5 7H17v7.5"></path></svg></sc-if></button></sc-if>
+<sc-if value="{{g.hasWord}}" hint-placeholder-val="{{true}}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex: none"><circle cx="7" cy="7" r="5.5" stroke="{{g.ring}}" stroke-width="1.5" fill="{{g.disc}}"></circle><path d="{{g.d}}" fill="{{g.fill}}" stroke="{{g.line}}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<sc-if value="{{g.live}}" hint-placeholder-val="{{false}}"><span role="status" class="shine">{{g.word}}</span></sc-if><sc-if value="{{g.still}}" hint-placeholder-val="{{true}}"><span class="msgin" style="color: $t1">{{g.word}}</span></sc-if>
+<sc-if value="{{g.hasChip}}" hint-placeholder-val="{{false}}"><span class="chip mono" style="font-size: 11px">{{g.chip}}</span></sc-if></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{cxHasRepos}}" hint-placeholder-val="{{false}}">
+<div class="msgin" style="padding: 12px 16px 10px; border-top: 1px solid $frame">
+<div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center"><span style="font-size: 12px; color: $t4">It may read</span><span role="group" aria-label="What it may read" style="display: flex; gap: 6px"><sc-for list="{{cxModes}}" as="t" hint-placeholder-count="2"><button class="tog" aria-pressed="{{t.on}}" onClick="{{t.set}}" style="padding: 0 10px">{{t.name}}</button></sc-for></span></div>
+<div style="margin: 8px 0 0 68px; opacity: {{cxListOp}}"><sc-for list="{{cxRepos}}" as="r" hint-placeholder-count="5"><button class="opt" role="checkbox" aria-checked="{{r.on}}" onClick="{{r.flip}}" style="gap: 10px"><span aria-hidden="true" style="flex: none; width: 14px; height: 14px; box-sizing: border-box; border-radius: 4px; border: 1.5px solid {{r.boxLine}}; background: {{r.boxBg}}; display: flex; align-items: center; justify-content: center"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="{{r.tick}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mono" style="font-size: 12px; color: {{r.fg}}">{{r.name}}</span></button></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{cxIsKey}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); row-gap: 10px; align-items: center; padding: 6px 16px 16px">
+<span style="font-size: 12px; color: $t4">{{cxKeyWord}}</span>
+<label class="box" style="display: flex; align-items: center; height: 32px; padding: 0 10px; border: 1px solid $frame; border-radius: 6px; background: $ground"><input class="mono" type="{{cxKeyType}}" aria-label="{{cxKeyWord}}" placeholder="Paste it here…" autocomplete="off" spellcheck="false" value="{{cxKey}}" onChange="{{typeCxKey}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0; font-size: 13px; color: $t1"></label>
+<span style="font-size: 12px; color: $t4">Name</span>
+<label class="box" style="display: flex; align-items: center; height: 32px; padding: 0 10px; border: 1px solid $frame; border-radius: 6px; background: $ground"><input type="text" aria-label="Your name for it" placeholder="Your name for it…" autocomplete="off" spellcheck="false" value="{{cxName}}" onChange="{{typeCxName}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0; color: $t1"></label>
+<sc-if value="{{cxHasTest}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: $t4">Test mode</span><span style="display: flex; align-items: center; gap: 10px; height: 26px"><button role="switch" aria-checked="{{cxTest}}" aria-label="Test mode" onClick="{{flipCxTest}}" style="flex: none; width: 26px; height: 14px; border-radius: 7px; background: {{cxTrack}}; transition: background-color .12s ease"><span class="knob" aria-hidden="true" style="display: block; width: 10px; height: 10px; margin: 2px; border-radius: 50%; background: {{cxKnob}}; transform: {{cxAt}}"></span></button><span class="{{cxModeCls}}" role="status" style="font-size: 12px; font-weight: 500; color: {{cxModeFg}}">{{cxModeWord}}</span></span></sc-if>
+</div>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-top: 1px solid $frame"><span style="flex: 1"></span><button class="b" onClick="{{cxCancel}}">Cancel</button><sc-if value="{{cxShowConnect}}" hint-placeholder-val="{{true}}"><button class="{{cxConnectCls}}" onClick="{{cxConnect}}" style="padding: 0 12px">{{cxConnectWord}}</button></sc-if></div>
+</sc-if>
+
+<sc-if value="{{isConnEdit}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 8px 6px">
+<sc-for list="{{ceAccts}}" as="a" hint-placeholder-count="2">
+<div class="{{a.cls}}" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 4px 0 8px; border-radius: 6px; white-space: nowrap">
+<span style="flex: none; display: flex; width: 124px"><span class="chip mono" style="font-size: 11px">{{a.name}}<sc-if value="{{a.hasWord}}" hint-placeholder-val="{{false}}"><span style="font-family: $font; font-size: 11px; font-weight: 500; color: {{a.wordFg}}">{{a.word}}</span></sc-if></span></span>
+<span class="cut" style="flex: 1; color: $t3">{{a.reads}}</span>
+<sc-if value="{{a.canChange}}" hint-placeholder-val="{{true}}"><button class="b line" onClick="{{a.change}}" style="height: 26px">Change</button></sc-if>
+<button class="b" onClick="{{a.remove}}" style="height: 26px">Remove…</button>
+</div>
+</sc-for>
+<sc-if value="{{ceNoAccts}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 4px 0 8px; white-space: nowrap"><span class="cut" style="flex: 1; color: $t3">{{ceWhere}}</span><button class="b" onClick="{{ceRemove}}" style="height: 26px">Remove…</button></div></sc-if>
+<sc-if value="{{ceCanAdd}}" hint-placeholder-val="{{true}}"><div style="display: flex; align-items: center; height: 38px; padding: 0 8px"><button class="b" onClick="{{ceAdd}}" style="margin-left: -8px; padding: 0 8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add account</button></div></sc-if>
+</div>
+<sc-if value="{{ceUsed}}" hint-placeholder-val="{{true}}"><div style="display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 16px; border-top: 1px solid $frame; font-size: 12px; color: $t3; white-space: nowrap"><span style="display: inline-flex; gap: 4px"><sc-for list="{{ceFaces}}" as="f" hint-placeholder-count="2"><span style="display: block; width: 18px; height: 18px"><dc-import name="T3Face" who="{{f.model}}" size="18" note="{{f.where}}" hint-size="18px,18px"></dc-import></span></sc-for></span>{{ceUsedWord}}</div></sc-if>
+</sc-if>
+
+<sc-if value="{{isAppDlg}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 8px 8px; max-height: {{axFoundMax}}; overflow-y: auto">
+<div style="height: 26px; padding: 0 8px; font-size: 12px; color: $t4">Found on this computer</div>
+<sc-for list="{{axFound}}" as="f" hint-placeholder-count="4"><div class="row" style="display: grid; grid-template-columns: 24px {{f.w}} minmax(0, 1fr) 28px; column-gap: 12px; align-items: center; height: 40px; padding: 0 4px 0 8px; border-radius: 6px; white-space: nowrap"><span aria-hidden="true" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: 1px solid $frame; background: $pick; color: $t1; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span class="cut" style="font-weight: 500; color: $t1">{{f.name}}</span><span class="mono cut" style="font-size: 12px; color: $t4">{{f.path}}</span><sc-if value="{{f.can}}" hint-placeholder-val="{{true}}"><button class="ic" aria-label="{{f.label}}" data-tip="Add" onClick="{{f.add}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></sc-if><sc-if value="{{f.done}}" hint-placeholder-val="{{false}}"><span role="img" aria-label="Added" style="display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; color: $t3"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if></div></sc-for>
+</div>
+<div style="padding: 14px 16px 14px; border-top: 1px solid $frame">
+<div style="display: flex; align-items: center; gap: 8px"><label class="box" style="flex: 1; min-width: 0; display: flex; align-items: center; height: 32px; padding: 0 10px; border: 1px solid $frame; border-radius: 6px; background: $ground"><input class="mono" type="text" aria-label="The program file" placeholder="C:\…\program.exe" autocomplete="off" spellcheck="false" value="{{axPath}}" onChange="{{typeAxPath}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0; font-size: 13px; color: $t1"></label><button class="b line" onClick="{{axBrowse}}" style="height: 34px; padding: 0 12px">Browse</button></div>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 14px"><span aria-hidden="true" style="flex: none; width: 44px; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid {{axTileLine}}; background: $pick; color: $t1; font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{axMark}}</span><span style="flex: 1; min-width: 0">
+<input type="text" aria-label="Name of the application" placeholder="Its name…" autocomplete="off" value="{{axName}}" onChange="{{typeAxName}}" style="display: block; width: 100%; box-sizing: border-box; background: none; border: 0; outline: none; padding: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: $t1">
+<input type="text" aria-label="What it is for" placeholder="What is it for…" autocomplete="off" value="{{axWhat}}" onChange="{{typeAxWhat}}" style="display: block; width: 100%; box-sizing: border-box; background: none; border: 0; outline: none; padding: 2px 0 0; font-size: 14px; color: $t2"></span></div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-top: 1px solid $frame"><span style="flex: 1"></span><button class="b" onClick="{{closeDlg}}">Cancel</button><button class="{{axAddCls}}" onClick="{{axAdd}}" style="padding: 0 12px">Add application</button></div>
+</sc-if>
+
+<sc-if value="{{isAppEdit}}" hint-placeholder-val="{{false}}">
+<div style="padding: 6px 16px 16px; opacity: {{aeOp}}">
+<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: none; width: 44px; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid $frame; background: $pick; color: $t1; font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{aeMark}}</span><span style="flex: 1; min-width: 0">
+<input type="text" aria-label="Name of the application" placeholder="Its name…" autocomplete="off" value="{{aeName}}" onChange="{{typeAeName}}" style="display: block; width: 100%; box-sizing: border-box; background: none; border: 0; outline: none; padding: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: $t1">
+<input type="text" aria-label="What it is for" placeholder="What is it for…" autocomplete="off" value="{{aeWhat}}" onChange="{{typeAeWhat}}" style="display: block; width: 100%; box-sizing: border-box; background: none; border: 0; outline: none; padding: 2px 0 0; font-size: 14px; color: $t2"></span></div>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 16px"><span class="mono cut" style="flex: 1; height: 34px; box-sizing: border-box; padding: 0 10px; border: 1px solid $frame; border-radius: 8px; background: $ground; font-size: 12px; line-height: 32px; color: $t3">{{aePath}}</span><button class="b line" onClick="{{aeChoose}}" style="height: 34px; padding: 0 12px">Choose another file…</button></div>
+</div>
+<sc-if value="{{aeUsed}}" hint-placeholder-val="{{true}}"><div style="display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 16px; border-top: 1px solid $frame; font-size: 12px; color: $t3; white-space: nowrap"><span style="display: inline-flex; gap: 4px"><sc-for list="{{aeFaces}}" as="f" hint-placeholder-count="1"><span style="display: block; width: 18px; height: 18px"><dc-import name="T3Face" who="{{f.model}}" size="18" note="{{f.where}}" hint-size="18px,18px"></dc-import></span></sc-for></span>{{aeUsedWord}}</div></sc-if>
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 8px; border-top: 1px solid $frame"><button class="b" onClick="{{aeRemove}}" style="opacity: {{aeOp}}">Remove…</button><span style="flex: 1; min-width: 0; text-align: center; white-space: nowrap"><sc-if value="{{warnOn}}" hint-placeholder-val="{{false}}"><span class="warn" role="alert">Save your changes, or close with ×</span></sc-if></span>
+<sc-if value="{{aeBusy}}" hint-placeholder-val="{{false}}"><span role="status" style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 6px 0 2px; white-space: nowrap"><svg class="spin" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex: none"><circle cx="7" cy="7" r="5.5" stroke="$t2" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="25 10"></circle></svg><span class="shine">Checking…</span></span></sc-if>
+<sc-if value="{{aeIdle}}" hint-placeholder-val="{{true}}"><button class="b" onClick="{{closeDlg}}">Cancel</button><button class="{{aeSaveCls}}" onClick="{{aeSave}}" style="padding: 0 12px">Save</button></sc-if></div>
+</sc-if>
+
+<sc-if value="{{isCardDlg}}" hint-placeholder-val="{{false}}">
+<div style="padding: 2px 16px 16px">
+<div style="height: 18px; font-size: 12px; font-weight: 500; color: $t4">{{mcMaker}}</div>
+<div style="display: flex; align-items: center; gap: 8px; height: 34px; white-space: nowrap"><span style="font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: $t1">{{mcName}}</span><label class="own" style="height: 28px; padding: 0 8px; font-size: 16px">“<input type="text" aria-label="Your name for it" placeholder="your name" autocomplete="off" spellcheck="false" value="{{mcMark}}" onChange="{{typeMcName}}" style="width: {{mcFieldW}}; background: none; border: 0; outline: none; padding: 0; font-size: 16px; color: $t1">”</label></div>
+<sc-if value="{{mcHasUse}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: baseline; gap: 8px; height: 30px; margin-top: 10px; white-space: nowrap"><span class="num" style="font-size: 22px; font-weight: 600; line-height: 30px; letter-spacing: -0.02em; color: {{mcUseFg}}">{{mcUse}}</span><span style="flex: 1"></span><span class="num" style="font-size: 12px; color: {{mcNoteFg}}">{{mcNote}}</span></div>
+<div role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{mcUseNum}}" aria-label="{{mcUseTip}}" style="display: flex; gap: 3px; margin-top: 7px"><sc-for list="{{mcSegs}}" as="g" hint-placeholder-count="20"><span style="flex: 1; height: 6px; border-radius: 1.5px; background: {{g.bg}}"></span></sc-for></div>
+</sc-if>
+<sc-if value="{{mcHasWord}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; gap: 8px; height: 30px; margin-top: 6px; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{mcD}}"></path></svg><span class="mono cut" style="font-size: 12px; color: $t3">{{mcWord}}</span></div>
+</sc-if>
+</div>
+<sc-if value="{{mcHasResume}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 16px; border-top: 1px solid $frame; white-space: nowrap"><span class="cut" style="flex: 1; color: $t1">Agents resume by themselves when the tokens are back</span><button class="sw" role="switch" aria-checked="{{mcResOn}}" aria-label="Agents resume by themselves when the tokens are back" onClick="{{mcResFlip}}" style="background: {{mcResTrack}}"><span class="knob" aria-hidden="true" style="background: {{mcResKnob}}; transform: {{mcResAt}}"></span></button></div>
+</sc-if>
+<div style="padding: 6px 8px 8px; border-top: 1px solid $frame">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 150px 52px; column-gap: 12px; align-items: center; height: 28px; padding: 0 8px; font-size: 12px; color: $t4; white-space: nowrap"><span style="font-weight: 500">Models <span class="num" style="margin-left: 4px; font-weight: 400">{{mcCount}}</span></span><span>Your name</span><span style="text-align: right">{{mcSwHead}}</span></div>
+<sc-for list="{{mcRows}}" as="r" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 150px 52px; column-gap: 12px; align-items: center; height: 36px; padding: 0 8px; white-space: nowrap">
+<button class="opt" role="checkbox" aria-checked="{{r.on}}" onClick="{{r.flip}}" style="width: calc(100% + 8px); min-height: 32px; margin-left: -8px; gap: 10px"><span aria-hidden="true" style="flex: none; width: 14px; height: 14px; margin: 0 2px; box-sizing: border-box; border-radius: 4px; border: 1.5px solid {{r.boxLine}}; background: {{r.boxBg}}; display: flex; align-items: center; justify-content: center"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="{{r.tick}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{r.name}}" size="20" tip="false" hint-size="20px,20px"></dc-import></span><span class="cut" style="flex: 1; color: {{r.fg}}">{{r.name}}</span><span class="mono" style="flex: none; font-size: 12px; color: $t4">{{r.size}}</span></button>
+<span><sc-if value="{{r.isIn}}" hint-placeholder-val="{{true}}"><label class="own" style="display: flex; height: 26px; padding: 0 7px">“<input type="text" aria-label="{{r.ownLabel}}" placeholder="name" autocomplete="off" spellcheck="false" value="{{r.own}}" onChange="{{r.typeOwn}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0; color: $t1">”</label></sc-if></span>
+<span style="display: flex; justify-content: flex-end"><sc-if value="{{r.hasSw}}" hint-placeholder-val="{{true}}"><button class="sw" role="switch" aria-checked="{{r.sOn}}" aria-label="{{r.sLabel}}" onClick="{{r.sFlip}}" style="background: {{r.sTrack}}"><span class="knob" aria-hidden="true" style="background: {{r.sKnob}}; transform: {{r.sAt}}"></span></button></sc-if></span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-top: 1px solid $frame"><span style="flex: 1; min-width: 0; text-align: center; white-space: nowrap"><sc-if value="{{warnOn}}" hint-placeholder-val="{{false}}"><span class="warn" role="alert">Save your changes, or close with ×</span></sc-if></span><button class="b main" onClick="{{mcDone}}" style="padding: 0 12px">Save</button></div>
+</sc-if>
+
+<sc-if value="{{isModelDlg}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{mxHasMakers}}" hint-placeholder-val="{{true}}">
+<div role="group" aria-label="Maker" style="display: grid; grid-template-columns: repeat({{mxCols}}, minmax(0, 1fr)); gap: 8px; padding: 4px 16px 16px">
+<sc-for list="{{mxMakers}}" as="k" hint-placeholder-count="4"><button class="mk" aria-pressed="{{k.on}}" onClick="{{k.set}}"><span style="display: flex; gap: 3px; height: 18px"><sc-for list="{{k.faces}}" as="f" hint-placeholder-count="2"><span style="display: block; width: 18px; height: 18px"><dc-import name="T3Face" who="{{f.name}}" size="18" hint-size="18px,18px"></dc-import></span></sc-for></span><span style="font-weight: 500; line-height: 1.3; color: $t1">{{k.name}}</span></button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{mxIsKey}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); row-gap: 10px; align-items: center; padding: 0 16px 16px">
+<span style="font-size: 12px; color: $t4">Key</span>
+<label class="box" style="display: flex; align-items: center; height: 32px; padding: 0 10px; border: 1px solid $frame; border-radius: 6px; background: $ground"><input class="mono" type="password" aria-label="Key" placeholder="Paste it here…" autocomplete="off" spellcheck="false" value="{{mxKey}}" onChange="{{typeMxKey}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0; font-size: 13px; color: $t1"></label>
+<span style="font-size: 12px; color: $t4">Name</span>
+<label class="box" style="display: flex; align-items: center; height: 32px; padding: 0 10px; border: 1px solid $frame; border-radius: 6px; background: $ground"><input type="text" aria-label="Your name for it" placeholder="Your name for it…" autocomplete="off" spellcheck="false" value="{{mxName}}" onChange="{{typeMxName}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0; color: $t1"></label>
+</div>
+</sc-if>
+<sc-if value="{{mxIsList}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 8px 8px; opacity: {{mxListOp}}; transition: opacity .16s ease">
+<sc-for list="{{mxGroups}}" as="g" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 8px; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 18px; height: 18px; box-sizing: border-box; border-radius: 5px; border: 1px solid $frame; background: $pick; color: $t1; font-size: 9.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{g.mark}}</span><span style="font-weight: 500; color: $t1">{{g.name}}</span><span class="{{g.atCls}}" style="font-size: {{g.atSize}}; color: $t4">{{g.at}}</span></div>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3"><button class="{{r.cls}}" role="checkbox" aria-checked="{{r.on}}" onClick="{{r.flip}}" style="min-height: 34px; gap: 10px"><span aria-hidden="true" style="flex: none; width: 14px; height: 14px; margin: 0 2px; box-sizing: border-box; border-radius: 4px; border: 1.5px solid {{r.boxLine}}; background: {{r.boxBg}}; display: flex; align-items: center; justify-content: center"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="{{r.tick}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{r.name}}" size="20" tip="false" hint-size="20px,20px"></dc-import></span><span class="cut" style="flex: 1; color: {{r.fg}}">{{r.name}}</span><span class="{{r.sizeCls}}" style="flex: none; font-size: 12px; color: $t4">{{r.size}}</span></button></sc-for>
+<sc-for list="{{g.pulls}}" as="p" hint-placeholder-count="1"><div class="msgin" role="status" aria-label="{{p.label}}" style="padding: 0 8px 5px"><div style="display: flex; align-items: center; gap: 10px; height: 30px; white-space: nowrap"><svg class="spin" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex: none; margin: 0 2px"><circle cx="7" cy="7" r="5.5" stroke="$t3" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="25 10"></circle></svg><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{p.name}}" size="20" tip="false" hint-size="20px,20px"></dc-import></span><span class="cut" style="flex: 1; color: $t2">{{p.name}}</span><span class="mono" style="flex: none; font-size: 12px; color: $t2">{{p.pct}}</span></div><div aria-hidden="true" style="height: 2px; margin-left: 58px; border-radius: 1px; background: $frame"><span style="display: block; width: {{p.w}}; height: 2px; border-radius: 1px; background: $green; transition: width .5s $out"></span></div></div></sc-for>
+<sc-if value="{{g.canGet}}" hint-placeholder-val="{{false}}"><div style="display: flex; align-items: center; gap: 8px; padding: 6px 8px 10px"><label class="box" style="flex: 1; min-width: 0; display: flex; align-items: center; height: 32px; padding: 0 10px; border: 1px solid $frame; border-radius: 8px; background: $ground"><input class="mono" type="text" aria-label="Name of a model" placeholder="Name of a model, or hf.co/user/repo" autocomplete="off" spellcheck="false" value="{{g.get}}" onChange="{{g.typeGet}}" onKeyDown="{{g.keyGet}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0; font-size: 13px; color: $t1"></label><button class="b line" onClick="{{g.pull}}" style="height: 32px; padding: 0 12px; opacity: {{g.pullOp}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"></path></svg>Download</button></div></sc-if>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{mxHasTerm}}" hint-placeholder-val="{{false}}"><div style="padding: 0 16px 16px">{{mxTerm}}</div></sc-if>
+<div style="display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 10px 12px 10px 16px; border-top: 1px solid $frame; white-space: nowrap">
+<sc-if value="{{mxIsLock}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3"></path></svg><span style="font-size: 12px; color: $t3">Branchy never sees your password</span></sc-if>
+<sc-if value="{{mxWaiting}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex: none"><circle cx="7" cy="7" r="5.5" stroke="$green" stroke-width="1.5"></circle><path d="M7 3.5a3.5 3.5 0 010 7z" fill="$green"></path></svg><span role="status" class="shine">{{mxWaitWord}}</span></sc-if>
+<span style="flex: 1"></span><button class="b" onClick="{{closeDlg}}">Cancel</button><sc-if value="{{mxShowMain}}" hint-placeholder-val="{{true}}"><button class="{{mxMainCls}}" onClick="{{mxMain}}" style="padding: 0 12px">{{mxMainWord}}<sc-if value="{{mxOut}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16L17 7M9.5 7H17v7.5"></path></svg></sc-if></button></sc-if></div>
+</sc-if>
+
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{askOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 40; display: flex; align-items: flex-start; justify-content: center; padding-top: 260px">
+<button class="shade" aria-label="Cancel" onClick="{{askNo}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="dlg" role="alertdialog" aria-modal="true" aria-label="{{askTitle}}" style="position: relative; width: 400px; box-sizing: border-box; padding: 18px 18px 12px; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div style="font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; color: $t1; text-wrap: pretty">{{askTitle}}</div>
+<sc-if value="{{askHasNote}}" hint-placeholder-val="{{false}}"><div style="margin-top: 4px; color: $t3">{{askNote}}</div></sc-if>
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px"><button class="b" onClick="{{askNo}}">Cancel</button><button class="b bad" onClick="{{askYes}}" style="padding: 0 12px; background: $rtint; color: #f27f7f">{{askWord}}</button></div>
+</div>
+</div>
+</sc-if>
+</div>
+@logic
+componentDidMount() {
+// what the owner would do outside Branchy (sign in on a page, open a program) answers by itself after a moment
+this.timer = setInterval(() => {
+const st = this.state || {};
+if (st.cx && st.cx.wait && st.cx.installed !== false) this.setState({ cx: { ...st.cx, wait: false, ok: true } });
+else if (st.mx && st.mx.wait) this.setState({ mx: null, subsMade: (st.subsMade || []).concat([st.mx.maker]) });
+}, 4000);
+}
+componentWillUnmount() {
+clearInterval(this.timer);
+}
+renderVals() {
+const pr = this.props || {};
+// The Market is where he sets up what his agents work with. Models come first, because everything else runs on them: one
+// card per subscription or key, with the maker, the plan, his own name for it in quotes, a
+// meter in points like the faces, when it resets, and its models as faces. A key shows its end, a program its address.
+// Every "New" and "Add" works the same way: the button, a small list of ways where there are several, then one dialog.
+// A kit opens as an editor: how they work, each agent with its model, its prompt (one line that opens), its effort, the
+// skills and connections as switches that come off, the first tasks as lines. A skill is one text file: written by hand,
+// by a model from a sentence, or by a model that read a task or a conversation. A connection is picked from a grid and
+// then connects in its own way: a sign-in on its page, a key, or a program on this computer that has to answer.
+const relAsk = 'Write the release notes from the changes since the last version: plain words, grouped as new, changed and fixed.';
+const relText = 'Write the release notes for the changes since the last tag.\n\n1. Read the commits since the last tag.\n2. Group them: new, changed, fixed.\n3. One line each, in plain words. No commit numbers.\n4. Put the newest version on top of CHANGELOG.md.\n5. Show the result and wait for a yes before you save.';
+const pre = {
+kits: { tab: 'kits' },
+kit: { tab: 'kits', ed: 'task:0', dirty: true },
+kitprompt: { tab: 'kits', ed: 'shop', kopen: 0, dirty: true },
+kitdrop: { tab: 'kits', ed: 'shop', kopen: 0, dirty: true, kdrop: true },
+newkit: { tab: 'kits', pop: 'add' },
+kitfrom: { tab: 'kits', pop: 'add', way: 'task' },
+kitnew: { tab: 'kits', ed: 'new' },
+kitmenu: { tab: 'kits', rowpop: 'kit:landing' },
+kitdelete: { tab: 'kits', ask: 'kit:landing' },
+skills: { tab: 'skills' },
+skillmenu: { tab: 'skills', rowpop: 'skill:/landing-copy' },
+menu: { tab: 'skills', pop: 'add' },
+skillwrite: { tab: 'skills', sk: { way: 'write', name: 'release-notes', text: relText } },
+skillmodel: { tab: 'skills', sk: { way: 'model', name: 'release-notes', ask: relAsk } },
+skilldraft: { tab: 'skills', sk: { way: 'model', ask: relAsk, drafted: true, name: 'release-notes', text: relText } },
+skillfrom: { tab: 'skills', sk: { way: 'from', src: 'store' } },
+skillreading: { tab: 'skills', sk: { way: 'from', src: 'store', busy: true } },
+conns: { tab: 'conns' },
+connedit: { tab: 'conns', ce: 'github' },
+connadd: { tab: 'conns', cx: { id: 'grid' } },
+connsign: { tab: 'conns', cx: { id: 'github' } },
+conngithub: { tab: 'conns', cx: { id: 'github', ok: true, mode: 'some', repos: ['erich/store', 'erich/wavez'] } },
+connstripe: { tab: 'conns', cx: { id: 'stripe', key: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxx', test: false, name: 'shop-eu' } },
+connblender: { tab: 'conns', cx: { id: 'blender', installed: false, wait: true } },
+apps: { tab: 'apps' },
+appedit: { tab: 'apps', ae: 'Blender 4.4' },
+appadd: { tab: 'apps', ax: { path: 'D:\\Tools\\Aseprite\\Aseprite.exe', name: 'Aseprite' } },
+models: { tab: 'models' },
+modelcard: { mc: 'max1' },
+modelcard2: { mc: 'pro1' },
+modeladd: { pop: 'add' },
+modelsub: { mx: { way: 'sub', maker: 'Anthropic' } },
+modelkey: { mx: { way: 'key', maker: 'Mistral', key: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxx', name: 'main' } },
+modellocal: { mx: { way: 'local', ticks: ['Ollama/Qwen 3 Coder', 'Ollama/Llama', 'Ollama/Mistral'] } },
+modelpull: { mx: { way: 'local', pulls: [{ name: 'Gemma 3', pct: 42, size: '8.1 GB' }] } },
+modelconn: { mx: { way: 'conn', ticks: ['OpenRouter/Mistral Large'] } }
+};
+const s = { tab: 'models', pop: '', way: '', rowpop: '', ask: '', shake: 0, ed: null, kpop: '', kopen: -1, ktask: -1, kdrop: false, dirty: false, newTask: '', saved: {}, made: [], kGone: [], sk: null, skpop: false, skSaved: {}, skMade: [], skGone: [], cx: null, cq: '', joined: [], accts: {}, cGone: [], cOff: [], modes: {}, reads: {}, ce: '', ax: null, apMade: [], apSaved: {}, apGone: [], ae: '', aed: null, mx: null, names: {}, subsMade: [], keysMade: [], local: {}, got: [], found: false, mc: '', mcd: null, picked: {}, own: {}, resume: {}, rsm: {}, ...(pre[pr.start] || {}), ...(this.state || {}) };
+const none = () => {};
+const text = (v, or) => (typeof v === 'string' ? v : or);
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const tf = (b) => (b ? 'true' : 'false');
+const box = (on) => ({ on: tf(on), boxLine: on ? '$t1' : '$strong', boxBg: on ? '$t1' : 'none', tick: on ? '$ground' : 'none', fg: on ? '$t1' : '$t2' });
+const fresh = (base, isNew) => base + (isNew ? ' msgin' : '');
+const P = { er: ['Erich', 'Er', '$t1', '$ground'], le: ['Lena', 'LE', '#1f3d3a', '$t1'], ti: ['Tim', 'TI', '#3d321f', '$t1'] };
+const owner = (id, where) => ({ ownerWord: id === 'er' ? 'Yours' : P[id][0], ownerTip: id === 'er' ? 'Yours' : 'From ' + P[id][0] + (where ? ', in ' + where : ''), oMark: P[id][1], oBg: P[id][2], oFg: P[id][3] });
+const efforts = ['Low', 'Medium', 'High', 'Max'];
+
+// a small switch; how many lines a text takes in a box that fits "per" letters a line; something that answers after a moment
+const sw = (on) => ({ on: tf(on), track: on ? '$t1' : '$strong', knob: on ? '$ground' : '$t2', at: on ? 'translateX(12px)' : 'translateX(0)' });
+const linesOf = (t, per) => String(t || '').split('\n').reduce((n, l) => n + Math.max(1, Math.ceil(l.length / per)), 0);
+const nLines = (t, per, max, min) => Math.max(min || 1, Math.min(max, linesOf(t, per)));
+const soon = (ms, fn) => setTimeout(fn, ms);
+const usedWord = (n) => (n === 1 ? '1 agent uses it now' : n + ' agents use it now');
+// the agents that work with a connection or an application right now: model, where
+const usedBy = { github: [['Fable 5.2', 'store · checkout'], ['Opus 5.5', 'Checkout screen redesign']], blender: [['Opus 5.5', 'wavez · hound']], 'Blender 4.4': [['Opus 5.5', 'wavez · hound']] };
+// his own name for a model, kept with the subscription it runs on: it stands in quotes beside the model's name
+const ownBase = { max1: { 'Opus 5.5': 'deep' } };
+const ownOf = (id) => ({ ...(ownBase[id] || {}), ...(s.own[id] || {}) });
+const ownNote = (model) => { const id = Object.keys({ ...ownBase, ...s.own }).find((x) => !!ownOf(x)[model]); return id ? '“' + ownOf(id)[model] + '”' : ''; };
+// the three points at the end of a row: one small list is open at a time
+const flipRow = (key) => () => this.setState({ rowpop: s.rowpop === key ? '' : key, pop: '', way: '' });
+const menuLine = (name, go, bad) => ({ name, go, line: !!bad, cls: bad ? 'opt del' : 'opt' });
+
+// ---- kits: id, name, what it is for, agents (model, prompt, effort, files), who leads (-1: each on its own), skills, connections, tasks, whose, the group
+const shopLead = 'Plans the pages and checks the others\n\nRead the brief and split the work into pages. Cart and checkout go to Opus 5.5, the product pictures to Gemini 3.1 Pro. Look at every page on a phone and on a wide screen before you say it is done. Ask me before anything that costs money.';
+const kitBase = [
+['shop', 'Clothing shop website', 'A shop with product pages, a cart and a checkout.', [['Fable 5.2', shopLead, 'High', ['brand-guide.pdf']], ['Opus 5.5', 'Builds cart and checkout', 'High'], ['Gemini 3.1 Pro', 'Makes the product pictures', 'Medium']], 0, ['/shop-pages', '/product-photos'], ['Stripe', 'GitHub'], ['Home and product pages', 'Cart and checkout', 'Product pictures'], 'er', ''],
+['landing', 'Landing page', 'One page for a product, with a sign-up form.', [['Sonnet 5.5', 'Writes and builds the page', 'Medium'], ['Gemini 3.5 Flash', 'Makes the pictures', 'Low']], -1, ['/landing-copy'], ['GitHub'], ['The page', 'The sign-up form'], 'er', ''],
+['character', 'Game character', 'From a concept picture to a model ready for the engine.', [['Opus 5.5', 'Checks every stage', 'Max'], ['Gemini 3.1 Pro', 'Draws the character sheet', 'High'], ['Sol 6.1', 'Rigs and exports', 'High']], 0, ['/character-sheet', '/game-asset'], ['Blender'], ['Character sheet', 'Mesh and materials', 'Rig and export'], 'er', ''],
+['server', 'Weekly server check', 'Reads the logs, checks disk and certificates, writes a short report.', [['Haiku 5.5', 'Runs the checks', 'Low']], -1, ['/server-report'], ['SSH'], ['The weekly report'], 'ti', 'Company'],
+['tests', 'Test plan and tests', 'Reads a feature, writes the plan, then the tests.', [['Sol 6.1', 'Writes the plan', 'High'], ['Sonnet 5.5', 'Writes the tests', 'Medium']], 0, ['/test-plan'], ['GitHub'], ['Test plan', 'Tests'], 'le', 'Client product A']
+].map((k) => ({ id: k[0], name: k[1], what: k[2], agents: k[3].map((a) => ({ model: a[0], prompt: a[1], effort: a[2], files: a[3] || [] })), lead: k[4], skills: k[5], conns: k[6], tasks: k[7], owner: k[8], group: k[9], from: '' }));
+const kits = kitBase.concat(s.made).map((k) => s.saved[k.id] || k).filter((k) => !s.kGone.includes(k.id)).map((k) => ({ ...k, skills: k.skills.filter((n) => !s.skGone.includes(n)) }));
+const blankKit = { id: 'new', name: '', what: '', agents: [], lead: -1, skills: [], conns: [], tasks: [], owner: 'er', group: '', from: '' };
+const edOf = (k) => ({ ...k, agents: k.agents.map((a) => ({ ...a, files: (a.files || []).slice() })), skills: k.skills.slice(), conns: k.conns.slice(), tasks: k.tasks.slice() });
+// A kit made from a task copies the task's set-up, not its conversation: the agents with their models and efforts, who leads,
+// the skills and connections, the titles of its first parts. The prompt of each agent is the first message that agent got in
+// the task (its brief); he can change it before he saves. A task: title, the group, agents, who leads, skills, connections, parts.
+const taskDefs = [
+['Checkout screen redesign', 'Client product A', [['Fable 5.2', 'Split the checkout screen into blocks and check each one\n\nThe screen has three blocks: the address form, the delivery prices and the delivery block. Give each block to one agent. Look at every block on a phone before you call it done, and ask me before anything changes what a customer pays.', 'Max'], ['Opus 5.5', 'Build the address form and the delivery prices\n\nKeep the fields of the old form. Check each field while it is typed, not at the end. The prices come from the carrier’s list in docs/prices.csv.', 'High'], ['Sol 6.1', 'Build the delivery block\n\nShow the three ways to deliver with their price and their day. The cheapest one is picked when the screen opens.', 'High']], 0, ['/test-plan'], ['GitHub'], ['Address form', 'Delivery prices for every country we ship to, read from the carrier’s list and shown on the checkout before the customer pays', 'Delivery block: the three ways to deliver with their price and day, the cheapest picked by default, a note when the address is an island or outside the country, a line that says when the parcel arrives, and the same block again in the mail the customer gets after the order, looked at on a phone and on a wide screen, with every text checked against the price list before it goes live']],
+['Address form', 'Client product A', [['Opus 5.5', 'Build the address form and its tests\n\nKeep the fields of the old form. Check each field while it is typed, not at the end.', 'High']], -1, ['/test-plan'], ['GitHub'], ['The form', 'Its tests']],
+['Delivery prices', 'Client product A', [['Opus 5.5', 'Read the price list and build the table\n\nThe prices come from the carrier’s list in docs/prices.csv. One line per country.', 'High']], -1, [], ['GitHub'], ['The price table']],
+['Move to the new server', 'Company', [['Sonnet 5.5', 'Plan the move and check each step\n\nList what runs on the old server. Move one service at a time and check it answers before the next.', 'High'], ['Haiku 5.5', 'Copy the files and run the checks', 'Low']], 0, ['/server-report'], ['SSH'], ['List of services', 'The move', 'The checks']]
+];
+const fromTask = (t) => ({ ...blankKit, name: t[0], from: t[0], agents: t[2].map((a) => ({ model: a[0], prompt: a[1], effort: a[2], files: [] })), lead: t[3], skills: t[4], conns: t[5], tasks: t[6] });
+const ed = typeof s.ed === 'string' ? (s.ed.indexOf('task:') === 0 ? fromTask(taskDefs[Number(s.ed.slice(5))] || taskDefs[0]) : edOf(kits.find((k) => k.id === s.ed) || blankKit)) : s.ed;
+const kpop = ed ? s.kpop : '';
+const openKit = (k) => () => this.setState({ ed: edOf(k), kpop: '', kopen: -1, ktask: -1, kdrop: false, dirty: false, newTask: '', pop: '', way: '', rowpop: '', shake: 0 });
+const setEd = (p, more) => { if (ed) this.setState({ ed: { ...ed, ...p }, dirty: true, ...(more || {}) }); };
+const flipK = (name) => () => this.setState({ kpop: kpop === name ? '' : name });
+const kitCard = (k) => { const key = 'kit:' + k.id; const menu = s.rowpop === key;
+return { cls: fresh('card', s.made.some((m) => m.id === k.id)), name: k.name, what: k.what, agents: k.agents.map((a) => ({ model: a.model, note: ownNote(a.model) })),
+sum: plural(k.agents.length, 'agent') + ' · ' + plural(k.skills.length, 'skill') + ' · ' + plural(k.conns.length, 'connection'), ...owner(k.owner, k.group), open: openKit(k),
+menuOpen: tf(menu), hasMenu: menu, menuLabel: 'More for ' + k.name, toggleMenu: flipRow(key),
+menu: [menuLine('Open', openKit(k)), menuLine('Make a copy', () => this.setState({ ...closeAll, pop: '', way: '', ed: { ...edOf(k), id: 'new', name: k.name + ' copy', from: '' }, dirty: true }))].concat(k.owner === 'er' ? [menuLine('Delete…', () => this.setState({ ask: key, rowpop: '' }), true)] : []) }; };
+const kitGroups = [['Yours', kits.filter((k) => k.owner === 'er')], ['From your groups', kits.filter((k) => k.owner !== 'er')]].map((g) => ({ name: g[0], count: String(g[1].length), rows: g[1].map(kitCard) }));
+const canSaveKit = !!ed && ed.name.trim().length > 0;
+const closeK = { ed: null, kpop: '', kopen: -1, ktask: -1, kdrop: false, dirty: false, newTask: '', shake: 0 };
+const addTask = () => { const t = s.newTask.trim(); if (t) setEd({ tasks: ed.tasks.concat(t) }, { newTask: '' }); };
+const filePool = ['brand-guide.pdf', 'sizes.csv', 'logo.svg'];
+const kitVals = ed ? {
+kName: ed.name, kWhat: ed.what, kWhatH: nLines(ed.what, 96, 5) * 22 + 'px', typeKName: (e) => setEd({ name: e.target.value }), typeKWhat: (e) => setEd({ what: e.target.value }),
+kHow: [{ name: 'Each on its own', hasFace: false, model: '', padL: '10px', on: tf(ed.lead < 0), set: () => setEd({ lead: -1 }) }].concat(ed.agents.length > 1 ? ed.agents.map((a, i) => ({ name: a.model + ' leads', hasFace: true, model: a.model, padL: '5px', on: tf(ed.lead === i), set: () => setEd({ lead: i }) })) : []),
+kAgents: ed.agents.map((a, i) => {
+const setA = (p, more) => setEd({ agents: ed.agents.map((x, j) => (j === i ? { ...x, ...p } : x)) }, more);
+const open = s.kopen === i; const files = a.files || [];
+return { model: a.model, modelLabel: 'Model: ' + a.model, job: a.prompt.split('\n')[0] || 'What should it do…', jobFg: a.prompt ? '$t3' : '$t4', jobLabel: 'The prompt of ' + a.model, prompt: a.prompt, promptLabel: 'Prompt of ' + a.model, promptH: nLines(a.prompt, 96, 6) * 21 + 'px', effort: a.effort, effortLabel: 'Effort: ' + a.effort, lead: ed.lead === i,
+mOpen: kpop === 'm' + i, toggleModel: flipK('m' + i), pick: (m) => setA({ model: text(m, a.model) }, { kpop: '' }),
+open, turn: open ? 'rotate(90deg)' : 'rotate(0deg)', toggle: () => this.setState({ kopen: open ? -1 : i, kpop: '', kdrop: false }), type: (e) => setA({ prompt: e.target.value }),
+files: files.map((f, j) => ({ name: f, label: 'Take ' + f + ' off', drop: () => setA({ files: files.filter((x, q) => q !== j) }) })),
+addFile: () => setA({ files: files.concat(filePool.find((x) => !files.includes(x)) || 'file-' + (files.length + 1) + '.txt') }),
+eOpen: kpop === 'e' + i, toggleEffort: flipK('e' + i), efforts: efforts.map((name) => ({ name, on: tf(name === a.effort), picked: name === a.effort, set: () => setA({ effort: name }, { kpop: '' }) })),
+dropLabel: 'Take ' + a.model + ' out', drop: () => setEd({ agents: ed.agents.filter((x, j) => j !== i), lead: ed.lead === i ? -1 : ed.lead > i ? ed.lead - 1 : ed.lead }, { kopen: -1, kpop: '', kdrop: false }) };
+}),
+kAddOpen: kpop === 'add', toggleKAdd: flipK('add'), addAgent: (m) => setEd({ agents: ed.agents.concat([{ model: text(m, 'Fable 5.2'), prompt: '', effort: 'High', files: [] }]) }, { kpop: '', kopen: ed.agents.length }),
+kSkills: ed.skills.map((n) => ({ name: n, label: 'Take ' + n + ' off', drop: () => setEd({ skills: ed.skills.filter((x) => x !== n) }) })),
+kConns: ed.conns.map((n) => ({ name: n, label: 'Take ' + n + ' off', drop: () => setEd({ conns: ed.conns.filter((x) => x !== n) }) })),
+kSkOpen: kpop === 'sk', toggleKSk: flipK('sk'), kCnOpen: kpop === 'cn', toggleKCn: flipK('cn'),
+// a task's text may have several lines: it shows up to three and cuts the rest; a press turns it into the field
+kTasks: ed.tasks.map((n, i) => ({ name: n, label: 'Task ' + (i + 1), shown: s.ktask !== i, editing: s.ktask === i, h: nLines(n, 100, 3) * 21 + 'px', edit: () => this.setState({ ktask: i, kpop: '' }), done: () => this.setState({ ktask: -1 }),
+key: (e) => { if (e && e.key === 'Enter' && !e.shiftKey) { if (e.preventDefault) e.preventDefault(); this.setState({ ktask: -1 }); } },
+type: (e) => setEd({ tasks: ed.tasks.map((x, j) => (j === i ? e.target.value : x)) }), dropLabel: 'Take “' + n + '” out', drop: () => setEd({ tasks: ed.tasks.filter((x, j) => j !== i) }, { ktask: -1 }) })),
+kNewTask: s.newTask, kNewH: nLines(s.newTask, 100, 3) * 21 + 'px', kHasNewTask: s.newTask.trim().length > 0, typeNewTask: (e) => this.setState({ newTask: e.target.value }), keyNewTask: (e) => { if (e && e.key === 'Enter' && !e.shiftKey) { if (e.preventDefault) e.preventDefault(); addTask(); } }, addTask,
+kIsOld: ed.id !== 'new', kIsNew: ed.id === 'new', kFrom: s.shake > 0 || ed.id === 'new' ? '' : ed.owner === 'er' ? 'Your kit' : 'From ' + P[ed.owner][0] + ', in ' + ed.group,
+kTalkHref: 'T3Term.dc.html', kUseHref: 'PopT3GroupNewTask.dc.html', kUseCls: s.dirty ? 'b line' : 'b main', kSaveCls: ed.id === 'new' ? (canSaveKit ? 'b main' : 'b line') : s.dirty && canSaveKit ? 'b main' : 'b line', kSaveWord: ed.id === 'new' ? 'Create kit' : ed.owner === 'er' ? 'Save' : 'Save a copy',
+kDrop: !!s.kdrop && s.kopen >= 0 && !!ed.agents[s.kopen],
+saveKit: () => { if (!canSaveKit) return; const k = { ...ed, name: ed.name.trim(), from: '' };
+if (ed.id === 'new' || ed.owner !== 'er') this.setState({ made: s.made.concat([{ ...k, id: 'k' + s.made.length, owner: 'er', group: '' }]), ...closeK });
+else this.setState({ saved: { ...s.saved, [ed.id]: k }, ...closeK }); }
+} : { kName: '', kWhat: '', kWhatH: '22px', typeKName: none, typeKWhat: none, kHow: [], kAgents: [], kAddOpen: false, toggleKAdd: none, addAgent: none, kSkills: [], kConns: [], kSkOpen: false, toggleKSk: none, kCnOpen: false, toggleKCn: none, kTasks: [], kNewTask: '', kNewH: '21px', kHasNewTask: false, typeNewTask: none, keyNewTask: none, addTask: none, kIsOld: false, kIsNew: false, kFrom: '', kTalkHref: 'T3Term.dc.html', kUseHref: 'PopT3GroupNewTask.dc.html', kUseCls: 'b line', kSaveCls: 'b line', kSaveWord: 'Save', kDrop: false, saveKit: none };
+// a file dragged over the open editor: it goes to the prompt that is open
+const kOpenAgent = ed && s.kopen >= 0 ? ed.agents[s.kopen] : null;
+const dragVals = {
+dragOver: (e) => { if (e && e.preventDefault) e.preventDefault(); if (kOpenAgent && !s.kdrop) this.setState({ kdrop: true }); },
+dragLeave: (e) => { const t = e && e.currentTarget; if (t && t.contains && e.relatedTarget && t.contains(e.relatedTarget)) return; if (s.kdrop) this.setState({ kdrop: false }); },
+dropFile: (e) => { if (e && e.preventDefault) e.preventDefault(); if (!kOpenAgent) { if (s.kdrop) this.setState({ kdrop: false }); return; }
+const got = e && e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; const name = (got && got.name) || 'price-list.csv'; const had = kOpenAgent.files || [];
+setEd({ agents: ed.agents.map((x, j) => (j === s.kopen ? { ...x, files: had.includes(name) ? had : had.concat(name) } : x)) }, { kdrop: false }); }
+};
+
+// ---- skills: name, what it does, whose, its text
+const steps = (first, list) => first + '\n\n' + list.map((l, i) => (i + 1) + '. ' + l).join('\n');
+const skillBase = [
+['/shop-pages', 'Lays out the home, list and product pages of a shop', 'er', ['Read the brief and the list of products.', 'Home: one large picture, three rows of products, the newsletter.', 'List: filters on the left, 24 products a page.', 'Product: pictures left, price and sizes right, the cart button always in view.', 'Look at each page at 390 and at 1440 wide.']],
+['/product-photos', 'Product pictures on one background, in three sizes', 'er', ['Take the pictures from the folder you are given.', 'Put every product on the same light grey background.', 'Save each one 400, 800 and 1600 wide, as .webp.', 'Name the files after the product number.']],
+['/landing-copy', 'A headline, three reasons and one thing to do', 'er', ['Ask who the page is for if the brief does not say.', 'Write one headline of at most eight words.', 'Write three reasons, one line each.', 'End with one button: one thing to do, two words.']],
+['/character-sheet', 'Front, side and back of a character from one picture', 'er', ['Read the approved picture; change nothing about the design.', 'Draw the character from the front, the side and the back, in the same pose.', 'Keep the three views on one line, feet on the same ground.', 'Flat light, no background.']],
+['/game-asset', 'From a mesh to a file the engine can load', 'er', ['Check the scale and the pivot.', 'Clean up the mesh; keep the silhouette.', 'Bake the materials to one set of maps.', 'Export .fbx and open it in the engine once.']],
+['/server-report', 'Disk, memory, certificates and errors of the week', 'ti', ['Read disk and memory of every server.', 'List certificates that end within 30 days.', 'Count the errors of the week by kind.', 'Write the report on one page, the worst first.']],
+['/test-plan', 'What to test for a feature, by risk', 'le', ['Read the feature and the code it touches.', 'List what can go wrong, the costly things first.', 'Write one test for each, named after what it protects.', 'Say what you did not test, and why.']]
+].map((k) => ({ id: k[0], name: k[0], what: k[1], owner: k[2], text: steps(k[1] + '.', k[3]) }));
+const skillList = skillBase.concat(s.skMade).map((k) => ({ ...k, ...(s.skSaved[k.id] || {}) })).filter((k) => !s.skGone.includes(k.name));
+const blankSk = { way: 'write', id: '', owner: 'er', name: '', was: '', text: '', ask: '', model: 'Fable 5.2', src: '', drafted: false, dirty: false, busy: false, next: null };
+const sk = s.sk ? { ...blankSk, ...s.sk } : null;
+const setSk = (p, more) => { if (sk) this.setState({ sk: { ...sk, ...p }, ...(more || {}) }); };
+// a skill's name: lower-case letters and dashes only. A space becomes a dash at once, any other sign is not taken.
+const cleanName = (v) => String(v || '').toLowerCase().replace(/ /g, '-').replace(/[^a-z-]/g, '');
+// what a model may read to make a skill: his conversations, and the tasks of the groups that allow it
+const srcDefs = [
+['Conversations', '', [['store', 'store · checkout', 'Fable 5.2', '38 turns', '09:12'], ['wavez', 'wavez · hound', 'Opus 5.5', '112 turns', '08:40'], ['signal', 'signal-miner', 'Sol 6.1', '21 turns', 'Thu'], ['cgs', 'cgs · site', 'Sonnet 5.5', '9 turns', 'Thu'], ['morning', 'Morning check of the store', 'Haiku 5.5', 'Every weekday', '08:00']]],
+['Client product A', 'A', [['task', 'Checkout screen redesign', 'Fable 5.2', '3 agents', 'Wed'], ['address', 'Address form', 'Opus 5.5', '1 agent', 'Tue'], ['prices', 'Delivery prices', 'Opus 5.5', '1 agent', 'Mon']]]
+];
+const srcOf = (id) => srcDefs.reduce((all, g) => all.concat(g[2]), []).find((r) => r[0] === id);
+const slug = (t) => String(t).toLowerCase().replace(/[^a-z]+/g, ' ').trim().split(' ').slice(0, 3).join('-');
+const draftAsk = (ask) => (ask === relAsk ? { name: 'release-notes', text: relText } : { name: slug(ask), text: steps(ask.trim(), ['Read what is there before you change anything.', 'Do it in small steps; show each one.', 'Check the result the way a person would.', 'Say what you did not do, and why.']) });
+const draftSrc = (r) => ({ name: slug(r[1]), text: steps('Do it the way it was done in “' + r[1] + '”.', ['Read the part you will change, and its tests, first.', 'Change one file at a time; keep each change small.', 'Run the tests after every change.', 'Show the diff and wait for a yes before the next part.']) });
+const skSrc = sk && sk.src ? srcOf(sk.src) : null;
+const skEdit = !!sk && (sk.way === 'write' || sk.drafted);
+const skCanSave = !!sk && skEdit && !sk.busy && sk.name.length > 0 && sk.text.trim().length > 0 && (!sk.id || sk.dirty);
+const skMine = !!sk && (!sk.id || sk.owner === 'er');
+const skCanGo = !!sk && !sk.busy && (sk.way === 'model' ? sk.name.length > 0 && sk.ask.trim().length > 0 : sk.way === 'from' ? !!skSrc : false);
+// the model needs time to read or to write: a ring turns, nothing else can be pressed, then the draft is there (or replaced)
+const skGo = () => { if (!skCanGo) return; const d = sk.way === 'model' ? draftAsk(sk.ask) : draftSrc(skSrc);
+setSk({ busy: true, next: { name: sk.name || d.name, text: d.text } }, { skpop: false });
+soon(2600, () => { const st = this.state || {}; if (st.sk && st.sk.busy) this.setState({ sk: { ...st.sk, ...(st.sk.next || {}), busy: false, next: null, drafted: true, dirty: false } }); }); };
+const skSave = () => { if (!skCanSave) return; const name = '/' + sk.name; const what = sk.text.trim().split('\n')[0].replace(/\.$/, '');
+if (sk.id && skMine) this.setState({ skSaved: { ...s.skSaved, [sk.id]: { name, text: sk.text } }, sk: null, skpop: false });
+else this.setState({ skMade: s.skMade.concat([{ id: 'made' + s.skMade.length, name, what, owner: 'er', text: sk.text }]), sk: null, skpop: false }); };
+const skWas = sk && sk.id ? skillList.find((k) => k.id === sk.id) : null;
+const skKits = skWas ? kits.filter((d) => d.skills.includes(skWas.name)).length : 0;
+const skVals = sk ? {
+skIsAsk: sk.way === 'model', skAskHasName: sk.way === 'model' && !sk.drafted, skAsk: sk.ask, skAskH: nLines(sk.ask, 92, 6, sk.drafted ? 1 : 4) * 22 + 22 + 'px', typeSkAsk: (e) => setSk({ ask: e.target.value }),
+skIsPick: sk.way === 'from' && !sk.drafted, skIsLine: sk.way === 'from' && sk.drafted, skSrcModel: skSrc ? skSrc[2] : 'Fable 5.2', skSrcTitle: skSrc ? skSrc[1] : '', skRepick: () => setSk({ drafted: false }),
+skGroups: srcDefs.map((g) => ({ name: g[0], hasMark: !!g[1], mark: g[1], count: String(g[2].length), rows: g[2].map((r) => ({ model: r[2], title: r[1], sub: r[2] + ' · ' + r[3], time: r[4], on: tf(sk.src === r[0]), picked: sk.src === r[0], pick: () => setSk({ src: r[0] }) })) })),
+skHasDraft: skEdit, skDraftCls: sk.way !== 'write' && sk.drafted ? 'msgin' : '', skDraftPad: sk.way === 'write' ? '0 16px 16px' : '10px 16px 16px', skDraftLine: sk.way === 'write' ? 'transparent' : '$frame', skByModel: sk.way !== 'write', skRows: sk.way === 'write' ? '15' : '11',
+skName: sk.name, skFile: (sk.name || 'name') + '.md', skText: sk.text, typeSkText: (e) => setSk({ text: e.target.value, dirty: true }),
+typeSkName: (e) => { const v = cleanName(e.target.value); setSk({ name: v, was: v || sk.was || sk.name, dirty: true }); }, fixSkName: () => { if (!sk.name && sk.was) setSk({ name: sk.was }); },
+skHasModel: sk.way !== 'write', skModel: sk.model, skModelLabel: 'Model: ' + sk.model, skModelOpen: !!s.skpop && sk.way !== 'write' && !sk.busy, toggleSkModel: () => this.setState({ skpop: !s.skpop }), pickSkModel: (m) => setSk({ model: text(m, sk.model) }, { skpop: false }),
+skPopTop: sk.way === 'from' && !sk.drafted ? 'auto' : sk.drafted ? 'auto' : 'calc(100% + 6px)', skPopBottom: sk.way === 'from' || sk.drafted ? 'calc(100% + 6px)' : 'auto', skPopFrom: sk.way === 'from' || sk.drafted ? 'bottom left' : 'top left',
+skCanAgain: sk.way !== 'write' && sk.drafted && !sk.busy, skAgain: skGo, skAgainWord: sk.way === 'model' ? 'Write it again' : 'Read it again',
+skNote: sk.id ? (skMine ? '' : 'From ' + P[sk.owner][0] + ' · ') + 'In ' + plural(skKits, 'kit') : '',
+skBusy: sk.busy, skIdle: !sk.busy, skBusyWord: sk.way === 'model' ? 'Writing…' : 'Reading…', skFaceState: !sk.busy ? '' : sk.way === 'model' ? 'write' : 'read', skOp: sk.busy ? '.45' : '1', skAskOp: sk.busy ? '.45' : '1',
+skMainCls: (skEdit ? skCanSave : skCanGo) ? 'b main' : 'b line', skMainWord: skEdit ? (!sk.id ? 'Save skill' : skMine ? 'Save' : 'Save a copy') : sk.way === 'model' ? 'Write it' : 'Read it', skMain: skEdit ? skSave : skGo
+} : { skIsAsk: false, skAskHasName: false, skAsk: '', skAskH: '110px', typeSkAsk: none, skIsPick: false, skIsLine: false, skSrcModel: 'Fable 5.2', skSrcTitle: '', skRepick: none, skGroups: [], skHasDraft: false, skDraftCls: '', skDraftPad: '0', skDraftLine: 'transparent', skByModel: false, skRows: '12', skName: '', skFile: '', typeSkName: none, fixSkName: none, skText: '', typeSkText: none, skHasModel: false, skModel: 'Fable 5.2', skModelLabel: '', skModelOpen: false, toggleSkModel: none, pickSkModel: none, skPopTop: 'auto', skPopBottom: 'auto', skPopFrom: 'top left', skCanAgain: false, skAgain: none, skAgainWord: '', skNote: '', skBusy: false, skIdle: true, skBusyWord: '', skFaceState: '', skOp: '1', skAskOp: '1', skMainCls: 'b line', skMainWord: '', skMain: none };
+
+// ---- connections, as Claude Code and Codex have them: id, name, letter, what it gives, how it connects (a sign-in on its
+// page, a key, a program on this computer, or nothing: it is part of Branchy), and the word that way needs
+const cat = [
+['github', 'GitHub', 'G', 'Repositories, issues, pull requests', 'sign', 'github.com'], ['gitlab', 'GitLab', 'G', 'Repositories, issues, merge requests', 'sign', 'gitlab.com'], ['linear', 'Linear', 'L', 'Issues and projects', 'sign', 'linear.app'], ['jira', 'Jira', 'J', 'Issues and boards', 'sign', 'atlassian.com'],
+['notion', 'Notion', 'N', 'Pages and databases', 'sign', 'notion.so'], ['slack', 'Slack', 'S', 'Channels and messages', 'sign', 'slack.com'], ['discord', 'Discord', 'D', 'Servers and messages', 'sign', 'discord.com'], ['figma', 'Figma', 'F', 'Reads designs and comments', 'sign', 'figma.com'],
+['stripe', 'Stripe', 'S', 'Payments and customers', 'key', 'Key'], ['supabase', 'Supabase', 'S', 'Database, sign-in, storage', 'key', 'Key'], ['postgres', 'Postgres', 'P', 'A database, by its address', 'key', 'Address'], ['sentry', 'Sentry', 'S', 'Errors of a running program', 'sign', 'sentry.io'],
+['vercel', 'Vercel', 'V', 'Deployments and their logs', 'sign', 'vercel.com'], ['cloudflare', 'Cloudflare', 'C', 'Domains, workers, storage', 'key', 'Token'], ['gdrive', 'Google Drive', 'G', 'Files and folders', 'sign', 'google.com'], ['gmail', 'Gmail', 'G', 'Reads and drafts mail', 'sign', 'google.com'],
+['gcal', 'Google Calendar', 'G', 'Reads and makes events', 'sign', 'google.com'], ['browser', 'Browser', 'B', 'Opens pages and reads them', 'here', ''], ['blender', 'Blender', 'B', 'Runs scripts in an open scene', 'local', 'Install the add-on'], ['unreal', 'Unreal Editor', 'U', 'Runs commands in an open project', 'local', 'Install the plug-in'],
+['docker', 'Docker', 'D', 'Containers on this computer', 'local', ''], ['ssh', 'SSH', 'S', 'Servers, by key', 'key', 'Key'], ['files', 'Files on this computer', 'F', 'Reads and writes in the folders you choose', 'here', ''], ['web', 'Web search', 'W', 'Searches the web', 'here', '']
+];
+const baseOn = { github: ['erich', 'client-a'], stripe: ['sandbox', 'shop'], blender: [], ssh: ['store', 'staging'] };
+const isOn = (id) => (!!baseOn[id] || s.joined.includes(id)) && !s.cOff.includes(id);
+const acctsOf = (id) => (baseOn[id] || []).concat(s.accts[id] || []).filter((a) => !s.cGone.includes(id + '/' + a));
+// every Stripe account says what it is: Test or Live
+const modeOf = (id, a) => (id !== 'stripe' ? '' : s.modes[a] || { sandbox: 'Test', shop: 'Live' }[a] || 'Test');
+const acctChip = (id, a) => { const w = modeOf(id, a); return { name: a, hasWord: !!w, word: w, wordFg: w === 'Live' ? '#f27f7f' : '$t4' }; };
+// what a GitHub account may read
+const readsOf = (a) => s.reads[a] || { 'client-a': { mode: 'some', repos: ['client-a/shop', 'client-a/api', 'client-a/docs'] } }[a] || { mode: 'all', repos: [] };
+const reposOf = (a) => (a === 'client-a' ? ['client-a/shop', 'client-a/api', 'client-a/docs', 'client-a/infra', 'client-a/design'] : ['erich/store', 'erich/wavez', 'erich/signal-miner', 'erich/cgs-site', 'erich/notes']);
+const readsWord = (a) => { const r = readsOf(a); return r.mode === 'all' ? 'All repositories' : r.repos.length === 1 ? '1 repository' : r.repos.length + ' repositories'; };
+const shown = cat.filter((c) => !!baseOn[c[0]] || c[0] === 'figma' || s.joined.includes(c[0]));
+const listed = shown.filter((c) => isOn(c[0])).concat(shown.filter((c) => !isOn(c[0])));
+const openConn = (c) => () => {
+if (c[4] === 'here') this.setState({ joined: s.joined.includes(c[0]) ? s.joined : s.joined.concat(c[0]), cOff: s.cOff.filter((x) => x !== c[0]) });
+else this.setState({ cx: c[4] === 'local' ? { id: c[0], wait: true, installed: !c[5] } : { id: c[0] }, ce: '', pop: '', way: '' });
+};
+const cx = s.cx ? { id: 'grid', wait: false, ok: false, installed: true, mode: 'all', repos: [], key: '', name: '', test: true, acct: '', edit: false, from: '', ...s.cx } : null;
+const setCx = (p) => { if (cx) this.setState({ cx: { ...cx, ...p } }); };
+const cDef = cx && cx.id !== 'grid' ? cat.find((c) => c[0] === cx.id) : null;
+const cWay = cDef ? cDef[4] : '';
+// the account a sign-in gives: the one being changed, or a new one
+const signAcct = !cDef ? '' : cx.acct || (cx.from === 'edit' ? (acctsOf(cDef[0]).includes('erich-work') ? 'erich-' + (acctsOf(cDef[0]).length + 1) : 'erich-work') : 'erich');
+const repoNames = reposOf(cx ? cx.acct : '');
+const doneG = { ring: '$t3', disc: '$t3', d: 'M4.6 7.2l1.7 1.7 3.1-3.6', fill: 'none', line: '$raised' };
+const workG = { ring: '$green', disc: 'none', d: 'M7 3.5a3.5 3.5 0 010 7z', fill: '$green', line: 'none' };
+const stepBtn = (btn, press, out) => ({ hasBtn: true, btn, press, out, hasWord: false, ...doneG, live: false, still: false, word: '', hasChip: false, chip: '' });
+const stepWord = (word, live, chip) => ({ hasBtn: false, btn: '', press: none, out: false, hasWord: true, ...(live ? workG : doneG), live, still: !live, word, hasChip: !!chip, chip: chip || '' });
+const cxSteps = !cDef ? [] : cWay === 'sign' ? [cx.ok ? stepWord('Signed in on ' + cDef[5], false, signAcct) : cx.wait ? stepWord('Waiting for ' + cDef[5] + '…', true, '') : stepBtn('Sign in on ' + cDef[5], () => setCx({ wait: true }), true)]
+: cWay === 'local' ? (cDef[5] ? [cx.installed ? stepWord(cDef[5] === 'Install the add-on' ? 'Add-on installed' : 'Plug-in installed', false, '') : stepBtn(cDef[5], () => setCx({ installed: true }), false)] : []).concat([cx.ok ? stepWord(cDef[1] + ' answers', false, '') : stepWord('Waiting for ' + cDef[1] + '…', true, '')]) : [];
+const cxCan = !!cDef && (cWay === 'key' ? cx.key.trim().length > 0 : cx.ok);
+const cxBack = () => this.setState(cx && cx.from === 'edit' ? { cx: null, ce: cx.id } : closeAll);
+const cxVals = {
+isConnGrid: !!cx && !cDef, isConnItem: !!cDef, cq: s.cq, typeCq: (e) => this.setState({ cq: e.target.value }),
+cGrid: cat.filter((c) => !s.cq.trim() || c[1].toLowerCase().includes(s.cq.trim().toLowerCase())).map((c) => { const on = isOn(c[0]); const n = acctsOf(c[0]).length; const full = on && c[4] === 'here';
+return { name: c[1], mark: c[2], has: on && n > 0, note: on && n > 0 ? plural(n, 'account') : '', label: (full ? '' : 'Add ') + c[1] + (on ? ', connected' : ''), d: full ? 'M5 12.5l4.5 4.5L19 7.5' : 'M12 5v14M5 12h14', add: openConn(c) }; }),
+cNone: !!s.cq.trim() && !cat.some((c) => c[1].toLowerCase().includes(s.cq.trim().toLowerCase())),
+cxHasSteps: cxSteps.length > 0, cxSteps,
+cxHasRepos: !!cDef && cDef[0] === 'github' && !!cx.ok, cxListOp: cx && cx.mode === 'all' ? '.45' : '1',
+cxModes: cx ? [['all', 'All repositories'], ['some', 'Only these']].map((m) => ({ name: m[1], on: tf(cx.mode === m[0]), set: () => setCx({ mode: m[0] }) })) : [],
+cxRepos: cx ? repoNames.map((n) => { const on = cx.mode === 'all' || cx.repos.includes(n); return { name: n, ...box(on), flip: () => setCx({ mode: 'some', repos: cx.mode === 'all' ? repoNames.filter((x) => x !== n) : on ? cx.repos.filter((x) => x !== n) : cx.repos.concat(n) }) }; }) : [],
+cxIsKey: cWay === 'key', cxKeyWord: cWay === 'key' ? cDef[5] : '', cxKeyType: cDef && cDef[5] === 'Address' ? 'text' : 'password', cxKey: cx ? cx.key : '', typeCxKey: (e) => setCx({ key: e.target.value }), cxName: cx ? cx.name : '', typeCxName: (e) => setCx({ name: e.target.value }),
+cxHasTest: !!cDef && cDef[0] === 'stripe', cxTest: tf(!!cx && cx.test), flipCxTest: () => { if (cx) setCx({ test: !cx.test }); }, cxTrack: cx && cx.test ? '$t1' : '$strong', cxKnob: cx && cx.test ? '$ground' : '$t2', cxAt: cx && cx.test ? 'translateX(12px)' : 'translateX(0)',
+// the word beside the switch says what the account will be: with the switch off it turns to Live, in red
+cxModeWord: cx && cx.test ? 'Test' : 'Live', cxModeFg: cx && cx.test ? '$t3' : '#f27f7f', cxModeCls: cx && cx.test ? 'stepa' : 'stepb',
+cxShowConnect: cWay === 'key' || cxCan, cxConnectCls: cxCan ? 'b main' : 'b line', cxConnectWord: cx && cx.edit ? 'Save' : 'Connect', cxCancel: cxBack,
+cxConnect: () => { if (!cxCan) return; const id = cDef[0]; const acct = cWay === 'sign' ? signAcct : cWay === 'key' ? cx.name.trim() || (id === 'stripe' ? (cx.test ? 'test' : 'live') : '') : '';
+const raw = (baseOn[id] || []).concat(s.accts[id] || []);
+this.setState({ cx: null, ce: cx.from === 'edit' ? id : '', joined: s.joined.includes(id) ? s.joined : s.joined.concat(id), cOff: s.cOff.filter((x) => x !== id), cGone: s.cGone.filter((x) => x !== id + '/' + acct),
+accts: acct && !raw.includes(acct) ? { ...s.accts, [id]: (s.accts[id] || []).concat(acct) } : s.accts,
+modes: id === 'stripe' && acct ? { ...s.modes, [acct]: cx.test ? 'Test' : 'Live' } : s.modes,
+reads: id === 'github' && acct ? { ...s.reads, [acct]: { mode: cx.mode, repos: cx.repos } } : s.reads }); }
+};
+// a connection he already has, opened: its accounts, one line each, what each may read, a way to add one. Agents that use
+// it right now stand in a quiet line: a change reaches them at once.
+const ceDef = s.ce ? cat.find((c) => c[0] === s.ce && isOn(c[0])) : null;
+const ceList = ceDef ? acctsOf(ceDef[0]) : [];
+const ceUse = ceDef ? usedBy[ceDef[0]] || [] : [];
+const ceVals = {
+isConnEdit: !!ceDef,
+ceAccts: ceList.map((a) => { const r = readsOf(a); return { cls: fresh('row', (s.accts[ceDef[0]] || []).includes(a)), ...acctChip(ceDef[0], a), reads: ceDef[0] === 'github' ? readsWord(a) : '', canChange: ceDef[0] === 'github',
+change: () => this.setState({ ce: '', cx: { id: ceDef[0], ok: true, acct: a, edit: true, from: 'edit', mode: r.mode, repos: r.repos } }), remove: () => this.setState({ ask: 'acct:' + ceDef[0] + '/' + a }) }; }),
+ceNoAccts: !!ceDef && ceList.length === 0, ceWhere: ceDef && ceDef[4] === 'local' ? 'On this computer' : 'Part of Branchy', ceRemove: () => { if (ceDef) this.setState({ ask: 'conn:' + ceDef[0] }); },
+ceCanAdd: !!ceDef && (ceDef[4] === 'sign' || ceDef[4] === 'key'), ceAdd: () => { if (ceDef) this.setState({ ce: '', cx: { id: ceDef[0], from: 'edit' } }); },
+ceUsed: ceUse.length > 0, ceFaces: ceUse.map((u) => ({ model: u[0], where: u[1] })), ceUsedWord: usedWord(ceUse.length)
+};
+
+// ---- applications: programs on this computer. name, letter, what it is for, its file
+const appBase = [['VS Code', 'Code and text', 'C:\\Program Files\\Microsoft VS Code\\Code.exe'], ['Blender 4.4', '.blend, .fbx, .glb', 'C:\\Program Files\\Blender Foundation\\Blender 4.4\\blender.exe'], ['Unreal Editor', '.uproject', 'C:\\Program Files\\Epic Games\\UE_5.6\\Engine\\Binaries\\Win64\\UnrealEditor.exe'], ['Docker Desktop', 'Containers', 'C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe']];
+const appFound = [['Godot 4.5', '.tscn, .gd', 'C:\\Program Files\\Godot\\Godot_v4.5-stable_win64.exe'], ['GIMP 3', 'Pictures', 'C:\\Program Files\\GIMP 3\\bin\\gimp-3.exe'], ['OBS Studio', 'Screen recordings', 'C:\\Program Files\\obs-studio\\bin\\64bit\\obs64.exe'], ['Audacity', 'Sound', 'C:\\Program Files\\Audacity\\Audacity.exe']];
+const letter = (n) => String(n || '').trim().charAt(0).toUpperCase();
+// an application keeps the name it was added with as its key, so it can be renamed, pointed at another file, or removed
+const appList = appBase.concat(s.apMade).filter((k) => !s.apGone.includes(k[0])).map((k) => { const e = s.apSaved[k[0]]; return { key: k[0], file: k[2], isNew: s.apMade.includes(k), name: e ? e[0] : k[0], what: e ? e[1] : k[1], path: e ? e[2] : k[2] }; });
+const ax = s.ax ? { path: '', name: '', what: '', ...s.ax } : null;
+const setAx = (p) => { if (ax) this.setState({ ax: { ...ax, ...p } }); };
+const axCan = !!ax && ax.path.trim().length > 0 && ax.name.trim().length > 0;
+const fileName = (p) => String(p).split('\\').pop().replace(/\.exe$/i, '');
+const axVals = {
+axFoundMax: 'none',
+axFound: appFound.map((f) => { const done = appList.some((a) => a.file === f[2]); return { name: f[0], w: '110px', mark: letter(f[0]), path: f[2], can: !done, done, label: 'Add ' + f[0], add: () => { if (!done) this.setState({ apMade: s.apMade.concat([f]) }); } }; }),
+axPath: ax ? ax.path : '', typeAxPath: (e) => { if (ax) setAx({ path: e.target.value, name: ax.name || fileName(e.target.value) }); },
+axBrowse: () => { if (ax && !ax.path) setAx({ path: 'D:\\Tools\\Aseprite\\Aseprite.exe', name: ax.name || 'Aseprite' }); },
+axMark: ax ? letter(ax.name) : '', axTileLine: ax && ax.name.trim() ? '$frame' : '$strong', axName: ax ? ax.name : '', typeAxName: (e) => setAx({ name: e.target.value }), axWhat: ax ? ax.what : '', typeAxWhat: (e) => setAx({ what: e.target.value }),
+axAddCls: axCan ? 'b main' : 'b line', axAdd: () => { if (axCan) this.setState({ apMade: s.apMade.concat([[ax.name.trim(), ax.what.trim(), ax.path.trim()]]), ax: null }); }
+};
+// an application he has, opened: its name, what it is for, its file. Save checks the file for a moment before it closes.
+const aeApp = s.ae ? appList.find((a) => a.key === s.ae) : null;
+const ae = aeApp ? { name: aeApp.name, what: aeApp.what, path: aeApp.path, changed: false, busy: false, ...(s.aed || {}) } : null;
+const setAe = (p) => { if (ae && !ae.busy) this.setState({ ae: s.ae, aed: { ...ae, changed: true, ...p } }); };
+const aeCan = !!ae && ae.changed && !ae.busy && ae.name.trim().length > 0;
+const aeUse = aeApp ? usedBy[aeApp.key] || [] : [];
+const aeVals = {
+isAppEdit: !!ae, aeMark: ae ? letter(ae.name) : '', aeName: ae ? ae.name : '', typeAeName: (e) => setAe({ name: e.target.value }), aeWhat: ae ? ae.what : '', typeAeWhat: (e) => setAe({ what: e.target.value }), aePath: ae ? ae.path : '',
+aeChoose: () => { if (!ae) return; const other = 'D:\\Programs\\' + fileName(aeApp.file) + '\\' + String(aeApp.file).split('\\').pop(); setAe({ path: ae.path === other ? aeApp.file : other }); },
+aeUsed: aeUse.length > 0, aeFaces: aeUse.map((u) => ({ model: u[0], where: u[1] })), aeUsedWord: usedWord(aeUse.length),
+aeRemove: () => { if (ae && !ae.busy) this.setState({ ask: 'app:' + aeApp.key }); },
+aeBusy: !!ae && ae.busy, aeIdle: !ae || !ae.busy, aeOp: ae && ae.busy ? '.45' : '1', aeSaveCls: aeCan ? 'b main' : 'b line',
+aeSave: () => { if (!aeCan) return; this.setState({ ae: s.ae, aed: { ...ae, busy: true } });
+soon(1400, () => { const st = this.state || {}; const d = st.aed; if (st.ae && d && d.busy) this.setState({ apSaved: { ...(st.apSaved || {}), [st.ae]: [d.name.trim(), d.what.trim(), d.path] }, ae: '', aed: null, shake: 0 }); }); }
+};
+
+// ---- models: maker, the plan it sells, the page to sign in on, its models
+const claude = ['Fable 5.2', 'Opus 5.5', 'Sonnet 5.5', 'Haiku 5.5'];
+const gpt = ['Sol 6.1', 'Terra 6.1'];
+const makerDefs = [['Anthropic', 'Claude Max', 'claude.ai', claude], ['OpenAI', 'ChatGPT Pro', 'chatgpt.com', gpt], ['Google', 'Gemini', 'gemini.google.com', ['Gemini 3.1 Pro', 'Gemini 3.5 Flash']], ['xAI', 'SuperGrok', 'grok.com', ['Grok']], ['DeepSeek', '', '', ['DeepSeek V4']], ['Mistral', '', '', ['Mistral Large']]];
+const makerOf = (n) => makerDefs.find((m) => m[0] === n) || makerDefs[0];
+// a subscription offers more models than he uses: everything a maker has. Only the ticked ones are brought into Branchy.
+const makerAll = { OpenAI: gpt.concat(['Sol 6.1 mini', 'Terra 6.1 mini', 'Sol 5.5']) };
+// programs on this computer, and routers (one account at a service that passes requests on to the models of many makers):
+// name, letter, the word beside the name, its models with their size or their maker
+const progDefs = { local: [['Ollama', 'O', 'localhost:11434', [['Qwen 3 Coder', '19 GB'], ['Llama', '4.7 GB'], ['Mistral', '4.1 GB'], ['DeepSeek R1', '9.0 GB']].concat(s.got)], ['LM Studio', 'L', 'localhost:1234', [['Qwen 3 Coder', '19 GB'], ['Mistral Small', '14 GB']].concat(s.found ? [['Phi 4', '9.1 GB']] : [])]],
+conn: [['OpenRouter', 'O', 'one key, models of many makers', [['Mistral Large', 'Mistral'], ['Llama', 'Meta'], ['DeepSeek V4', 'DeepSeek'], ['Qwen 3 Coder', 'Alibaba'], ['Grok', 'xAI']]]] };
+const progOn = { Ollama: ['Qwen 3 Coder', 'Llama'], 'LM Studio': [], OpenRouter: [], ...s.local };
+const tickOf = (way) => progDefs[way].reduce((all, p) => all.concat(progOn[p[0]].map((m) => p[0] + '/' + m)), []);
+// a card: id, maker, name, his name for it, percent used, the note beside it, models, kind, the word instead of a meter
+// (then what each card offers in all, and what of it is ticked: the cards show only the ticked ones)
+const cardDefs = [
+['max1', 'Anthropic', 'Claude Max', '1', 82, 'Resets Mon 09:00', claude, 'sub', ''], ['max2', 'Anthropic', 'Claude Max', '2', 12, 'Resets Thu 18:00', claude, 'sub', ''],
+['pro1', 'OpenAI', 'ChatGPT Pro', '1', 100, 'Used up · back 14:00', gpt, 'sub', ''], ['prow', 'OpenAI', 'ChatGPT Pro', 'work', 35, 'Resets Wed 10:00', gpt, 'sub', ''],
+['gem', 'Google', 'Gemini', '', 12, 'Resets Tue 08:00', makerDefs[2][3], 'sub', ''],
+['xai', 'xAI', 'Key', '', null, '', ['Grok'], 'key', 'xai-…9f3c'], ['deep', 'DeepSeek', 'Key', '', null, '', ['DeepSeek V4'], 'key', 'sk-…41d0']
+].map((c) => ({ id: c[0], maker: c[1], name: c[2], mark: c[3], use: c[4], note: c[5], models: c[6], kind: c[7], word: c[8], isNew: false }))
+.concat(s.subsMade.map((m, i) => { const d = makerOf(m); const n = { Anthropic: 2, OpenAI: 2 }[d[0]] || (d[0] === 'Google' ? 1 : 0); const before = s.subsMade.slice(0, i).filter((x) => x === m).length; return { id: 'sub' + i, maker: d[0], name: d[1], mark: String(n + before + 1), use: 0, note: 'Resets in 7 days', models: d[3], kind: 'sub', word: '', isNew: true }; }))
+.concat(s.keysMade.map((k, i) => ({ id: 'key' + i, maker: k.maker, name: 'Key', mark: k.name, use: null, note: '', models: makerOf(k.maker)[3], kind: 'key', word: '…' + k.tail, isNew: true })))
+.map((c) => { const all = (makerAll[c.maker] || makerOf(c.maker)[3]).map((n) => [n, '']); return { ...c, all, models: (s.picked[c.id] || c.models).filter((m) => all.some((a) => a[0] === m)) }; })
+.concat(progDefs.conn.filter((p) => progOn[p[0]].length > 0).map((p) => ({ id: 'via' + p[0], maker: p[0], name: 'Router', mark: '', use: null, note: '', all: p[3].map((r) => [r[0], r[1]]), models: p[3].map((r) => r[0]).filter((m) => progOn[p[0]].includes(m)), kind: 'conn', word: 'sk-or-…7c2e', isNew: !!s.local[p[0]] })))
+.concat(progDefs.local.filter((p) => progOn[p[0]].length > 0).map((p) => ({ id: 'on' + p[0], maker: p[0], name: 'On this computer', mark: '', use: null, note: '', all: p[3].map((r) => [r[0], r[1]]), models: p[3].map((r) => r[0]).filter((m) => progOn[p[0]].includes(m)), kind: 'local', word: p[2], isNew: p[0] !== 'Ollama' && !!s.local[p[0]] })));
+const rank = (c) => (c.kind === 'local' ? 90 : c.kind === 'conn' ? 80 : makerDefs.findIndex((m) => m[0] === c.maker)) * 2 + (c.kind === 'key' ? 1 : 0);
+const cards = cardDefs.map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
+const kindD = { key: 'M12 11a4 4 0 11-8 0 4 4 0 018 0zM12 11h9M18 11v3M21 11v2', local: 'M4 5h16v11H4zM9 20h6M12 16v4', conn: 'M9 12h6M10 8H7a4 4 0 000 8h3M14 8h3a4 4 0 010 8h-3', sub: '' };
+const markOf = (c) => (typeof s.names[c.id] === 'string' ? s.names[c.id] : c.mark);
+// how full a card is: the percent, the note, twenty points
+const meter = (c) => { const full = c.use !== null && c.use >= 100; const lit = c.use === null ? 0 : Math.max(c.use > 0 ? 1 : 0, Math.round(c.use / 5));
+return { hasUse: c.use !== null, use: c.use + '%', useNum: String(c.use), useFg: full ? '#f27f7f' : '$t1', note: c.note, noteFg: full ? '#f27f7f' : '$t4', useTip: c.use + ' percent used. ' + c.note, segs: Array.from({ length: 20 }, (x, i) => ({ bg: i < lit ? (full ? '$red' : '$t2') : '$frame' })) }; };
+// the whole card is one button: a press opens the card's own dialog. His name for it is changed only there.
+const subs = cards.map((c) => {
+const mark = markOf(c); const own = ownOf(c.id);
+return { cls: fresh('card hov', c.isNew), arrowCls: s.mc === c.id ? '' : 'onhov', maker: c.maker, name: c.name, mark, isNamed: !!mark, ...meter(c),
+hasWord: c.use === null, word: c.word, d: kindD[c.kind], models: c.models.map((name) => ({ name, hasOwn: !!own[name], own: own[name] || '' })),
+open: () => this.setState({ ...closeAll, pop: '', way: '', mc: c.id, mcd: null }) };
+});
+// ---- one card opened: his name for it, how full it is, whether agents resume by themselves when the tokens are back, and
+// every model it offers: a tick brings a model into Branchy, a small field gives it his own name, and a switch at the right
+// says the same about resuming for that one model (it follows the switch above until he changes it). Done saves.
+const mcCard = s.mc ? cards.find((c) => c.id === s.mc) : null;
+const mc = mcCard ? { name: markOf(mcCard), resume: s.resume[mcCard.id] !== false, rs: s.rsm[mcCard.id] || {}, ticks: mcCard.models.slice(), own: ownOf(mcCard.id), changed: false, ...(s.mcd || {}) } : null;
+const setMc = (p) => { if (mc) this.setState({ mc: s.mc, mcd: { ...mc, changed: true, ...p } }); };
+const mcSub = !!mcCard && mcCard.kind === 'sub';
+const mcM = mcCard ? meter(mcCard) : meter({ use: null, note: '' });
+const mcRes = sw(!!mc && mc.resume);
+const mcVals = {
+isCardDlg: !!mc, mcMaker: mcCard ? mcCard.maker : '', mcName: mcCard ? mcCard.name : '', mcMark: mc ? mc.name : '', mcFieldW: ((mc && String(mc.name).length ? Math.max(2, String(mc.name).length) : 9) * 0.6 + 0.3).toFixed(1) + 'em', typeMcName: (e) => setMc({ name: e.target.value }),
+mcHasUse: mcM.hasUse, mcUse: mcM.use, mcUseNum: mcM.useNum, mcUseFg: mcM.useFg, mcNote: mcM.note, mcNoteFg: mcM.noteFg, mcUseTip: mcM.useTip, mcSegs: mcM.segs,
+mcHasWord: !!mcCard && mcCard.use === null, mcWord: mcCard ? mcCard.word : '', mcD: mcCard ? kindD[mcCard.kind] : '',
+mcHasResume: mcSub, mcResOn: mcRes.on, mcResTrack: mcRes.track, mcResKnob: mcRes.knob, mcResAt: mcRes.at, mcResFlip: () => { if (mc) setMc({ resume: !mc.resume }); },
+mcCount: mc ? mc.ticks.length + ' of ' + mcCard.all.length : '', mcSwHead: mcSub ? 'Resumes' : '',
+mcRows: mc ? mcCard.all.map((a) => { const name = a[0]; const on = mc.ticks.includes(name); const res = typeof mc.rs[name] === 'boolean' ? mc.rs[name] : mc.resume; const x = sw(res);
+return { name, size: mcCard.kind === 'local' ? a[1] : '', ...box(on), flip: () => setMc({ ticks: on ? mc.ticks.filter((m) => m !== name) : mcCard.all.map((m) => m[0]).filter((m) => m === name || mc.ticks.includes(m)) }),
+isIn: on, own: mc.own[name] || '', ownLabel: 'Your name for ' + name, typeOwn: (e) => setMc({ own: { ...mc.own, [name]: e.target.value } }),
+hasSw: on && mcSub, sOn: x.on, sTrack: x.track, sKnob: x.knob, sAt: x.at, sLabel: name + ' resumes by itself', sFlip: () => setMc({ rs: { ...mc.rs, [name]: !res } }) }; }) : [],
+mcDone: () => { if (!mc) return; const id = mcCard.id; const own = {}; Object.keys(mc.own).forEach((k) => { own[k] = String(mc.own[k]).trim(); });
+this.setState({ names: { ...s.names, [id]: String(mc.name).trim() }, resume: { ...s.resume, [id]: mc.resume }, rsm: { ...s.rsm, [id]: mc.rs }, own: { ...s.own, [id]: own },
+...(mcSub || mcCard.kind === 'key' ? { picked: { ...s.picked, [id]: mc.ticks } } : { local: { ...s.local, [mcCard.maker]: mc.ticks } }), mc: '', mcd: null, shake: 0 }); }
+};
+const mx = s.mx ? { way: 'sub', maker: '', key: '', name: '', wait: false, fresh: false, get: '', pulls: [], ...s.mx } : null;
+const setMx = (p) => { if (mx) this.setState({ mx: { ...mx, ...p } }); };
+const mxList = !!mx && (mx.way === 'local' || mx.way === 'conn');
+const mxTicks = mxList ? (mx.ticks || tickOf(mx.way)) : [];
+const mxMaker = mx && mx.maker ? makerOf(mx.maker) : null;
+const mxSame = mxList && mxTicks.slice().sort().join('|') === tickOf(mx.way).slice().sort().join('|');
+const mxCan = !!mx && (mx.way === 'sub' ? !!mxMaker : mx.way === 'key' ? !!mxMaker && mx.key.trim().length > 0 : !mxSame);
+// getting a model: a name pulls it through Ollama (a name like hf.co/user/repo takes it from Hugging Face). While it loads it
+// stands in the list with a thin line and a percent; then it is ticked like the others.
+const mxPull = () => { if (!mx) return; const name = String(mx.get || '').trim(); if (!name || mx.pulls.some((p) => p.name === name) || progDefs.local[0][3].some((r) => r[0] === name)) return;
+setMx({ get: '', ticks: mxTicks, pulls: mx.pulls.concat([{ name, pct: 0, size: '4.9 GB' }]) });
+if (this.pulling) return; this.pulling = true;
+const step = () => { const st = this.state || {}; const m = st.mx; if (!m || !m.pulls || !m.pulls.length) { this.pulling = false; return; }
+const up = m.pulls.map((p) => ({ ...p, pct: Math.min(100, p.pct + 14) })); const done = up.filter((p) => p.pct >= 100); const left = up.filter((p) => p.pct < 100);
+this.setState({ mx: { ...m, pulls: left, ticks: (m.ticks || []).concat(done.map((p) => 'Ollama/' + p.name)) }, got: (st.got || []).concat(done.map((p) => [p.name, p.size])) });
+if (left.length) soon(700, step); else this.pulling = false; };
+soon(700, step); };
+const mxVals = {
+mxHasTerm: false, mxTerm: '', mxHasMakers: !!mx && (mx.way === 'sub' || mx.way === 'key'), mxCols: mx && mx.way === 'key' ? '3' : '4',
+mxMakers: mx ? makerDefs.filter((m) => mx.way === 'key' || !!m[1]).map((m) => ({ name: m[0], on: tf(mx.maker === m[0]), faces: m[3].map((name) => ({ name })), set: () => setMx({ maker: m[0] }) })) : [],
+mxIsKey: !!mx && mx.way === 'key', mxKey: mx ? mx.key : '', typeMxKey: (e) => setMx({ key: e.target.value }), mxName: mx ? mx.name : '', typeMxName: (e) => setMx({ name: e.target.value }),
+mxIsList: mxList, mxListOp: mx && mx.fresh ? '.4' : '1',
+// the list is read again when he installed a model meanwhile: the sign turns for a moment, then the list is there again
+mxHasRefresh: !!mx && mx.way === 'local', mxSpinCls: mx && mx.fresh ? 'spin' : '',
+mxRefresh: () => { if (!mx || mx.fresh) return; setMx({ fresh: true }); soon(1200, () => { const st = this.state || {}; if (st.mx && st.mx.fresh) this.setState({ mx: { ...st.mx, fresh: false }, found: true }); }); },
+mxGroups: mxList ? progDefs[mx.way].map((p) => { const here = mx.way === 'local'; const canGet = here && p[0] === 'Ollama'; const typed = String(mx.get || '').trim().length > 0;
+return { name: p[0], mark: p[1], at: p[2], atCls: here ? 'mono' : '', atSize: here ? '11.5px' : '12px',
+rows: p[3].map((r) => { const key = p[0] + '/' + r[0]; const on = mxTicks.includes(key); return { cls: fresh('opt', here && (s.got.some((g) => g[0] === r[0] && p[0] === 'Ollama') || (r[0] === 'Phi 4' && p[0] === 'LM Studio'))), name: r[0], size: r[1], sizeCls: here ? 'mono' : '', ...box(on), flip: () => setMx({ ticks: on ? mxTicks.filter((x) => x !== key) : mxTicks.concat(key) }) }; }),
+pulls: canGet ? mx.pulls.map((p2) => ({ name: p2.name, pct: p2.pct + '%', w: p2.pct + '%', label: p2.name + ', ' + p2.pct + ' percent loaded' })) : [],
+canGet, get: mx.get, typeGet: (e) => setMx({ get: e.target.value }), keyGet: (e) => { if (e && e.key === 'Enter') mxPull(); }, pull: mxPull, pullOp: typed ? '1' : '.45' }; }) : [],
+mxIsLock: !!mx && mx.way === 'sub' && !mx.wait, mxWaiting: !!mx && mx.wait, mxWaitWord: mxMaker ? 'Waiting for ' + mxMaker[2] + '…' : '',
+mxShowMain: !!mx && !mx.wait, mxMainCls: mxCan ? 'b main' : 'b line', mxOut: !!mx && mx.way === 'sub',
+mxMainWord: !mx ? '' : mx.way === 'sub' ? 'Sign in on ' + (mxMaker ? mxMaker[2] : 'the maker’s page') : mx.way === 'key' ? 'Add key' : 'Save',
+mxMain: () => { if (!mxCan) return;
+if (mx.way === 'sub') setMx({ wait: true });
+else if (mx.way === 'key') this.setState({ mx: null, keysMade: s.keysMade.concat([{ maker: mx.maker, name: mx.name.trim(), tail: mx.key.trim().slice(-4) }]) });
+else this.setState({ mx: null, local: { ...s.local, ...progDefs[mx.way].reduce((all, p) => ({ ...all, [p[0]]: p[3].map((r) => r[0]).filter((m) => mxTicks.includes(p[0] + '/' + m)) }), {}) } }); }
+};
+
+// ---- the page: tabs, the one button at the top right and the small list of ways it opens
+const allModels = [...new Set(cards.reduce((all, c) => all.concat(c.models), []))];
+const tabDefs = [['models', 'Models', allModels.length], ['kits', 'Kits', kits.length], ['skills', 'Skills', skillList.length], ['conns', 'Connections', listed.length], ['apps', 'Applications', appList.length]];
+const closeAll = { ...closeK, rowpop: '', ask: '', sk: null, skpop: false, cx: null, ce: '', ax: null, ae: '', aed: null, mx: null, mc: '', mcd: null };
+const openDlg = (p) => () => this.setState({ ...closeAll, pop: '', way: '', ...p });
+const D = { sub: 'M3 7h18v10H3zM3 11h18M7 14.5h3', key: kindD.key, link: kindD.conn, here: kindD.local, empty: 'M5 5h14v14H5z', task: 'M12 20a8 8 0 100-16 8 8 0 000 16zM8.5 12.2l2.4 2.4 4.6-5', copy: 'M9 9h10v10H9zM5 15V5h10', pen: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4', face: 'M6 6h12v12H6zM10 11v1.5M14 11v1.5', talk: 'M5 6h14v9h-8l-4 3v-3H5z' };
+const subWay = (way) => () => this.setState({ way });
+const adds = {
+models: ['Add model', '296px', [['A subscription', D.sub, openDlg({ mx: { way: 'sub' } })], ['A key', D.key, openDlg({ mx: { way: 'key' } })], ['A router', D.link, openDlg({ mx: { way: 'conn' } }), false, false, 'OpenRouter, Bedrock, Vertex'], ['On this computer', D.here, openDlg({ mx: { way: 'local' } })]]],
+kits: ['New kit', '288px', [['Empty', D.empty, openDlg({ ed: blankKit })], ['From a task', D.task, subWay('task'), false, true], ['A copy of one of yours', D.copy, subWay('copy'), false, true]]],
+skills: ['New skill', '316px', [['Write it yourself', D.pen, openDlg({ sk: { way: 'write' } })], ['With a model', D.face, openDlg({ sk: { way: 'model' } })], ['From a task or a conversation', D.talk, openDlg({ sk: { way: 'from' } }), true]]],
+conns: ['Add connection', '', null, openDlg({ cx: { id: 'grid' }, cq: '' })],
+apps: ['Add application', '', null, openDlg({ ax: {} })]
+};
+const add = adds[s.tab] || adds.models;
+const popOpen = s.pop === 'add' && !!add[2];
+const popList = popOpen && s.tab === 'kits' && (s.way === 'task' || s.way === 'copy');
+// "From a task" opens the list of his tasks; picking one opens the editor already filled from it
+const popRows = !popList ? [] : s.way === 'task' ? taskDefs.map((t) => ({ name: t[0], model: t[2][t[3] < 0 ? 0 : t[3]][0], note: t[1] + ' · ' + plural(t[2].length, 'agent'), go: openDlg({ ed: fromTask(t), dirty: true }) }))
+: kits.filter((k) => k.owner === 'er').map((k) => ({ name: k.name, model: k.agents.length ? k.agents[0].model : 'Fable 5.2', note: '', go: openDlg({ ed: { ...edOf(k), id: 'new', name: k.name + ' copy', from: '' }, dirty: true }) }));
+const dlgKind = ed ? 'kit' : sk ? 'skill' : cx ? 'conn' : ceDef ? 'connedit' : ax ? 'app' : ae ? 'appedit' : mc ? 'card' : mx ? 'model' : '';
+const dlgDefs = {
+kit: [ed && ed.id === 'new' ? 'New kit' : 'Kit', '760px', '40px'],
+skill: [!sk ? '' : sk.id ? 'Skill' : sk.way === 'write' ? 'New skill' : sk.way === 'model' ? 'New skill with a model' : 'New skill from a task or a conversation', '680px', '72px'],
+conn: cDef ? [cDef[1], '520px', '130px'] : ['Add connection', '960px', '72px'],
+connedit: [ceDef ? ceDef[1] : '', '520px', '130px'],
+app: ['Add application', '600px', '96px'],
+appedit: ['Application', '600px', '130px'],
+card: [!mcCard ? '' : { sub: 'Subscription', key: 'Key', conn: 'Router', local: 'On this computer' }[mcCard.kind], '600px', '96px'],
+model: [!mx ? '' : mx.way === 'sub' ? 'Add a subscription' : mx.way === 'key' ? 'Add a key' : mx.way === 'conn' ? 'Models of a router' : 'Models on this computer', mxList ? '480px' : '560px', mxList ? '96px' : '130px'],
+'': ['', '600px', '130px']
+};
+const dlg = dlgDefs[dlgKind];
+// A dialog that changes something (a kit, a card of models, an application) saves only with its button; the cross closes it
+// without saving. A press beside it closes it only when nothing was changed: otherwise it shakes and a small red line says why.
+const dlgChanged = dlgKind === 'kit' ? !!s.dirty : dlgKind === 'card' ? mc.changed : dlgKind === 'appedit' ? ae.changed : false;
+const dlgBusy = (dlgKind === 'skill' && sk.busy) || (dlgKind === 'appedit' && ae.busy);
+// ---- a plain question before something goes: a kit, a skill, an account, a connection, an application
+const askAt = String(s.ask || '').indexOf(':');
+const askKind = askAt < 0 ? '' : s.ask.slice(0, askAt);
+const askId = askAt < 0 ? '' : s.ask.slice(askAt + 1);
+const askKit = askKind === 'kit' ? kits.find((k) => k.id === askId) : null;
+const askSkill = askKind === 'skill' ? skillList.find((k) => k.id === askId) : null;
+const askAcct = askKind === 'acct' ? askId.split('/') : null;
+const askConn = askKind === 'conn' || askKind === 'acct' ? cat.find((c) => c[0] === (askAcct ? askAcct[0] : askId)) : null;
+const askApp = askKind === 'app' ? appList.find((a) => a.key === askId) : null;
+const askN = askSkill ? kits.filter((d) => d.skills.includes(askSkill.name)).length : askConn ? (usedBy[askConn[0]] || []).length : askApp ? (usedBy[askApp.key] || []).length : 0;
+const askDef = askKit ? ['Delete the kit “' + askKit.name + '”?', '', 'Delete', () => this.setState({ kGone: s.kGone.concat(askKit.id), ask: '' })]
+: askSkill ? ['Delete the skill ' + askSkill.name + '?', askN ? 'In ' + plural(askN, 'kit') : '', 'Delete', () => this.setState({ skGone: s.skGone.concat(askSkill.name), sk: null, ask: '' })]
+: askAcct && askConn ? ['Remove “' + askAcct[1] + '” from ' + askConn[1] + '?', askN ? usedWord(askN) : '', 'Remove', () => { const last = acctsOf(askConn[0]).length <= 1; this.setState({ cGone: s.cGone.concat(askId), cOff: last ? s.cOff.concat(askConn[0]) : s.cOff, ce: last ? '' : s.ce, ask: '' }); }]
+: askConn ? ['Remove ' + askConn[1] + '?', askN ? usedWord(askN) : '', 'Remove', () => this.setState({ cOff: s.cOff.concat(askConn[0]), ce: '', ask: '' })]
+: askApp ? ['Remove ' + askApp.name + '?', askN ? usedWord(askN) : '', 'Remove', () => this.setState({ apGone: s.apGone.concat(askApp.key), ae: '', aed: null, ask: '' })]
+: null;
+return {
+tabs: tabDefs.map((t) => ({ name: t[1], num: String(t[2]), on: tf(s.tab === t[0]), set: () => this.setState({ tab: t[0], pop: '', way: '', rowpop: '' }) })),
+isModels: s.tab === 'models', isKits: s.tab === 'kits', isSkills: s.tab === 'skills', isConns: s.tab === 'conns', isApps: s.tab === 'apps',
+addWord: add[0], addHas: add[2] ? 'menu' : 'dialog', popOpen, popW: popList && s.way === 'task' ? '404px' : add[1] || '220px', pressAdd: add[2] ? () => this.setState({ pop: s.pop === 'add' ? '' : 'add', way: '', rowpop: '' }) : add[3],
+popIsWays: popOpen && !popList, popIsList: popList, popTitle: s.way === 'task' ? 'From a task' : 'A copy of one of yours', popBack: () => this.setState({ way: '' }), popRows,
+ways: (add[2] || []).map((m) => ({ name: m[0], d: m[1], go: m[2], paid: !!m[3], more: !!m[4], sub: m[5] || '' })),
+anyPop: popOpen || !!s.rowpop, closePops: () => this.setState({ pop: '', way: '', rowpop: '' }),
+subs, kitGroups,
+skillGroups: [['Yours', skillList.filter((k) => k.owner === 'er')], ['From your groups', skillList.filter((k) => k.owner !== 'er')]].filter((g) => g[1].length).map((g) => ({ name: g[0], count: String(g[1].length), rows: g[1].map((k) => { const n = kits.filter((d) => d.skills.includes(k.name)).length; const key = 'skill:' + k.id; const mine = k.owner === 'er'; const menu = s.rowpop === key && mine;
+const open = openDlg({ sk: { way: 'write', id: k.id, name: k.name.slice(1), text: k.text, owner: k.owner } });
+return { locked: false, open2: true, cls: fresh('row', s.skMade.some((m) => m.id === k.id)), name: k.name, what: k.what, used: 'In ' + plural(n, 'kit'), ...owner(k.owner, ''), open,
+mine, menuOpen: tf(menu), hasMenu: menu, menuLabel: 'More for ' + k.name, toggleMenu: flipRow(key), menu: [menuLine('Open', open), menuLine('Delete…', () => this.setState({ ask: key, rowpop: '' }), true)] }; }) })),
+conns: listed.map((k) => { const on = isOn(k[0]); return { cls: fresh('row', s.joined.includes(k[0]) && !baseOn[k[0]]), name: k[1], mark: k[2], what: k[3], accounts: acctsOf(k[0]).map((a) => acctChip(k[0], a)), on, off: !on, connect: openConn(k), open: openDlg({ ce: k[0] }) }; }),
+apps: appList.map((k) => ({ cls: fresh('row', k.isNew), name: k.name, w: '150px', mark: letter(k.name), opens: k.what, path: k.path, open: openDlg({ ae: k.key }) })),
+dlgOpen: !!dlgKind, dlgTitle: dlg[0], dlgW: dlg[1], dlgTop: dlg[2],
+dlgHasMid: !!cDef && !cx.from, dlgMidWord: 'Add connection', dlgMid: () => this.setState({ cx: { id: 'grid' } }), dlgHasMark: dlgKind === 'conn' ? !!cDef : dlgKind === 'connedit', dlgMark: dlgKind === 'conn' && cDef ? cDef[2] : ceDef ? ceDef[2] : '',
+dlgHasFrom: dlgKind === 'kit' && ed.id === 'new' && !!ed.from, dlgFrom: ed && ed.from ? 'From ' + ed.from : '', dlgPaid: !!sk && sk.way === 'from' && !sk.id,
+dlgCls: s.shake > 0 ? (s.shake % 2 ? 'shakea' : 'shakeb') : 'dlg', warnOn: s.shake > 0 && dlgChanged, dlgBusy, dlgCloseOp: dlgBusy ? '.45' : '1',
+pressShade: () => { if (dlgBusy) return; if (dlgChanged) this.setState({ shake: s.shake + 1 }); else this.setState(closeAll); },
+closeDlg: () => this.setState(closeAll), dpop: !!kpop || (!!sk && !!s.skpop), closeDpop: () => this.setState({ kpop: '', skpop: false }),
+isKitDlg: dlgKind === 'kit', isSkillDlg: dlgKind === 'skill', isAppDlg: dlgKind === 'app', isModelDlg: dlgKind === 'model',
+kSkLeft: ed ? skillList.filter((k) => !ed.skills.includes(k.name)).map((k) => ({ name: k.name, add: () => setEd({ skills: ed.skills.concat(k.name) }, { kpop: '' }) })) : [],
+kSkNone: !!ed && skillList.every((k) => ed.skills.includes(k.name)),
+kCnLeft: ed ? listed.filter((c) => isOn(c[0]) && !ed.conns.includes(c[1])).map((c) => ({ name: c[1], add: () => setEd({ conns: ed.conns.concat(c[1]) }, { kpop: '' }) })) : [],
+kCnNone: !!ed && listed.filter((c) => isOn(c[0])).every((c) => ed.conns.includes(c[1])),
+askOpen: !!askDef, askTitle: askDef ? askDef[0] : '', askHasNote: !!askDef && !!askDef[1], askNote: askDef ? askDef[1] : '', askWord: askDef ? askDef[2] : '', askYes: askDef ? askDef[3] : none, askNo: () => this.setState({ ask: '' }),
+...kitVals, ...dragVals, ...skVals, ...cxVals, ...ceVals, ...axVals, ...aeVals, ...mcVals, ...mxVals
+};
+}

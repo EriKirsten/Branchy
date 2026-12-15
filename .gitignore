@@ -1,0 +1,42 @@
+node_modules/
+dist/
+bin/
+obj/
+.cache/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# The film as written by docs/film/film.mjs, and its single pictures
+docs/film/out/
+docs/film/*.mp4
+
+# Keys, databases and what the scripts write: never into Git
+*.pem
+*.key
+*.pfx
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.zip
+hub-report.html
+hub-linux/
+
+# Editors and tools
+.claude/
+.vs/
+.vscode/
+.idea/
+*.user
+*.tsbuildinfo
+coverage/
+~$*
+appsettings.Development.json
+design/canvas/render-out/
+.wrangler/
+
+# The film: frames taken from a test copy
+docs/film/frames/

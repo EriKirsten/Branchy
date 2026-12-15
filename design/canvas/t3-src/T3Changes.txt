@@ -1,0 +1,106 @@
+@title What an agent changed, on a screen of its own: every file a row, opened one at a time when it is a lot
+@props files pick where large on-open on-close
+@css
+.cg-fold{color:$t2;transition:color .12s ease}
+.cg-turn{transition:transform .16s $out}
+.cg-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:6px;height:36px;padding:0 8px 0 14px;background:$raised;border-bottom:1px solid $hair}
+.cg-line{display:flex;min-height:20px}
+@media (hover:hover) and (pointer:fine){.cg-fold:hover{color:$t1}}
+@body
+<div style="position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; color: $t2; -webkit-font-smoothing: antialiased">
+<button class="shade" aria-label="Close the changes" onClick="{{close}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="dlg" role="dialog" aria-label="{{label}}" data-changes="true" style="position: relative; display: flex; flex-direction: column; width: 980px; height: 680px; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 30px 80px rgba(0,0,0,.6); overflow: hidden">
+
+<div style="flex: none; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 10px 0 16px; white-space: nowrap">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="$t3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 4v8M8 8h8M8 18h8"></path></svg>
+<span style="flex: none; font-weight: 500; color: $t1">Changes</span>
+<span class="num" style="flex: none; font-size: 12px; color: $t4">{{count}}</span>
+<span class="mono" style="flex: none; font-size: 12px; color: $green">{{plus}}</span>
+<span class="mono" style="flex: none; font-size: 12px; color: $red">{{minus}}</span>
+<span class="mono cut" style="flex: 1; text-align: right; font-size: 12px; color: $t4">{{where}}</span>
+<button class="ic" aria-label="Close" onClick="{{close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+
+<sc-if value="{{isLarge}}" hint-placeholder-val="{{false}}"><div role="note" style="flex: none; display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 16px; border-top: 1px solid $hair; font-size: 12px; white-space: nowrap; color: $t3"><span style="font-weight: 500; color: $t1">Large diff</span><span>Files are collapsed. Select a file to expand it.</span></div></sc-if>
+
+<div class="scroll" role="list" aria-label="The files it changed" style="flex: 1 1 0; min-height: 0; overflow-y: auto; border-top: 1px solid $hair; background: $ground">
+<sc-for list="{{rows}}" as="f" hint-placeholder-count="2">
+<div role="listitem" data-pick="{{f.picked}}">
+<div class="cg-head">
+<button class="cg-fold" aria-expanded="{{f.open}}" aria-label="{{f.label}}" onClick="{{f.toggle}}" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 9px; height: 36px; text-align: left; white-space: nowrap"><svg class="cg-turn" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: {{f.turn}}"><path d="M9 6l6 6-6 6"></path></svg><span class="mono cut" style="font-size: 12px"><span style="color: $t4">{{f.dir}}</span><span style="color: $t1">{{f.name}}</span></span><span class="mono" style="flex: none; margin-left: 4px; font-size: 12px; color: $green">{{f.plus}}</span><span class="mono" style="flex: none; font-size: 12px; color: $red">{{f.minus}}</span></button>
+<button class="b" aria-label="{{f.openLabel}}" onClick="{{f.openIt}}" style="flex: none; height: 26px; font-size: 12px">Open file</button>
+<button class="ic" aria-haspopup="menu" aria-expanded="{{f.menuS}}" aria-label="{{f.moreLabel}}" onClick="{{f.more}}" style="flex: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></button>
+</div>
+<sc-if value="{{f.isOpen}}" hint-placeholder-val="{{true}}"><div class="mono" style="padding: 4px 0; border-bottom: 1px solid $hair; font-size: 12px; line-height: 20px"><sc-for list="{{f.diff}}" as="d" hint-placeholder-count="6"><div class="cg-line" style="background: {{d.bg}}"><span style="flex: none; width: 34px; text-align: center; color: {{d.fg}}">{{d.sign}}</span><span style="flex: 1 1 0; min-width: 0; padding-right: 14px; white-space: pre-wrap; overflow-wrap: anywhere; color: {{d.fg}}">{{d.text}}</span></div></sc-for></div></sc-if>
+</div>
+</sc-for>
+</div>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<button aria-label="Close the menu" onClick="{{closeMenu}}" style="position: absolute; inset: 0; cursor: default"></button>
+<div class="pop" role="menu" aria-label="{{menuLabel}}" style="position: absolute; left: {{menuX}}; top: {{menuY}}; width: 208px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top right">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="3"><button class="opt" role="menuitem" onClick="{{o.run}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; opacity: .75"><path d="{{o.d}}"></path></svg><span style="flex: 1">{{o.name}}</span></button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{false}}"><span class="msgin" role="status" style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 5px 10px; border-radius: 6px; background: $lift; border: 1px solid $strong; color: $t1; font-size: 12px; white-space: nowrap">{{note}}</span></sc-if>
+</div>
+</div>
+@logic
+renderVals() {
+const pr = this.props || {};
+const st = this.state || {};
+// What an agent changed, on a screen of its own instead of inside the conversation (asked for on 6 December 2026).
+// It opens from three places: an Edit or Write line among the steps, the "View changes" button on a message's line,
+// and the line under a finished answer ("2 files +438 −0"). Every file is one row: where it lies, its name, what was
+// added and taken out, "Open file" (the shared viewer, above this), and three points: Open file, Copy relative path,
+// Copy file name. A small change shows every file opened. A large one (more than 300 changed lines) shows them
+// folded, with the file he clicked opened; a row opens and folds its file.
+// Props: files (each: path, rel, added, removed, lines as the node keeps them: the first character is "+", "-" or a
+// space), pick (the path of the file he clicked), where (the folder the agent works in), large="true" (the example,
+// folded), on-open (a file's path), on-close.
+const stock = [
+{ path: 'src/checkout/Summary.tsx', rel: 'src/checkout/Summary.tsx', added: 5, removed: 2, lines: [' export function Summary({ cart }) {', '-  const total = cart.total', '+  const delivery = priceOf(cart.zone, cart.weight)', '+  const total = cart.total + delivery', '   return (', '     <aside class="summary">', '-      <Row name="Total" value={total} />', '+      <Row name="Delivery" value={delivery} />', '+      <Row name="Total" value={total} strong />', '+      <Note>Prices include tax</Note>', '     </aside>'] },
+{ path: 'src/checkout/prices.ts', rel: 'src/checkout/prices.ts', added: 6, removed: 0, lines: ['+import table from "./delivery-prices.csv"', '+', '+export function priceOf(zone, kg) {', '+  const row = table.find((r) => r.zone === zone && kg <= r.upTo)', '+  return row ? row.price : 0', '+}'] },
+{ path: 'docs/checkout-flow.md', rel: 'docs/checkout-flow.md', added: 1, removed: 1, lines: [' 3. Payment', '-The summary shows the total.', '+The summary shows delivery and the total.', ' 4. Confirmation'] }
+];
+const given = Array.isArray(pr.files);
+const files = given ? pr.files : stock;
+const pick = String(pr.pick || '');
+const added = files.reduce((a, f) => a + (f.added || 0), 0);
+const removed = files.reduce((a, f) => a + (f.removed || 0), 0);
+const large = given ? added + removed > 300 : (pr.large === true || pr.large === 'true');
+const opened = st.open || {};
+const menu = st.menu || null;
+const row = (l) => { const sign = l[0] === '+' ? '+' : l[0] === '-' ? '−' : ''; const text = l.slice(1); return { sign, text, fg: sign === '+' ? '$green' : sign === '−' ? '#f27f7f' : text === '…' ? '$t4' : '$t3', bg: sign === '+' ? '$gtint' : sign === '−' ? '$rtint' : 'transparent' }; };
+const say = (note) => this.setState({ menu: null, note });
+const of = menu ? files.find((f) => f.path === menu.path) : null;
+const nameOf = (f) => String(f.rel).split('/').pop();
+return {
+label: 'What it changed', count: files.length + (files.length === 1 ? ' file' : ' files'), plus: '+' + added, minus: '−' + removed, where: String(pr.where || (given ? '' : '~/Projects/store')), isLarge: large,
+rows: files.map((f) => {
+const on = opened[f.path] !== undefined ? opened[f.path] : (!large || f.path === pick);
+const cut = String(f.rel).lastIndexOf('/');
+const name = nameOf(f);
+return { picked: f.path === pick ? 'true' : 'false', dir: cut >= 0 ? String(f.rel).slice(0, cut + 1) : '', name, plus: '+' + f.added, minus: '−' + f.removed,
+open: on ? 'true' : 'false', isOpen: on, turn: on ? 'rotate(90deg)' : 'rotate(0deg)', label: (on ? 'Hide' : 'Show') + ' the change in ' + name,
+toggle: () => this.setState({ open: { ...opened, [f.path]: !on } }), diff: on ? f.lines.map(row) : [],
+openLabel: 'Open ' + name, openIt: () => say('Opened ' + name),
+moreLabel: 'More for ' + name, menuS: menu && menu.path === f.path ? 'true' : 'false',
+more: (e) => {
+let x = 760; let y = 140;
+const b = e && e.currentTarget; const d = b && b.closest ? b.closest('[role="dialog"]') : null;
+if (d) { const r = b.getBoundingClientRect(); const dr = d.getBoundingClientRect(); const k = (dr.width / 980) || 1; x = Math.round((r.right - dr.left) / k) - 208; y = Math.min(Math.round((r.bottom - dr.top) / k) + 4, 680 - 112); }
+this.setState({ menu: { path: f.path, x, y }, note: '' });
+} };
+}),
+menuOpen: !!of, menuLabel: of ? 'What can be done with ' + nameOf(of) : '', menuX: menu ? menu.x + 'px' : '0', menuY: menu ? menu.y + 'px' : '0', closeMenu: () => this.setState({ menu: null }),
+opts: !of ? [] : [
+{ name: 'Open file', d: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5', run: () => say('Opened ' + nameOf(of)) },
+{ name: 'Copy relative path', d: 'M9 9h10v11H9zM5 15V4h10', run: () => say('Path copied') },
+{ name: 'Copy file name', d: 'M9 9h10v11H9zM5 15V4h10', run: () => say('Name copied') }
+],
+hasNote: !!st.note, note: st.note || '',
+close: () => { if (typeof pr.onClose === 'function') pr.onClose(); }
+};
+}

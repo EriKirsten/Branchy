@@ -1,0 +1,134 @@
+@title The face of an agent, and what it does shown in the face
+@size 96 96
+@props who size state ring tip note
+@plain
+@css
+body{margin:0}
+@keyframes f3think{0%{transform:translate(-1px,-1px)}45%{transform:translate(1px,-1px)}90%{transform:translate(0,0)}}
+@keyframes f3read{0%{transform:translate(-1px,0)}34%{transform:translate(0,0)}67%{transform:translate(1px,0)}}
+@keyframes f3write{0%{transform:translate(-1px,1px)}34%{transform:translate(0,1px)}67%{transform:translate(1px,1px)}}
+@keyframes f3blink{0%{opacity:1}94%{opacity:0}}
+@keyframes f3idle{0%{opacity:1}97%{opacity:0}}
+@keyframes f3run{to{transform:translateX(6px)}}
+@keyframes f3hop{0%{transform:translateY(-1px)}50%{transform:translateY(0)}}
+@keyframes f3bang{0%{opacity:1}80%{opacity:0}}
+.f3-think{animation:f3think 2.6s steps(1) infinite}
+.f3-read{animation:f3read 1.5s steps(1) infinite}
+.f3-write{animation:f3write .9s steps(1) infinite}
+.f3-ask{animation:f3blink 3.4s steps(1) infinite}
+.f3-idle{animation:f3idle 8s steps(1) infinite}
+.f3-run{animation:f3run 1.2s steps(6) infinite}
+.f3-bang{opacity:0}
+.f3{position:relative;display:block}
+.f3::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(calc(-50% + var(--dx,0px)));padding:3px 7px;border-radius:5px;background:#26272c;border:1px solid $strong;color:$t1;font:500 11px/1.45 $font;letter-spacing:0;white-space:nowrap;opacity:0;pointer-events:none;z-index:90;transition:opacity .125s $out}
+.f3.pd::after{bottom:auto;top:calc(100% + 6px)}
+.f3.pr::after{left:calc(100% + 6px);bottom:auto;top:50%;transform:translateY(-50%)}
+.f3.pl::after{left:auto;right:calc(100% + 6px);bottom:auto;top:50%;transform:translateY(-50%)}
+.f3[data-n=""]::after{display:none}
+@media (hover:hover) and (pointer:fine){
+.f3:hover::after{opacity:1}
+.f3:hover .f3-fig{animation:f3hop .3s steps(1) 1}
+.f3:hover .f3-bang{animation:f3bang .7s steps(1) 1}
+}
+@media (prefers-reduced-motion:reduce){.f3-think,.f3-read,.f3-write,.f3-run,.f3-idle,.f3:hover .f3-fig{animation:none}}
+@body
+<span class="{{cls}}" data-n="{{tipText}}" onPointerEnter="{{enter}}" style="width: {{px}}; height: {{px}}; --dx: {{dx}}"><span role="img" aria-label="{{label}}" style="display: block; width: {{px}}; height: {{px}}; border-radius: {{rad}}; background: $pick; overflow: hidden; box-shadow: {{ring}}"><svg viewBox="0 0 12 12" width="{{px}}" height="{{px}}" shape-rendering="crispEdges" aria-hidden="true" style="display: block; opacity: {{dim}}; transition: opacity .2s ease"><g class="f3-fig"><path d="{{mid}}" fill="#6c6e75"></path><path d="{{lit}}" fill="#e8e9ec"></path><g class="{{eyeCls}}" style="animation-delay: {{wait}}"><path d="{{eyes}}" fill="$pick"></path></g><g class="{{chestCls}}"><path d="{{chest}}" fill="$green"></path></g></g><path class="f3-bang" d="{{bang}}" fill="$t1"></path></svg></span></span>
+@logic
+renderVals() {
+const pr = this.props || {};
+// Every model has a face: a small bust in twelve by twelve points, one headdress each. The face also says what its agent
+// does, so no lamp and no line is needed beside it. Kept small on purpose: only the eyes and one point ever move.
+//   think  the eyes look up, to one side and the other      read   the eyes follow a line, then jump back
+//   write  the eyes look down and move along the line        run    a green point crosses the chest while a command runs
+//   ask    it looks at you and blinks (with the prop ring, a red ring: for places with no room for a word)
+//   rest   the eyes are closed and the face is dim (at rest, paused)
+//   stop   the eyes are half closed and the face is greyer (you stopped it)
+//   (nothing) awake and still; now and then it blinks, each face at its own moment
+// Under the pointer the face notices you: a small hop, a "!" for a moment, and its name above it (with the prop note, what it
+// does after the name). The prop tip="false" leaves the name out where a name already stands beside it.
+// The name never gets cut: when the pointer comes, the face looks how much room there is inside whatever cuts its
+// surroundings (a panel, a list that scrolls, a card) and puts the name above, below, to the right or to the left, and
+// moves it sideways until it fits.
+// The points jump, they do not glide. With reduced motion nothing moves; the word beside it says it.
+const who = String(pr.who || 'Fable 5.2');
+const size = Number(pr.size) || 96;
+const state = String(pr.state || '');
+const body = ['...######...', '...#+##+#...', '...######...', '....####....', '.....##.....', '...######...', '..########..', '.##########.'];
+const tops = {
+athena: ['....####....', '...++####...', '..########..', '..########..'],
+zeus: ['............', '............', '..+######+..', '..+######+..'],
+apollo: ['............', '....####....', '...######...', '..########..'],
+hermes: ['............', '............', '++..####..++', '.++######++.'],
+helios: ['#....##....#', '..#..##..#..', '...######...', '#.########.#'],
+gaia: ['............', '..+.+..+.+..', '...++++++...', '...######...'],
+plain: ['............', '............', '....####....', '...++++++...'],
+gemini: ['.+........+.', '+++......+++', '.+..####..+.', '...######...'],
+flash: ['.........++.', '........++..', '....####+++.', '...######+..'],
+grok: ['#..........#', '##........##', '.##.####.##.', '..########..'],
+deepseek: ['...#.##.#...', '...#.##.#...', '...######...', '...######...'],
+qwen: ['.....##.....', '.....##.....', '....####....', '...######...'],
+llama: ['..#......#..', '..#......#..', '..##.##.##..', '...######...'],
+mistral: ['............', '.....#####..', '...#######..', '...######...']
+};
+const shell = ['............', '............', '............', '..#.........', '...#........', '....#.......', '...#........', '..#.........', '......####..', '............', '............', '............'];
+const kinds = [[/Fable/, 'athena'], [/Opus/, 'zeus'], [/Sonnet/, 'apollo'], [/Haiku/, 'hermes'], [/Sol/, 'helios'], [/Terra/, 'gaia'], [/Flash/, 'flash'], [/Gemini/, 'gemini'], [/Grok/, 'grok'], [/DeepSeek/i, 'deepseek'], [/Qwen/i, 'qwen'], [/Llama/i, 'llama'], [/Mistral/i, 'mistral']];
+const kind = (kinds.find((k) => k[0].test(who)) || [0, 'plain'])[1];
+const isShell = /Shell|pwsh/i.test(who);
+let rows = isShell ? shell : tops[kind].concat(body);
+if (kind === 'zeus' && !isShell) rows = rows.slice(0, 7).concat(['...++++++...', '....++++....'], rows.slice(9));
+if (kind === 'athena' && !isShell) rows = rows.slice(0, 4).concat(['..########..'], rows.slice(5));
+// the eyes are drawn on top of a whole head, so they can move
+if (!isShell) rows = rows.slice(0, 5).concat([rows[5].split('+').join('#')], rows.slice(6));
+const path = (ch) => rows.map((r, y) => r.split('').map((c, x) => (c === ch ? 'M' + x + ' ' + y + 'h1v1h-1z' : '')).join('')).join('');
+const asleep = state === 'rest';
+const stopped = state === 'stop';
+const eyes = isShell ? '' : asleep ? 'M4 5.6h1v.4h-1zM7 5.6h1v.4h-1z' : stopped ? 'M4 5.5h1v.5h-1zM7 5.5h1v.5h-1z' : 'M4 5h1v1h-1zM7 5h1v1h-1z';
+const moves = { think: 'f3-think', read: 'f3-read', write: 'f3-write', ask: 'f3-ask', '': 'f3-idle' };
+const words = { think: 'thinking', read: 'reading', write: 'writing', run: 'running a command', ask: 'asks you', rest: 'at rest', stop: 'stopped', done: 'finished' };
+// each face blinks at its own moment: the wait comes from its name and size
+let seed = size;
+for (let i = 0; i < who.length; i += 1) seed = (seed * 31 + who.charCodeAt(i)) % 997;
+const tip = !(pr.tip === false || pr.tip === 'false');
+const note = String(pr.note || '');
+const tipText = tip ? who + (note ? ' — ' + note : '') : '';
+const st = this.state || {};
+const enter = (e) => {
+const el = e && e.currentTarget;
+if (!tipText || !el || !el.getBoundingClientRect || !el.parentNode || typeof getComputedStyle !== 'function') return;
+const r = el.getBoundingClientRect();
+const k = (r.width / size) || 1;
+const box = { top: -1e6, left: -1e6, right: 1e6, bottom: 1e6 };
+let node = el.parentNode;
+for (let i = 0; node && i < 60; i += 1) {
+if (node.nodeType === 11) { node = node.host; continue; }
+if (node.nodeType !== 1) break;
+const cs = getComputedStyle(node);
+if (/hidden|auto|scroll|clip/.test(cs.overflowX + ' ' + cs.overflowY)) { const c = node.getBoundingClientRect(); box.top = Math.max(box.top, c.top); box.left = Math.max(box.left, c.left); box.right = Math.min(box.right, c.right); box.bottom = Math.min(box.bottom, c.bottom); }
+node = node.parentNode;
+}
+const wide = (tipText.length * 6.3 + 18) * k;
+const high = 30 * k;
+const mid = r.left + r.width / 2;
+let at = '';
+if (r.top - box.top >= high) at = '';
+else if (box.bottom - r.bottom >= high) at = 'pd';
+else if (box.right - r.right >= wide + 8 * k) at = 'pr';
+else if (r.left - box.left >= wide + 8 * k) at = 'pl';
+let dx = 0;
+if (at === '' || at === 'pd') {
+if (mid - wide / 2 < box.left + 4 * k) dx = (box.left + 4 * k - (mid - wide / 2)) / k;
+else if (mid + wide / 2 > box.right - 4 * k) dx = (box.right - 4 * k - (mid + wide / 2)) / k;
+}
+dx = Math.round(dx);
+if (at !== (st.at || '') || dx !== (st.dx || 0)) this.setState({ at, dx });
+};
+return {
+cls: 'f3' + (st.at ? ' ' + st.at : ''), dx: (st.dx || 0) + 'px', enter,
+label: who + (words[state] ? ', ' + words[state] : ''), px: size + 'px', rad: size >= 40 ? '8px' : size >= 28 ? '6px' : '4px',
+tipText,
+lit: path('#'), mid: path('+'), eyes, eyeCls: isShell ? '' : (moves[state] || ''), wait: state === '' ? '-' + (seed % 80) / 10 + 's' : '0s',
+chest: state === 'run' && !isShell ? 'M3 10h1v1h-1z' : '', chestCls: state === 'run' ? 'f3-run' : '',
+bang: isShell ? '' : 'M10 0h1v3h-1zM10 4h1v1h-1z',
+dim: asleep ? '.45' : stopped ? '.7' : '1', ring: state === 'ask' && (pr.ring === true || pr.ring === 'true') ? '0 0 0 1.5px $red' : 'none'
+};
+}

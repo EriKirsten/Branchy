@@ -1,0 +1,416 @@
+@title The left side of the third look: places, pinned terminals and groups, people, the call, you
+@size 240 900
+@props place cur small w pins call share open
+@css
+body{margin:0;background:$ground}
+.rr{display:flex;align-items:center;gap:9px;width:100%;height:30px;box-sizing:border-box;padding:0 8px;border-radius:6px;white-space:nowrap;transition:background-color .12s ease,color .12s ease}
+.rs{position:relative;display:flex;align-items:center;justify-content:center;width:40px;height:34px;border-radius:6px;transition:background-color .12s ease,color .12s ease}
+.rmore{display:flex;align-items:center;gap:6px;width:100%;height:24px;box-sizing:border-box;padding:0 8px 0 10px;border-radius:6px;font-size:12px;color:$t4;white-space:nowrap;transition:color .12s ease,background-color .12s ease}
+.rdots{position:absolute;right:3px;top:3px;width:24px;height:24px;background:$raised}
+.rdots[aria-expanded="true"]{color:$t1;background:$pick}
+.rrow[data-open="true"] .rr{background:$lift}
+.rrow[data-open="true"] .rtail{visibility:hidden}
+.rname{width:100%;box-sizing:border-box;padding:0 0 3px;border:0;border-bottom:1px solid transparent;background:transparent;outline:none;font-size:16px;font-weight:600;color:$t1;transition:border-color .12s ease}
+.rname:focus{border-bottom-color:$strong}
+.rbio{display:block;width:100%;height:66px;box-sizing:border-box;padding:7px 10px;border-radius:8px;border:1px solid $hair;background:$ground;color:$t1;outline:none;resize:none;font-size:13px;line-height:1.45;transition:border-color .12s ease}
+.rbio:focus{border-color:$strong}
+.rcall{position:absolute;right:4px;top:3px;display:flex;gap:2px;padding-left:6px;background:$lift}
+.rcall .ic{width:24px;height:24px}
+.rpeek{position:absolute;left:0;top:0;border-right:1px solid $hair;box-shadow:16px 0 40px rgba(0,0,0,.55);opacity:0;pointer-events:none;transform:translateX(-8px);transition:opacity .16s $out,transform .16s $out}
+.t3rail:has(:focus-visible) .rpeek,.t3rail[data-hold="true"] .rpeek{opacity:1;pointer-events:auto;transform:none}
+.rgrip{position:absolute;right:-4px;top:0;width:8px;height:900px;cursor:col-resize;z-index:2}
+.rgrip::after{content:"";position:absolute;left:3px;top:0;width:2px;height:100%;background:$strong;opacity:0;transition:opacity .12s ease}
+.rline{display:flex;align-items:baseline;gap:12px;min-height:30px;padding:5px 0;border-bottom:1px solid $hair}
+.rline>span:first-child{flex:none;width:120px;color:$t4}
+@media (hover:hover) and (pointer:fine){.rr:hover,.rs:hover{background:$lift;color:$t1}.rmore:hover{color:$t1}.t3rail:hover .rpeek{opacity:1;pointer-events:auto;transform:none}.rgrip:hover::after{opacity:1}.rrow:hover .rr{background:$lift}.rrow:hover .rtime,.rrow:hover .rtail{visibility:hidden}.rname:hover{border-bottom-color:$frame}}
+@media (prefers-reduced-motion:reduce){.rpeek{transform:none;transition:opacity .16s ease}}
+@body
+<nav class="t3rail" data-hold="{{hold}}" aria-label="Places, terminals, groups and people" style="position: relative; z-index: 40; flex: none; width: {{w}}; height: 900px; background: $ground; color: $t3; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; -webkit-font-smoothing: antialiased">
+
+<sc-if value="{{small}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; width: 56px; height: 900px; box-sizing: border-box; padding: 14px 8px 8px">
+<button class="rs" aria-label="Keep the left side open" aria-expanded="false" onClick="{{fold}}" style="height: 32px; margin-bottom: 10px; color: $t1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M8 13c0-4 8-3 8-8M8 17c0-3 6-2.5 6-6"></path></svg></button>
+<sc-for list="{{places}}" as="p" hint-placeholder-count="5">
+<sc-if value="{{p.isLink}}" hint-placeholder-val="{{true}}"><a class="rs" href="{{p.href}}" aria-label="{{p.label}}" style="height: 30px; color: {{p.fg}}; background: {{p.bg}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.d}}"></path></svg></a></sc-if>
+<sc-if value="{{p.isHere}}" hint-placeholder-val="{{false}}"><button class="rs" aria-current="page" aria-label="{{p.hereLabel}}" onClick="{{fold}}" style="height: 30px; color: {{p.fg}}; background: {{p.bg}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.d}}"></path></svg></button></sc-if>
+</sc-for>
+<div style="margin-top: 12px; padding: 3px 0; border: 1px solid $hair; border-radius: 10px; background: $lift">
+<sc-for list="{{stripTerms}}" as="c" hint-placeholder-count="3">
+<a class="rs" href="{{c.href}}" aria-current="{{c.cur}}" aria-label="{{c.tip}}" style="width: 38px; height: 32px; background: {{c.bg}}"><span style="flex: none; display: block; width: 22px; height: 22px"><dc-import name="T3Face" who="{{c.model}}" size="22" state="{{c.face}}" ring="true" tip="false" hint-size="22px,22px"></dc-import></span></a>
+</sc-for>
+<sc-if value="{{hasMoreT}}" hint-placeholder-val="{{true}}"><span class="num" aria-label="{{moreTLabel}}" style="display: flex; align-items: center; justify-content: center; width: 38px; height: 18px; font-size: 11px; color: $t4">{{stripMoreT}}</span></sc-if>
+</div>
+<div style="margin-top: 8px; padding: 3px 0; border: 1px solid $hair; border-radius: 10px; background: $lift">
+<sc-for list="{{stripGroups}}" as="g" hint-placeholder-count="2">
+<a class="rs" href="{{g.href}}" aria-current="{{g.cur}}" aria-label="{{g.tip}}" style="width: 38px; height: 34px; background: {{g.bg}}">
+<span aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 7px; border: 1px solid $frame; background: {{g.tile}}; color: $t1; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-shadow: {{g.ringShadow}}">{{g.mark}}</span>
+<sc-if value="{{g.hasCount}}" hint-placeholder-val="{{false}}"><span class="count" style="position: absolute; right: 0; top: -1px; box-shadow: 0 0 0 2px $lift">{{g.count}}</span></sc-if>
+</a>
+</sc-for>
+<sc-if value="{{hasMoreG}}" hint-placeholder-val="{{true}}"><span class="num" aria-label="{{moreGLabel}}" style="display: flex; align-items: center; justify-content: center; width: 38px; height: 18px; font-size: 11px; color: $t4">{{stripMoreG}}</span></sc-if>
+</div>
+<div style="flex: 1 1 0; min-height: 0"></div>
+<sc-for list="{{persons}}" as="c" hint-placeholder-count="4">
+<a class="rs" href="{{c.href}}" aria-current="{{c.cur}}" aria-label="{{c.tip}}" style="background: {{c.bg}}">
+<sc-if value="{{c.isOne}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" class="{{c.picCls}}" style="position: relative; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; background: {{c.pBg}}; border: {{c.ring}}; opacity: {{c.pOp}}; color: $t1; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{c.pMark}}<sc-if value="{{c.hasDot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: -1px; bottom: -1px; width: 7px; height: 7px; border-radius: 50%; background: {{c.dot}}; box-shadow: 0 0 0 2px $ground"></span></sc-if></span></sc-if><sc-if value="{{c.isCircle}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="position: relative; width: 22px; height: 22px"><span style="position: absolute; left: 0; top: 0; width: 15px; height: 15px; border-radius: 50%; background: {{c.aBg}}; color: $t1; font-size: 6.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{c.aMark}}</span><span style="position: absolute; right: 0; bottom: 0; width: 15px; height: 15px; border-radius: 50%; background: {{c.bBg}}; box-shadow: 0 0 0 1.5px $ground; color: $t1; font-size: 6.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{c.bMark}}</span></span></sc-if>
+<sc-if value="{{c.hasCount}}" hint-placeholder-val="{{false}}"><span class="count" style="position: absolute; right: 1px; top: 0; box-shadow: 0 0 0 2px $ground">{{c.count}}</span></sc-if>
+</a>
+</sc-for>
+<span class="rs" aria-label="{{myName}}" style="height: 40px; margin-top: 6px; border-top: 1px solid $hair; border-radius: 0 0 6px 6px"><span aria-hidden="true" style="position: relative; width: 22px; height: 22px; border-radius: 50%; background: {{myBg}}; color: $ground; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{myMark}}<sc-if value="{{hasMyDot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: -1px; bottom: -1px; width: 7px; height: 7px; border-radius: 50%; background: {{myDot}}; box-shadow: 0 0 0 2px $ground"></span></sc-if></span></span>
+</div>
+</sc-if>
+
+<div class="{{panelCls}}" style="display: flex; flex-direction: column; width: {{panelW}}; height: 900px; box-sizing: border-box; padding: 14px 8px 8px; background: $ground">
+<div style="flex: none; display: flex; align-items: center; gap: 4px; padding: 0 0 14px 8px">
+<button aria-label="{{foldLabel}}" onClick="{{fold}}" style="flex: 1; display: flex; align-items: center; gap: 9px; color: $t1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M8 13c0-4 8-3 8-8M8 17c0-3 6-2.5 6-6"></path></svg><span style="font-family: $serif; font-size: 21px; font-weight: 600; line-height: 1; letter-spacing: 0">Branchy</span></button>
+<button class="ic" aria-label="{{foldLabel}}" data-tip="{{foldTip}}" aria-pressed="{{pinned}}" onClick="{{fold}}" style="color: {{foldFg}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM9 5v14"></path></svg></button>
+</div>
+<sc-for list="{{places}}" as="p" hint-placeholder-count="5">
+<sc-if value="{{p.isLink}}" hint-placeholder-val="{{true}}"><a class="rr" href="{{p.href}}" style="flex: none; color: {{p.fg}}; background: {{p.bg}}; font-weight: 500"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{p.d}}"></path></svg>{{p.label}}</a></sc-if>
+<sc-if value="{{p.isHere}}" hint-placeholder-val="{{false}}"><button class="rr" aria-current="page" aria-label="{{p.hereLabel}}" onClick="{{fold}}" style="flex: none; color: {{p.fg}}; background: {{p.bg}}; font-weight: 500"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{p.d}}"></path></svg>{{p.label}}</button></sc-if>
+</sc-for>
+
+<div class="scroll" style="flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden; margin: 0 -8px; padding: 0 8px">
+<div style="display: flex; align-items: center; height: 26px; margin-top: 16px; padding: 0 2px 0 8px; font-size: 12px; font-weight: 500; color: $t4"><span style="flex: 1">Terminals</span>
+<sc-if value="{{canLessT}}" hint-placeholder-val="{{false}}"><button class="ic tl" aria-label="Show only the pinned terminals" data-tip="Only pinned" onClick="{{toggleT}}" style="width: 24px; height: 24px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button></sc-if>
+<a class="ic tl" href="PopT3TermsNew.dc.html" aria-label="New conversation" data-tip="New conversation" style="width: 24px; height: 24px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a></div>
+<sc-for list="{{terms}}" as="c" hint-placeholder-count="3">
+<div class="hov rrow" data-open="{{c.menuS}}" style="position: relative">
+<a class="rr" href="{{c.href}}" aria-current="{{c.cur}}" aria-label="{{c.tip}}" style="color: {{c.fg}}; background: {{c.bg}}">
+<span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{c.model}}" size="20" state="{{c.face}}" hint-size="20px,20px"></dc-import></span>
+<span class="cut" style="flex: 1">{{c.title}}</span>
+<sc-if value="{{c.inGroup}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="flex: none; width: 14px; height: 14px; border-radius: 4px; background: $pick; color: $t3; font-size: 9px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{c.mark}}</span></sc-if>
+<sc-if value="{{c.hasWord}}" hint-placeholder-val="{{false}}"><span class="badge ask rtail">{{c.word}}</span></sc-if>
+</a>
+<button class="ic onhov rdots" aria-haspopup="menu" aria-expanded="{{c.menuS}}" aria-label="{{c.moreLabel}}" onClick="{{c.more}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></button>
+</div>
+</sc-for>
+<sc-if value="{{showMoreT}}" hint-placeholder-val="{{true}}"><button class="rmore" aria-expanded="false" onClick="{{toggleT}}"><span class="num" style="flex: 1">{{moreT}}</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></sc-if>
+
+<div style="display: flex; align-items: center; height: 26px; margin-top: 16px; padding: 0 2px 0 8px; font-size: 12px; font-weight: 500; color: $t4"><span style="flex: 1">Groups</span>
+<sc-if value="{{canLessG}}" hint-placeholder-val="{{false}}"><button class="ic tl" aria-label="Show only the pinned groups" data-tip="Only pinned" onClick="{{toggleG}}" style="width: 24px; height: 24px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button></sc-if>
+<a class="ic tl" href="PopT3GroupNewgroup.dc.html" aria-label="New group" data-tip="New group" style="width: 24px; height: 24px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a></div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<div class="hov rrow" data-open="{{g.menuS}}" style="position: relative">
+<a class="rr" href="{{g.href}}" aria-current="{{g.cur}}" aria-label="{{g.tip}}" style="color: {{g.fg}}; background: {{g.bg}}">
+<span aria-hidden="true" style="flex: none; width: 20px; height: 20px; box-sizing: border-box; border-radius: 6px; border: 1px solid $frame; background: {{g.tile}}; color: $t1; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{g.mark}}</span>
+<span class="cut" style="flex: 1">{{g.name}}</span>
+<sc-if value="{{g.asks}}" hint-placeholder-val="{{false}}"><span class="badge ask rtail">{{g.word}}</span></sc-if>
+<sc-if value="{{g.hasCount}}" hint-placeholder-val="{{false}}"><span class="count rtail">{{g.count}}</span></sc-if>
+</a>
+<button class="ic onhov rdots" aria-haspopup="menu" aria-expanded="{{g.menuS}}" aria-label="{{g.moreLabel}}" onClick="{{g.more}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></button>
+</div>
+</sc-for>
+<sc-if value="{{showMoreG}}" hint-placeholder-val="{{true}}"><button class="rmore" aria-expanded="false" onClick="{{toggleG}}"><span class="num" style="flex: 1">{{moreG}}</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></sc-if>
+</div>
+
+<div style="flex: none; display: flex; align-items: center; height: 26px; margin-top: 8px; padding: 0 2px 0 8px; font-size: 12px; font-weight: 500; color: $t4"><span style="flex: 1">People</span><sc-if value="{{canAddPerson}}" hint-placeholder-val="{{false}}"><button class="ic tl" aria-label="Add a person by their tag" data-tip="Add a person" aria-haspopup="dialog" onClick="{{addPerson}}" style="width: 24px; height: 24px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></sc-if></div>
+<sc-for list="{{persons}}" as="c" hint-placeholder-count="4">
+<div class="hov rrow" data-open="{{c.menuS}}" style="position: relative; flex: none">
+<a class="rr" href="{{c.href}}" aria-current="{{c.cur}}" aria-label="{{c.tip}}" style="color: {{c.fg}}; background: {{c.bg}}">
+<sc-if value="{{c.isOne}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" class="{{c.picCls}}" style="position: relative; flex: none; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: {{c.pBg}}; border: {{c.ring}}; opacity: {{c.pOp}}; color: $t1; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{c.pMark}}<sc-if value="{{c.hasDot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: -1px; bottom: -1px; width: 7px; height: 7px; border-radius: 50%; background: {{c.dot}}; box-shadow: 0 0 0 2px $ground"></span></sc-if></span></sc-if>
+<sc-if value="{{c.isCircle}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="flex: none; position: relative; width: 20px; height: 20px"><span style="position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: {{c.aBg}}; color: $t1; font-size: 6.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{c.aMark}}</span><span style="position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; border-radius: 50%; background: {{c.bBg}}; box-shadow: 0 0 0 1.5px $ground; color: $t1; font-size: 6.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{c.bMark}}</span></span></sc-if>
+<span class="cut" style="flex: 1">{{c.title}}</span>
+<sc-if value="{{c.inCall}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="$t2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="rtail" role="img" aria-label="{{c.callSign}}" style="flex: none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg></sc-if>
+<sc-if value="{{c.myCall}}" hint-placeholder-val="{{false}}"><span class="rtime mono" style="flex: none; font-size: 12px; color: $t2">{{callClock}}</span></sc-if>
+<sc-if value="{{c.invited}}" hint-placeholder-val="{{false}}"><span class="rtail" style="flex: none; font-size: 11px; color: $t4">Invited</span></sc-if>
+<sc-if value="{{c.hasCount}}" hint-placeholder-val="{{false}}"><span class="count rtail">{{c.count}}</span></sc-if>
+</a>
+<sc-if value="{{c.myCall}}" hint-placeholder-val="{{false}}"><span class="onhov rcall">
+<button class="ic" aria-pressed="{{micS}}" aria-label="{{micLabel}}" data-tip="{{micTip}}" onClick="{{flipMic}}" style="color: {{micFg}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{micD}}"></path></svg></button>
+<sc-if value="{{sharing}}" hint-placeholder-val="{{false}}"><button class="ic" aria-label="Stop sharing your screen" data-tip="Stop sharing" onClick="{{stopShare}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v11H3zM9 20h6M9 9l6 4M15 9l-6 4"></path></svg></button></sc-if>
+<button class="ic" aria-label="Hang up" data-tip="Hang up" onClick="{{hangUp}}" style="color: #f27f7f"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14c5-5 13-5 18 0l-2.5 2.5-3.5-1.5v-2.6a9 9 0 00-6 0V15l-3.5 1.5z"></path></svg></button>
+</span></sc-if>
+<sc-if value="{{c.hasDots}}" hint-placeholder-val="{{true}}"><button class="ic onhov rdots" aria-haspopup="menu" aria-expanded="{{c.menuS}}" aria-label="{{c.moreLabel}}" onClick="{{c.more}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></button></sc-if>
+</div>
+</sc-for>
+<div style="flex: none; display: flex; align-items: center; gap: 2px; height: 40px; margin-top: 6px; border-top: 1px solid $hair">
+<button class="rr" aria-haspopup="dialog" aria-expanded="{{meS}}" aria-label="{{meLabel}}" onClick="{{flipMe}}" style="flex: 1; min-width: 0; color: $t2"><span aria-hidden="true" style="position: relative; flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{myBg}}; color: $ground; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; opacity: {{myOp}}">{{myMark}}<sc-if value="{{hasMyDot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: -1px; bottom: -1px; width: 7px; height: 7px; border-radius: 50%; background: {{myDot}}; box-shadow: 0 0 0 2px $ground"></span></sc-if></span><span class="cut" style="flex: 1">{{myName}}</span><sc-if value="{{hasStatus}}" hint-placeholder-val="{{false}}"><span style="flex: none; font-size: 11px; color: $t4">{{statusWord}}</span></sc-if></button>
+<a class="ic tu tl" href="T3Settings.dc.html" aria-label="Settings" aria-current="{{setCur}}" data-tip="Settings" style="color: {{setFg}}; background: {{setBg}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zM19 12a7 7 0 00-.1-1.3l2-1.5-2-3.4-2.3 1a7 7 0 00-2.2-1.3L14 3h-4l-.4 2.5a7 7 0 00-2.2 1.3l-2.3-1-2 3.4 2 1.5A7 7 0 005 12c0 .4 0 .9.1 1.3l-2 1.5 2 3.4 2.3-1a7 7 0 002.2 1.3L10 21h4l.4-2.5a7 7 0 002.2-1.3l2.3 1 2-3.4-2-1.5c.1-.4.1-.9.1-1.3z"></path></svg></a>
+</div>
+</div>
+
+<sc-if value="{{wide}}" hint-placeholder-val="{{true}}"><span class="rgrip" role="separator" aria-orientation="vertical" aria-label="Drag to make the left side narrower or wider" onPointerDown="{{grab}}"></span></sc-if>
+<sc-if value="{{dragging}}" hint-placeholder-val="{{false}}"><span onPointerMove="{{drag}}" onPointerUp="{{drop}}" onPointerLeave="{{drop}}" style="position: fixed; inset: 0; z-index: 99; cursor: col-resize"></span></sc-if>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<button aria-label="Close the menu" onClick="{{closeMenu}}" style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; z-index: 90; cursor: default"></button>
+<div class="pop" role="menu" aria-label="{{menuLabel}}" style="position: absolute; left: {{menuX}}; top: {{menuY}}; z-index: 91; width: 196px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top left">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+<sc-if value="{{o.rule}}" hint-placeholder-val="{{false}}"><div aria-hidden="true" style="height: 1px; margin: 4px 0; background: $frame"></div></sc-if>
+<sc-if value="{{o.isBtn}}" hint-placeholder-val="{{true}}"><button class="opt" role="menuitem" onClick="{{o.run}}" style="color: {{o.fg}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; opacity: .75"><path d="{{o.d}}"></path></svg><span style="flex: 1">{{o.name}}</span><span class="num" style="font-size: 11px; color: $t4">{{o.side}}</span></button></sc-if>
+<sc-if value="{{o.isLink}}" hint-placeholder-val="{{false}}"><a class="opt" role="menuitem" href="{{o.href}}" style="color: {{o.fg}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; opacity: .75"><path d="{{o.d}}"></path></svg><span style="flex: 1">{{o.name}}</span></a></sc-if>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{meOpen}}" hint-placeholder-val="{{false}}">
+<button aria-label="Close" onClick="{{flipMe}}" style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; z-index: 90; cursor: default"></button>
+<div class="pop" role="dialog" aria-label="You" style="position: absolute; left: 8px; bottom: 52px; z-index: 91; width: 308px; box-sizing: border-box; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: bottom left; color: $t2; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 14px; padding: 18px 16px 16px; background: $lift; border-bottom: 1px solid $hair">
+<span style="position: relative; flex: none; width: 56px; height: 56px">
+<span aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; background: {{draftBg}}; color: $ground; font-size: 20px; font-weight: 600; display: flex; align-items: center; justify-content: center; opacity: {{draftOp}}">{{draftMark}}</span>
+<button aria-label="Change your picture" onClick="{{pickPicture}}" style="position: absolute; right: -5px; bottom: -5px; width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; border: 2px solid $lift; background: $pick; color: $t1; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16a3 3 0 100-6 3 3 0 000 6z"></path></svg></button>
+</span>
+<div style="flex: 1; min-width: 0">
+<input class="rname" aria-label="Your name" value="{{nameDraft}}" onChange="{{typeMyName}}">
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; white-space: nowrap"><span class="mono" style="color: $t3">{{myTag}}</span><button onClick="{{copyTag}}" style="color: $t4; font-size: 12px">{{copyWord}}</button><span style="flex: 1"></span><span class="num" style="font-size: 11px; color: $t4">{{nameCount}}</span></div>
+</div>
+</div>
+<div style="padding: 12px 12px 4px">
+<div style="display: flex; align-items: baseline; padding: 0 4px 7px; font-size: 12px; font-weight: 500; color: $t4"><span style="flex: 1">Bio</span><span class="num" style="font-size: 11px; font-weight: 400">{{bioCount}}</span></div>
+<textarea class="rbio scroll" aria-label="Your bio" maxlength="190" value="{{bioDraft}}" onChange="{{typeBio}}"></textarea>
+<div style="padding: 16px 4px 7px; font-size: 12px; font-weight: 500; color: $t4">Others see you as</div>
+<div role="radiogroup" aria-label="How others see you" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 2px; border: 1px solid $hair; border-radius: 8px; background: $ground">
+<sc-for list="{{statuses}}" as="u" hint-placeholder-count="4"><button class="tab" role="radio" aria-checked="{{u.on}}" aria-pressed="{{u.on}}" onClick="{{u.pick}}" style="justify-content: center; height: 26px; padding: 0; font-size: 12px">{{u.name}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 10px 12px 12px"><button class="b line" onClick="{{openSwitch}}">Switch account</button><button class="b main" onClick="{{saveMe}}">Save</button></div>
+</div>
+</sc-if>
+<sc-if value="{{swOpen}}" hint-placeholder-val="{{false}}">
+<button aria-label="Close" onClick="{{closeSwitch}}" style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; z-index: 90; cursor: default"></button>
+<div class="pop" role="dialog" aria-label="Switch account" style="position: absolute; left: 8px; bottom: 52px; z-index: 91; width: 308px; box-sizing: border-box; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: bottom left; color: $t2; overflow: hidden">
+<div class="scroll" style="max-height: 300px; overflow-y: auto; padding: 6px">
+<sc-for list="{{swRows}}" as="a" hint-placeholder-count="1"><button class="rr" aria-label="{{a.label}}" aria-current="{{a.cur}}" onClick="{{a.pick}}" style="width: 100%; height: 46px; gap: 10px; padding: 0 8px"><span aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: {{a.bg}}; color: $ground; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{a.mark}}</span><span style="flex: 1; min-width: 0; text-align: left"><span class="cut" style="display: block; font-size: 13px; font-weight: 500; color: $t1">{{a.name}}</span><span class="cut mono" style="display: block; font-size: 12px; color: $t3">{{a.tag}}</span></span><sc-if value="{{a.isHere}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: $t1"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid $hair"><button class="b line" onClick="{{addAccount}}">Add account</button><button class="b line" onClick="{{toStart}}">Go to the start</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{dlgOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 900px; z-index: 95; display: flex; align-items: center; justify-content: center; color: $t2">
+<button class="shade" aria-label="Close" onClick="{{closeDlg}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+
+<sc-if value="{{isInfo}}" hint-placeholder-val="{{false}}">
+<div class="dlg" role="dialog" aria-label="{{d.label}}" style="position: relative; width: 560px; max-height: 760px; display: flex; flex-direction: column; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div style="flex: none; display: flex; align-items: center; gap: 12px; padding: 16px 12px 14px 18px">
+<span style="flex: none; display: block; width: 36px; height: 36px"><dc-import name="T3Face" who="{{d.model}}" size="36" state="{{d.face}}" tip="false" hint-size="36px,36px"></dc-import></span>
+<input class="field" aria-label="Name of the conversation" value="{{d.nameDraft}}" onChange="{{typeTermName}}" style="flex: 1; min-width: 0; height: 34px; font-size: 14px; font-weight: 600; background: transparent; border-color: transparent; padding: 0 6px">
+<button class="ic" aria-label="Close without saving" data-tip="Close" onClick="{{closeDlg}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div class="scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 18px 4px">
+<sc-for list="{{d.lines}}" as="l" hint-placeholder-count="8"><div class="rline"><span>{{l.name}}</span><span class="{{l.cls}}" style="flex: 1; min-width: 0; color: $t1">{{l.value}}</span></div></sc-for>
+<div class="rline" style="align-items: center; border-bottom: 0"><span>Pinned on the left</span><span style="flex: 1"></span><button role="switch" aria-checked="{{d.pinS}}" aria-label="Pinned on the left" onClick="{{d.flipPin}}" style="flex: none; width: 30px; height: 18px; border-radius: 9px; background: {{d.pinBg}}; position: relative; transition: background-color .16s ease"><span aria-hidden="true" style="position: absolute; top: 2px; left: {{d.pinX}}; width: 14px; height: 14px; border-radius: 50%; background: {{d.pinKnob}}; transition: left .16s $out"></span></button></div>
+</div>
+<div style="flex: none; display: flex; align-items: center; gap: 8px; padding: 12px 14px 14px 18px; border-top: 1px solid $hair">
+<button class="b bad" onClick="{{d.askDelete}}">Delete conversation…</button>
+<span style="flex: 1"></span>
+<button class="b main" onClick="{{saveTerm}}">Save</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isAsk}}" hint-placeholder-val="{{false}}">
+<div class="dlg" role="alertdialog" aria-label="{{q.title}}" style="position: relative; width: 420px; box-sizing: border-box; padding: 18px 18px 12px; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div style="font-size: 14px; font-weight: 600; color: $t1">{{q.title}}</div>
+<div style="margin-top: 6px; color: $t3">{{q.text}}</div>
+<sc-if value="{{q.typed}}" hint-placeholder-val="{{false}}"><input class="field" aria-label="{{q.fieldLabel}}" placeholder="{{q.name}}" value="{{typed}}" onChange="{{typeName}}" autofocus style="width: 100%; margin-top: 14px"></sc-if>
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px"><button class="b" onClick="{{closeDlg}}">Cancel</button><button class="b" aria-disabled="{{q.deadS}}" onClick="{{q.run}}" style="background: {{q.bg}}; color: {{q.fg}}; opacity: {{q.op}}">{{q.verb}}</button></div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</nav>
+@logic
+renderVals() {
+const pr = this.props || {};
+// The left side stands on the ground of the window; the page beside it is a panel.
+// On top the places. Then "Terminals": the conversations he pinned (up to 20), and one grey line ("+6 terminals") that opens
+// the rest; once open, that line is gone and the rest simply stands there, and a small arrow in the head folds it again.
+// "Groups" the same way, with a plus that opens New group. People at the bottom (a circle is two pictures), then he himself.
+// Under the pointer a terminal or a group shows three points: Pin or Unpin (at once), Info, Delete. For a terminal, Info is
+// a dialog with its name (a field), what it is, and Delete at its foot; Delete asks. For a group: Info opens its Set up,
+// Leave asks, Delete (only its owner) wants the group's name typed.
+// A call he is in stands in the line of that person: the time, and under the pointer mute, stop sharing, hang up; a press
+// opens the big call. It stays on every screen.
+// A person has three points too: Profile, Call, Add to a group, Remove (asks); a circle: Add people, Leave (asks).
+// Nothing in a line moves under the pointer: the three points take the place of the number or the word at its end.
+// A press on his own line opens a small pop-up: picture, name (letters, up to 20), his tag, how others see him. The gear
+// leads to Settings.
+// Two ways to stand: kept open, or folded to a strip that opens while the pointer is over it and folds again when the
+// pointer leaves (a press alone no longer holds it open; only the keyboard's focus or an open menu does). A press on the
+// fold sign, on "Branchy" or on the place he is in switches between the two. Kept open, the right edge can be dragged.
+// Nothing calls with a bare dot: a working agent moves its face, one that needs him has a word on soft red (a red ring when
+// folded), people who wrote have a number, someone offline is dim. The conversation he is in carries no word.
+const place = pr.place || 'home';
+const cur = pr.cur || '';
+const st = this.state || {};
+const first = String(pr.open || '').split(':');
+const fluid = st.fluid !== undefined ? st.fluid : (pr.small === true || pr.small === 'true');
+const width = Math.max(176, Math.min(300, st.w || Number(pr.w) || 240));
+const on = { fg: '$t1', bg: '$raised' };
+const off = { fg: '$t3', bg: 'transparent' };
+const noop = () => {};
+const quiet = (e) => { if (e && e.preventDefault) e.preventDefault(); if (e && e.stopPropagation) e.stopPropagation(); };
+const placeDefs = [
+['home', 'Home', 'T3Home.dc.html', 'M3 11l9-8 9 8M5 10v10h14V10'],
+['groups', 'Groups', 'T3Groups.dc.html', 'M8 11a3 3 0 100-6 3 3 0 000 6zM16 11a3 3 0 100-6 3 3 0 000 6zM2 20a6 6 0 0112 0M14 14a6 6 0 018 6'],
+['terminal', 'Terminal', 'T3Terms.dc.html', 'M4 6l6 6-6 6M12 18h8'],
+['board', 'Studio', 'T3Board.dc.html', 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4'],
+['market', 'Market', 'T3Market.dc.html', 'M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6']
+];
+// id, title, model, what its face does, the group it belongs to, the word when it needs him, where it leads,
+// then for Info: effort, subscription, mode, folder, started, last answer, worked, tokens
+const convDefs = [
+['store', 'store · checkout', 'Fable 5.2', 'write', '', '', 'T3Term.dc.html', 'High', 'Claude Max “1”', 'Manual', 'C:\\Projects\\store', 'Mon 23 Nov, 09:12', 'Today, 14:21', '3 h 12 min', '1.21M'],
+['signal', 'signal-miner', 'Sol 6.1', 'ask', '', 'Approve', 'PopT3TermAsk.dc.html', 'High', 'ChatGPT Pro “1”', 'Manual', 'C:\\Projects\\signal-miner', 'Thu 26 Nov, 16:40', 'Today, 13:58', '1 h 05 min', '412k'],
+['task', 'Checkout screen redesign', 'Fable 5.2', 'ask', 'A', 'Asks', 'T3Work.dc.html', 'Max', 'Claude Max “1”', 'Manual', '', '', '', '', ''],
+['wavez', 'wavez · hound', 'Opus 5.5', 'run', '', '', 'T3Term.dc.html', 'Max', 'Claude Max “1”', 'Auto', 'C:\\Projects\\WaveZ', 'Sat 21 Nov, 11:03', 'Today, 14:19', '6 h 48 min', '2.84M'],
+['prices', 'Delivery prices', 'Opus 5.5', 'read', 'A', '', 'T3Work.dc.html', 'High', 'Claude Max “1”', 'Manual', '', '', '', '', ''],
+['address', 'Address form', 'Opus 5.5', '', 'A', 'Replied', 'T3Work.dc.html', 'High', 'Claude Max “1”', 'Manual', '', '', '', '', ''],
+['cgs', 'cgs · site', 'Sonnet 5.5', 'rest', '', '', 'PopT3TermDone.dc.html', 'Medium', 'Claude Max “2”', 'Manual', 'C:\\Projects\\cgs-site', 'Tue 17 Nov, 10:20', 'Thu 26 Nov, 17:02', '2 h 31 min', '690k'],
+['morning', 'Morning check of the store', 'Haiku 5.5', 'rest', '', '', 'PopT3TermDone.dc.html', 'Low', 'Claude Max “2”', 'Auto', 'C:\\Projects\\store', 'Mon 2 Nov, 08:00', 'Today, 08:00', '41 min', '96k'],
+['sh', 'pwsh', 'PowerShell', '', '', '', 'T3Term.dc.html', '', '', '', 'C:\\Projects\\store', 'Today, 09:02', '', '', '']
+];
+// id, name, letter, an agent asks, messages not read, pinned, he owns it
+const groupDefs = [['groupA', 'Client product A', 'A', true, 0, true, true], ['company', 'Company', 'C', false, 3, true, false], ['clientB', 'Client product B', 'B', false, 0, false, true], ['wavez', 'WaveZ', 'W', false, 0, false, false]];
+// id, name, letters, colour, online, messages not read, in a call, invited by email, a circle
+const personDefs = [['lena', 'Lena', 'LE', '#1f3d3a', true, 2, false, false, false], ['tim', 'Tim', 'TI', '#3d321f', true, 0, false, false, false], ['mara', 'Mara', 'MA', '#4a2330', false, 0, false, false, false], ['circle', 'Lena, Tim', '', 'transparent', true, 0, false, false, true], ['kai', 'kai@example.com', '', 'transparent', false, 0, false, true, false]];
+const sel = (id) => (id === cur ? on : off);
+const does = { write: 'writing', run: 'running a command', read: 'reading', think: 'thinking', ask: 'needs you', rest: 'at rest', '': '' };
+const gone = st.gone || [];
+const convs = convDefs.filter((c) => !gone.includes(c[0]));
+const groupsAll = groupDefs.filter((g) => !gone.includes(g[0]));
+const pinsProp = pr.pins !== undefined ? String(pr.pins) : 'store,signal,task';
+const pins = (st.pins && st.pinsFor === pinsProp ? st.pins : pinsProp.split(',').filter(Boolean)).slice(0, 20);
+const gpins = (st.gpins || groupDefs.filter((g) => g[5]).map((g) => g[0])).slice(0, 20);
+const pinnedC = pins.map((id) => convs.find((c) => c[0] === id)).filter(Boolean);
+const restC = convs.filter((c) => !pins.includes(c[0]));
+const openT = st.openT !== undefined ? st.openT : (first[0] === 'lists' || restC.some((c) => c[0] === cur));
+const pinnedG = gpins.map((id) => groupsAll.find((g) => g[0] === id)).filter(Boolean);
+const restG = groupsAll.filter((g) => !gpins.includes(g[0]));
+const openG = st.openG !== undefined ? st.openG : (first[0] === 'lists' || restG.some((g) => g[0] === cur));
+// what is open on top of the left side: a menu, a dialog, his own pop-up
+// (the prop open names what stands open at first: menu:store, gmenu:company, info:store, del:store, leave:company, gdel:groupA,
+// me, lists. A page may change the prop to open one of them again: a third part, any counter, makes it a new order.)
+const key = String(pr.open || '');
+const ui0 = { key, menu: first[0] === 'menu' ? { kind: 't', id: first[1] } : first[0] === 'gmenu' ? { kind: 'g', id: first[1] } : first[0] === 'pmenu' ? { kind: 'p', id: first[1] } : null, dlg: ['info', 'del', 'leave', 'gdel', 'pdel', 'cleave'].includes(first[0]) ? { view: first[0], id: first[1] } : null, me: first[0] === 'me' };
+const ui = st.ui && st.ui.key === key ? st.ui : ui0;
+const menu = ui.menu; const dlg = ui.dlg; const meOpen = ui.me;
+const setUi = (part, more) => this.setState({ ui: { ...ui, ...part }, ...(more || {}) });
+const shownC = pinnedC.concat(openT ? restC : []);
+const shownG = pinnedG.concat(openG ? restG : []);
+const rowTopT = (i) => 248 + 30 * i;
+const rowTopG = (i) => 248 + 30 * shownC.length + (restC.length && !openT ? 24 : 0) + 42 + 30 * i;
+const yOf = (e, fallback) => { const el = e && e.currentTarget; const nav = el && el.closest ? el.closest('nav') : null; if (!nav || !nav.getBoundingClientRect) return fallback; const a = el.getBoundingClientRect(); const b = nav.getBoundingClientRect(); const k = (b.height / 900) || 1; return Math.round((a.top - b.top) / k) - 3; };
+const people = personDefs.filter((x) => !gone.includes(x[0]));
+const rowTopP = (i) => 846 - 30 * (people.length - i);
+const convOf = (c, i) => { const here = c[0] === cur; const isOpen = !!menu && menu.kind === 't' && menu.id === c[0]; return { title: c[1], model: c[2], face: c[3], href: c[6], cur: here ? 'page' : 'false', ...sel(c[0]),
+inGroup: !!c[4], mark: c[4], hasWord: !!c[5] && !here, word: c[5], menuS: isOpen ? 'true' : 'false', moreLabel: 'More for ' + c[1],
+more: (e) => { quiet(e); setUi({ menu: isOpen ? null : { kind: 't', id: c[0], y: yOf(e, rowTopT(i)) }, me: false }); },
+tip: c[1] + ', ' + c[2] + (c[4] ? ', in Client product A' : '') + (c[5] && !here ? ', ' + c[5].toLowerCase() : does[c[3]] ? ', ' + does[c[3]] : '') }; };
+const groupOf = (g, i) => { const isOpen = !!menu && menu.kind === 'g' && menu.id === g[0]; return { name: g[1], mark: g[2], tile: '$raised', href: 'T3Group.dc.html', cur: g[0] === cur ? 'page' : 'false', ...sel(g[0]), asks: g[3] && g[0] !== cur, word: 'Asks', hasCount: g[4] > 0, count: String(g[4]),
+menuS: isOpen ? 'true' : 'false', moreLabel: 'More for ' + g[1], more: (e) => { quiet(e); setUi({ menu: isOpen ? null : { kind: 'g', id: g[0], y: yOf(e, rowTopG(i)) }, me: false }); },
+ringShadow: g[3] ? '0 0 0 1.5px $red' : 'none', tip: g[1] + (g[3] ? ', an agent asks you' : '') + (g[4] ? ', ' + g[4] + ' new messages' : '') }; };
+const many = (n, word) => '+' + (n > 99 ? '99' : n) + ' ' + word + (n === 1 ? '' : 's');
+const terms = shownC.map(convOf);
+const groups = shownG.map(groupOf);
+// the menu of a row
+const icons = { pin: 'M9 4h6l-1 6 3 3H7l3-3zM12 13v7', info: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 7.6v.4', del: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', leave: 'M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9' };
+const opt = (name, d, run, more) => ({ name, d, run: run || noop, isBtn: true, isLink: false, href: '', fg: '$t2', rule: false, side: '', ...(more || {}) });
+let opts = []; let menuLabel = '';
+const mIdx = menu ? (menu.kind === 't' ? shownC.findIndex((c) => c[0] === menu.id) : shownG.findIndex((g) => g[0] === menu.id)) : -1;
+if (menu && menu.kind === 't') {
+const c = convs.find((x) => x[0] === menu.id) || convs[0];
+const isPin = pins.includes(c[0]);
+menuLabel = 'More for ' + c[1];
+opts = [
+opt(isPin ? 'Unpin' : 'Pin', icons.pin, () => setUi({ menu: null }, { pinsFor: pinsProp, pins: isPin ? pins.filter((x) => x !== c[0]) : pins.concat(c[0]).slice(0, 20) }), { side: isPin ? '' : pins.length + ' of 20' }),
+c[4] ? opt('Info', icons.info, noop, { isBtn: false, isLink: true, href: 'PopT3GroupTaskinfo.dc.html' }) : opt('Info', icons.info, () => setUi({ menu: null, dlg: { view: 'info', id: c[0] } })),
+c[4] ? opt('Delete task…', icons.del, noop, { isBtn: false, isLink: true, href: 'PopT3GroupDelete.dc.html', fg: '#f27f7f', rule: true }) : opt('Delete…', icons.del, () => setUi({ menu: null, dlg: { view: 'del', id: c[0] } }), { fg: '#f27f7f', rule: true })
+];
+}
+if (menu && menu.kind === 'p') {
+const x = people.find((q) => q[0] === menu.id) || people[0];
+menuLabel = 'More for ' + x[1];
+const far = { call: 'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z', add: 'M8 11a3 3 0 100-6 3 3 0 000 6zM2 20a6 6 0 0112 0M18 8v6M15 11h6' };
+opts = x[7] ? [opt('Take back the invitation', icons.del, () => setUi({ menu: null }, { gone: gone.concat(x[0]) }), { fg: '#f27f7f' })]
+: x[8] ? [opt('Add people', far.add, noop, { isBtn: false, isLink: true, href: 'PopT3PersonAdd.dc.html' }), opt('Leave circle…', icons.leave, () => setUi({ menu: null, dlg: { view: 'cleave', id: x[0] } }), { fg: '#f27f7f', rule: true })]
+: [opt('Profile', icons.info, noop, { isBtn: false, isLink: true, href: 'PopT3GroupProfile.dc.html' }), opt('Call', far.call, noop, { isBtn: false, isLink: true, href: 'PopT3PersonCallbig.dc.html' }), opt('Add to a group…', far.add, noop, { isBtn: false, isLink: true, href: 'PopT3PersonTogroup.dc.html' }), opt('Remove…', icons.del, () => setUi({ menu: null, dlg: { view: 'pdel', id: x[0] } }), { fg: '#f27f7f', rule: true })];
+}
+if (menu && menu.kind === 'g') {
+const g = groupsAll.find((x) => x[0] === menu.id) || groupsAll[0];
+const isPin = gpins.includes(g[0]);
+menuLabel = 'More for ' + g[1];
+opts = [
+opt(isPin ? 'Unpin' : 'Pin', icons.pin, () => setUi({ menu: null }, { gpins: isPin ? gpins.filter((x) => x !== g[0]) : gpins.concat(g[0]).slice(0, 20) }), { side: isPin ? '' : gpins.length + ' of 20' }),
+opt('Info', icons.info, noop, { isBtn: false, isLink: true, href: 'PopT3GroupSetup.dc.html' }),
+opt('Leave group…', icons.leave, () => setUi({ menu: null, dlg: { view: 'leave', id: g[0] } }, { typed: '' }), { fg: '#f27f7f', rule: true })
+].concat(g[6] ? [opt('Delete group…', icons.del, () => setUi({ menu: null, dlg: { view: 'gdel', id: g[0] } }, { typed: '' }), { fg: '#f27f7f' })] : []);
+}
+const pIdx = menu && menu.kind === 'p' ? Math.max(0, people.findIndex((q) => q[0] === menu.id)) : 0;
+const menuTop = menu ? (menu.y !== undefined ? menu.y : menu.kind === 't' ? rowTopT(Math.max(0, mIdx)) : menu.kind === 'p' ? rowTopP(pIdx) : rowTopG(Math.max(0, mIdx))) : 0;
+// the dialogs
+const dc = dlg && (dlg.view === 'info' || dlg.view === 'del') ? (convDefs.find((x) => x[0] === dlg.id) || convDefs[0]) : convDefs[0];
+const dg = dlg && (dlg.view === 'leave' || dlg.view === 'gdel') ? (groupDefs.find((x) => x[0] === dlg.id) || groupDefs[0]) : groupDefs[0];
+const dp = dlg && (dlg.view === 'pdel' || dlg.view === 'cleave') ? (personDefs.find((x) => x[0] === dlg.id) || personDefs[0]) : personDefs[0];
+const names = st.names || {};
+const nameOf = (c) => names[c[0]] || c[1];
+const dPin = pins.includes(dc[0]);
+const typed = st.typed || '';
+const match = typed.trim() === dg[1];
+const closeDlg = () => setUi({ dlg: null }, { typed: '', termDraft: undefined });
+const asks = {
+del: { title: 'Delete ' + nameOf(dc) + '?', text: 'The conversation and its studio go. The files in its folder stay.', typed: false, verb: 'Delete conversation', dead: false, run: () => setUi({ dlg: null }, { gone: gone.concat(dc[0]) }) },
+leave: { title: 'Leave ' + dg[1] + '?', text: 'You lose its tasks and its chat. Your agents there stop.', typed: false, verb: 'Leave group', dead: false, run: () => setUi({ dlg: null }, { gone: gone.concat(dg[0]) }) },
+pdel: { title: 'Remove ' + dp[1] + '?', text: 'Your conversation with ' + dp[1] + ' goes from your list. You stay together in your groups.', typed: false, verb: 'Remove person', dead: false, run: () => setUi({ dlg: null }, { gone: gone.concat(dp[0]) }) },
+cleave: { title: 'Leave the circle with ' + dp[1] + '?', text: 'You no longer get its messages. The others stay in it.', typed: false, verb: 'Leave circle', dead: false, run: () => setUi({ dlg: null }, { gone: gone.concat(dp[0]) }) },
+gdel: { title: 'Delete ' + dg[1] + '?', text: 'Its tasks, its chat and its files go for everyone. Type the name of the group to delete it.', typed: true, verb: 'Delete group', dead: !match, run: () => { if (match) setUi({ dlg: null }, { typed: '', gone: gone.concat(dg[0]) }); } }
+};
+const ask = asks[dlg ? dlg.view : 'del'] || asks.del;
+// he himself
+const me = { name: 'Erich', status: 'Online', ...(st.meSaved || {}) };
+const meDraft = { ...me, ...(st.meDraft || {}) };
+const letters = (v) => String(v || '').replace(/[^A-Za-zÀ-ÿ]/g, '').slice(0, 20);
+// the call
+const callWith = st.callOver ? '' : String(pr.call || '');
+const sharing = !st.shareOver && (pr.share === true || pr.share === 'true');
+const muted = !!st.muted;
+return {
+w: fluid ? '56px' : width + 'px', small: fluid, wide: !fluid, panelCls: fluid ? 'rpeek' : '', panelW: (fluid ? 240 : width) + 'px',
+hold: fluid && (!!menu || meOpen || !!dlg) ? 'true' : 'false', noop,
+fold: (e) => { const el = e && e.currentTarget; if (el && el.blur) el.blur(); this.setState({ fluid: !fluid }); }, pinned: fluid ? 'false' : 'true',
+foldLabel: fluid ? 'Keep the left side open' : 'Fold the left side; it opens under the pointer', foldTip: fluid ? 'Keep open' : 'Fold', foldFg: fluid ? '$t1' : '$t4',
+places: placeDefs.map((p) => { const here = p[0] === place && !cur; return { label: p[1], href: p[2], d: p[3], isLink: !here, isHere: here, hereLabel: p[1] + ', you are here. Press to ' + (fluid ? 'keep the left side open' : 'fold the left side'), ...(p[0] === place && !cur ? on : off) }; }),
+terms, stripTerms: pinnedC.slice(0, 6).map(convOf), hasMoreT: convs.length > Math.min(6, pinnedC.length), stripMoreT: '+' + Math.min(99, convs.length - Math.min(6, pinnedC.length)),
+showMoreT: restC.length > 0 && !openT, canLessT: restC.length > 0 && openT, moreT: many(restC.length, 'terminal'), moreTLabel: (convs.length - Math.min(6, pinnedC.length)) + ' more terminals', toggleT: () => setUi({ menu: null }, { openT: !openT }),
+groups, stripGroups: pinnedG.slice(0, 6).map(groupOf), hasMoreG: groupsAll.length > Math.min(6, pinnedG.length), stripMoreG: '+' + Math.min(99, groupsAll.length - Math.min(6, pinnedG.length)),
+showMoreG: restG.length > 0 && !openG, canLessG: restG.length > 0 && openG, moreG: many(restG.length, 'group'), moreGLabel: (groupsAll.length - Math.min(6, pinnedG.length)) + ' more groups', toggleG: () => setUi({ menu: null }, { openG: !openG }),
+persons: people.map((p, i) => { const mine = p[0] === callWith; const isOpen = !!menu && menu.kind === 'p' && menu.id === p[0]; return {
+hasDots: !mine, menuS: isOpen ? 'true' : 'false', moreLabel: 'More for ' + p[1], more: (e) => { quiet(e); setUi({ menu: isOpen ? null : { kind: 'p', id: p[0], y: yOf(e, rowTopP(i)) }, me: false }); }, title: p[1], pMark: p[2], pBg: p[3], ring: p[7] ? '1px dashed $strong' : '0', pOp: p[4] || p[7] ? '1' : '.45', isOne: !p[8], isCircle: p[8], aBg: '#1f3d3a', aMark: 'LE', bBg: '#3d321f', bMark: 'TI',
+inCall: p[6] && !mine, callSign: 'In a call', myCall: mine, picCls: mine ? 'speak' : '', invited: p[7], hasCount: p[5] > 0 && p[0] !== cur, count: String(p[5]),
+href: mine ? 'PopT3PersonCallbig.dc.html' : p[7] ? 'PopT3GroupInvite.dc.html' : p[8] ? 'PopT3PersonCircle.dc.html' : 'T3Person.dc.html', cur: p[0] === cur ? 'page' : 'false', ...sel(p[0]), ...(mine && p[0] !== cur ? { bg: '$lift' } : {}), fg: p[0] === cur || mine ? '$t1' : p[4] ? '$t2' : '$t4',
+tip: mine ? 'In a call with ' + p[1] + ', 12:40. Press to open it' : p[7] ? p[1] + ', invited to Branchy' : p[8] ? 'Circle: ' + p[1] : p[1] + (p[4] ? ', online' : ', offline') + (p[6] ? ', in a call' : '') + (p[5] ? ', ' + p[5] + ' new messages' : '') }; }),
+callClock: '12:40', sharing, micS: muted ? 'true' : 'false', micLabel: muted ? 'Switch your microphone on' : 'Switch your microphone off', micTip: muted ? 'Unmute' : 'Mute', micFg: muted ? '#f27f7f' : '$t3',
+micD: muted ? 'M12 4a2.5 2.5 0 012.5 2.5V11M9.5 9v2a2.5 2.5 0 004 2M6 11a6 6 0 0010 4.3M12 17v3M4 4l16 16' : 'M12 4a2.5 2.5 0 00-2.5 2.5V11a2.5 2.5 0 005 0V6.5A2.5 2.5 0 0012 4zM6 11a6 6 0 0012 0M12 17v3',
+flipMic: (e) => { quiet(e); this.setState({ muted: !muted }); }, stopShare: (e) => { quiet(e); this.setState({ shareOver: true }); }, hangUp: (e) => { quiet(e); this.setState({ callOver: true }); },
+myName: me.name, myMark: me.name.slice(0, 2), myBg: '$t1', myOp: me.status === 'Offline' ? '.5' : '1', hasStatus: me.status !== 'Online', statusWord: me.status,
+meS: meOpen ? 'true' : 'false', meOpen, meLabel: me.name + ', ' + me.status.toLowerCase() + '. Your name, picture and how others see you',
+flipMe: () => setUi({ me: !meOpen, menu: null }, { meDraft: undefined, copied: false }),
+nameDraft: meDraft.name, nameCount: meDraft.name.length + '/20', typeMyName: (e) => this.setState({ meDraft: { ...meDraft, name: letters(e && e.target && e.target.value) } }),
+myTag: (meDraft.name || 'erich').toLowerCase() + '#4821', draftMark: (meDraft.name || me.name).slice(0, 2), draftBg: '$t1', pickPicture: noop, draftOp: meDraft.status === 'Offline' ? '.5' : '1', copyWord: st.copied ? 'Copied' : 'Copy', copyTag: () => this.setState({ copied: true }),
+statuses: ['Online', 'Away', 'Busy', 'Offline'].map((n) => ({ name: n, isOn: meDraft.status === n, on: meDraft.status === n ? 'true' : 'false', fg: meDraft.status === n ? '$t1' : '$t2', pick: () => this.setState({ meDraft: { ...meDraft, status: n } }) })),
+saveMe: () => setUi({ me: false }, { meSaved: { name: meDraft.name || me.name, status: meDraft.status, bio: meDraft.bio || '' }, meDraft: undefined }),
+bioDraft: meDraft.bio || '', bioCount: (meDraft.bio || '').length + '/190', typeBio: (e) => this.setState({ meDraft: { ...meDraft, bio: String((e && e.target && e.target.value) || '').slice(0, 190) } }),
+swOpen: !!ui.sw, openSwitch: () => setUi({ me: false, sw: true, menu: null }, { meDraft: undefined }), closeSwitch: () => setUi({ sw: false }),
+swRows: [{ name: me.name, tag: me.name.toLowerCase() + '#4821', mark: me.name.slice(0, 2), bg: '$t1', isHere: true, cur: 'true', label: me.name + ', the account you are in', pick: () => setUi({ sw: false }) }],
+addAccount: () => setUi({ sw: false }), toStart: () => setUi({ sw: false }),
+setCur: place === 'settings' ? 'page' : 'false', setFg: place === 'settings' ? '$t1' : '$t4', setBg: place === 'settings' ? '$raised' : 'transparent',
+menuOpen: !!menu, menuLabel, opts, closeMenu: () => setUi({ menu: null }), menuX: (fluid ? 240 : width) - 10 + 'px', menuY: Math.max(8, Math.min(900 - 16 - 31 * opts.length - (opts.some((o) => o.rule) ? 9 : 0), menuTop)) + 'px',
+canAddPerson: false, addPerson: () => {},
+dlgOpen: !!dlg, isInfo: !!dlg && dlg.view === 'info', isAsk: !!dlg && dlg.view !== 'info', closeDlg, typed, typeName: (e) => this.setState({ typed: String((e && e.target && e.target.value) || '') }),
+typeTermName: (e) => this.setState({ termDraft: String((e && e.target && e.target.value) || '').slice(0, 60) }),
+saveTerm: () => setUi({ dlg: null }, { names: { ...names, [dc[0]]: (st.termDraft !== undefined ? st.termDraft : nameOf(dc)).trim() || nameOf(dc) }, termDraft: undefined }),
+d: { label: 'Info: ' + nameOf(dc), model: dc[2], face: dc[3], nameDraft: st.termDraft !== undefined ? st.termDraft : nameOf(dc),
+lines: [['Model', dc[2] + (dc[7] ? ' · ' + dc[7] : ''), ''], ['Subscription', dc[8], ''], ['Mode', dc[9], ''], ['Folder', dc[10], 'mono'], ['Started', dc[11], 'num'], ['Last answer', dc[12], 'num'], ['Time worked', dc[13], 'num'], ['Tokens', dc[14], 'num']].filter((l) => l[1]).map((l) => ({ name: l[0], value: l[1], cls: l[2] })),
+pinS: dPin ? 'true' : 'false', pinBg: dPin ? '$t1' : '$strong', pinX: dPin ? '14px' : '2px', pinKnob: dPin ? '$ground' : '$t2',
+flipPin: () => this.setState({ pinsFor: pinsProp, pins: dPin ? pins.filter((x) => x !== dc[0]) : pins.concat(dc[0]).slice(0, 20) }),
+askDelete: () => setUi({ dlg: { view: 'del', id: dc[0] } }) },
+q: { title: ask.title, text: ask.text, typed: ask.typed, name: dg[1], fieldLabel: 'Type ' + dg[1], verb: ask.verb, run: ask.run, deadS: ask.dead ? 'true' : 'false', bg: ask.dead ? '$pick' : '$rtint', fg: ask.dead ? '$t4' : '#f27f7f', op: ask.dead ? '.7' : '1' },
+dragging: !!st.grab,
+grab: (e) => this.setState({ grab: { x: e.clientX, w: width } }),
+drag: (e) => { if (st.grab) this.setState({ w: Math.max(176, Math.min(300, st.grab.w + e.clientX - st.grab.x)) }); },
+drop: () => this.setState({ grab: null })
+};
+}

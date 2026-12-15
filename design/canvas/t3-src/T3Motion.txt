@@ -1,0 +1,181 @@
+@title Third look: every movement, shown one by one
+@size 1440 1250
+@css
+.cell{padding:15px 20px 14px;border:1px solid $hair;border-radius:10px;background:$panel}
+.cap{font-size:12px;font-weight:500;color:$t4}
+.how{font-size:12px;color:$t3;line-height:1.4}
+.stage{display:flex;align-items:center;height:78px}
+@keyframes mhop{0%,6%{transform:translateY(-3px)}12%,100%{transform:translateY(0)}}
+@keyframes mtip{0%,3%{opacity:0;transform:translateX(-50%) translateY(3px)}8%,55%{opacity:1;transform:translateX(-50%) translateY(0)}62%,100%{opacity:0;transform:translateX(-50%) translateY(3px)}}
+@keyframes mbang{0%,2%{opacity:0}4%,18%{opacity:1}22%,100%{opacity:0}}
+@keyframes mpress{0%,40%{transform:scale(1)}48%,56%{transform:scale(.97)}66%,100%{transform:scale(1)}}
+@keyframes mpop{0%,8%{opacity:0;transform:scale(.95)}16%,70%{opacity:1;transform:scale(1)}78%,100%{opacity:0;transform:scale(.97)}}
+@keyframes mdlg{0%,8%{opacity:0;transform:scale(.98)}18%,70%{opacity:1;transform:scale(1)}76%,100%{opacity:0;transform:scale(.99)}}
+@keyframes mshade{0%,8%{opacity:0}18%,70%{opacity:1}76%,100%{opacity:0}}
+@keyframes mshake{0%,100%{transform:translateX(0)}4%{transform:translateX(-2px)}8%{transform:translateX(2px)}12%{transform:translateX(-1px)}16%{transform:translateX(0)}}
+.mhop{animation:mhop 4s steps(1) infinite}
+.mtip{animation:mtip 4s $out infinite}
+.mbang{animation:mbang 4s steps(1) infinite}
+.mpress{animation:mpress 2.6s $out infinite}
+.mpop{animation:mpop 4s $out infinite}
+.mdlg{animation:mdlg 4.4s $out infinite}
+.mshade{animation:mshade 4.4s ease infinite}
+.mshake{animation:mshake 4s ease infinite}
+@keyframes mgo{0%,30%{opacity:1;transform:none}48%,82%{opacity:0;transform:translateX(18px)}100%{opacity:1;transform:none}}
+@keyframes mcome{0%,46%{opacity:0;transform:translateY(10px)}58%,88%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes mshk{0%,30%,48%,100%{transform:translateX(0)}34%{transform:translateX(-7px)}38%{transform:translateX(6px)}42%{transform:translateX(-4px)}45%{transform:translateX(2px)}}
+@keyframes mwarn{0%,34%{opacity:0}40%,86%{opacity:1}94%,100%{opacity:0}}
+@keyframes mdrop{0%,20%{opacity:0}30%,78%{opacity:1}88%,100%{opacity:0}}
+@keyframes mfile{0%,18%{transform:translate(-70px,-26px);opacity:0}24%{opacity:1}50%,76%{transform:translate(0,0);opacity:1}86%,100%{transform:translate(0,0);opacity:0}}
+.mgo{animation:mgo 4.4s $out infinite}
+.mcome{animation:mcome 4.4s $out infinite}
+.mshk{animation:mshk 4s $out infinite}
+.mwarn{animation:mwarn 4s ease infinite}
+.mdrop{animation:mdrop 4.6s ease infinite}
+.mfile{animation:mfile 4.6s $out infinite}
+.mina,.minb{animation:t3msgin .28s $out both}
+.minb{animation-name:t3msginb}
+@keyframes t3msginb{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.mhop,.mpress,.mshake,.mgo,.mcome,.mshk,.mfile{animation:none}}
+@body
+<div style="width: 1440px; height: 1250px; box-sizing: border-box; overflow: hidden; padding: 40px 56px; background: $ground; color: $t2; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; color-scheme: dark; -webkit-font-smoothing: antialiased">
+
+<h1 style="margin: 0; font-family: $serif; font-size: 40px; font-weight: 500; line-height: 1.1; letter-spacing: 0; color: $t1">Every movement</h1>
+<div style="padding: 6px 0 22px; color: $t4">Each one runs here by itself, again and again, so it can be judged alone. In the program each runs once, when its moment comes.</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+
+<div class="cell" style="grid-column: span 2">
+<div class="cap">A face shows what its agent does</div>
+<div class="stage" style="gap: 26px">
+<sc-for list="{{faces}}" as="f" hint-placeholder-count="8">
+<span style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px; width: 78px"><span style="display: block; width: 40px; height: 40px"><dc-import name="T3Face" who="{{f.who}}" size="40" state="{{f.state}}" tip="false" hint-size="40px,40px"></dc-import></span><span style="font-size: 12px; color: $t2; white-space: nowrap">{{f.name}}</span></span>
+</sc-for>
+</div>
+<div class="how">Only the eyes and one green point ever move, in jumps. Awake faces blink now and then, each at its own moment.</div>
+</div>
+
+<div class="cell">
+<div class="cap">A face under the pointer</div>
+<div class="stage" style="padding-left: 60px">
+<span style="position: relative; display: block; width: 40px; height: 40px"><span class="mhop" style="display: block; width: 40px; height: 40px"><dc-import name="T3Face" who="Opus 5.5" size="40" state="read" tip="false" hint-size="40px,40px"></dc-import></span><span class="mbang" aria-hidden="true" style="position: absolute; right: -9px; top: -8px; font-size: 14px; font-weight: 600; color: $t1">!</span><span class="mtip" aria-hidden="true" style="position: absolute; left: 50%; bottom: 46px; padding: 3px 7px; border-radius: 5px; background: #26272c; border: 1px solid $strong; color: $t1; font-size: 11px; font-weight: 500; white-space: nowrap">Opus 5.5 — Reading delivery.ts</span></span>
+</div>
+<div class="how">It notices you: a small hop, a “!”, its name above it, and what it does.</div>
+</div>
+
+<div class="cell">
+<div class="cap">The working word</div>
+<div class="stage" style="gap: 10px"><span style="display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="Fable 5.2" size="20" state="read" tip="false" hint-size="20px,20px"></dc-import></span><span class="shine">Reading…</span><span class="mono" style="font-size: 12px; color: $t3">src/checkout/Delivery.tsx</span></div>
+<div class="how">A light runs through the word while it works. Nothing else moves.</div>
+</div>
+
+<div class="cell">
+<div class="cap">The step changes</div>
+<div class="stage"><span style="position: relative; display: block; width: 100%; height: 22px"><span class="{{goneCls}}" style="display: flex; align-items: center; gap: 10px; height: 22px"><span style="color: $t3">{{prevWord}}</span><span class="mono" style="font-size: 12px; color: $t3">{{prevStep}}</span></span><span class="{{stepCls}}" style="display: flex; align-items: center; gap: 10px; height: 22px"><span class="shine">{{word}}</span><span class="mono" style="font-size: 12px; color: $t3">{{step}}</span></span></span></div>
+<div class="how">The old line leaves upward and fades, the new one comes from below. 0.24 s.</div>
+</div>
+
+<div class="cell">
+<div class="cap">Something new arrives</div>
+<div class="stage"><div class="{{inCls}}" style="width: 100%; padding: 9px 13px; border-radius: 8px; background: $raised; color: $t1; font-size: 14px">{{said}}</div></div>
+<div class="how">A message, an answer, a card: it rises 10 px and fades in. 0.28 s.</div>
+</div>
+
+<div class="cell">
+<div class="cap">A pop-up</div>
+<div class="stage" style="align-items: flex-start; padding-top: 2px"><span style="position: relative; display: inline-flex"><span class="b line">Fable 5.2<span style="color: $t4">High</span></span><span class="mpop" style="position: absolute; left: 0; top: 34px; width: 170px; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top left"><span class="opt" style="min-height: 22px; font-size: 12px">Opus 5.5</span><span class="opt" style="min-height: 22px; font-size: 12px">Sol 6.1</span></span></span></div>
+<div class="how">It grows out of its button, from 95%. 0.2 s. A click beside it closes it.</div>
+</div>
+
+<div class="cell">
+<div class="cap">A dialog</div>
+<div class="stage" style="position: relative; justify-content: center; border-radius: 8px; overflow: hidden"><span class="mshade" style="position: absolute; inset: 0; background: rgba(0,0,0,.6)"></span><span class="mdlg" style="position: relative; width: 240px; padding: 12px 14px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 16px 40px rgba(0,0,0,.7)"><span style="display: block; font-weight: 600; color: $t1">New task</span><span style="display: block; font-size: 12px; color: $t4">Task title…</span></span></div>
+<div class="how">The page dims; the dialog comes from 96%. 0.25 s in, faster out.</div>
+</div>
+
+<div class="cell">
+<div class="cap">A press</div>
+<div class="stage" style="gap: 12px"><span class="b main mpress">Send</span><span class="b line mpress" style="animation-delay: .5s">Cancel</span></div>
+<div class="how">The button shrinks to 97% under the finger. 0.16 s.</div>
+</div>
+
+<div class="cell">
+<div class="cap">A number that counts</div>
+<div class="stage" style="gap: 10px; font-size: 13px; color: $t4">Agents at work<span class="mono" style="display: inline-flex; font-size: 14px; color: $t1"><sc-for list="{{digits}}" as="d" hint-placeholder-count="2"><span class="reel"><span style="transform: translateY({{d.y}})">0
+1
+2
+3
+4
+5
+6
+7
+8
+9</span></span></sc-for></span></div>
+<div class="how">Each digit rolls to its new place. Up to 9999, then “9999+”.</div>
+</div>
+
+<div class="cell">
+<div class="cap">An agent answers, someone writes</div>
+<div class="stage" style="gap: 28px"><span class="mshake" style="display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border: 1px solid $hair; border-radius: 8px; background: $lift"><span style="display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="Sonnet 5.5" size="20" tip="false" hint-size="20px,20px"></dc-import></span>Sonnet 5.5</span><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: $t3"><span class="dots" aria-hidden="true" style="display: inline-flex"><i></i><i></i><i></i></span>Lena is writing</span></div>
+<div class="how">Its card gives one small shake when its answer comes. Three points while a person writes.</div>
+</div>
+
+<div class="cell">
+<div class="cap">An agent stops working</div>
+<div class="stage" style="position: relative; flex-direction: column; align-items: stretch; justify-content: center; gap: 6px">
+<span class="mgo" style="display: flex; align-items: center; gap: 8px; height: 24px"><span style="display: block; width: 18px; height: 18px"><dc-import name="T3Face" who="Opus 5.5" size="18" state="write" tip="false" hint-size="18px,18px"></dc-import></span><span style="color: $t1">Opus 5.5</span><span style="font-size: 12px; color: $t4">Delivery prices</span></span>
+<span class="mcome" style="display: flex; align-items: center; gap: 8px; height: 24px"><span style="display: block; width: 18px; height: 18px"><dc-import name="T3Face" who="Opus 5.5" size="18" tip="false" hint-size="18px,18px"></dc-import></span><span style="flex: 1; color: $t1">Opus 5.5</span><span class="badge ask">Replied</span></span>
+</div>
+<div class="how">Its line leaves “at work” to the side and fades; it comes up again under “waiting for you”. 0.5 s.</div>
+</div>
+
+<div class="cell">
+<div class="cap">A change that is not saved</div>
+<div class="stage" style="justify-content: center"><span class="mshk" style="position: relative; display: flex; align-items: center; gap: 12px; width: 400px; padding: 10px 12px; border: 1px solid $frame; border-radius: 10px; background: $raised; white-space: nowrap"><span style="flex: 1; font-weight: 600; color: $t1">Set up</span><span class="warn mwarn" style="animation-name: mwarn; animation-duration: 4s; animation-iteration-count: infinite">Save your changes, or close with ×</span><span class="b main" style="height: 24px">Save</span></span></div>
+<div class="how">A press beside a dialog with changes: it shakes once and says why. Save saves, × does not.</div>
+</div>
+
+<div class="cell">
+<div class="cap">A model reads, a list refreshes</div>
+<div class="stage" style="gap: 12px"><span class="b line" style="pointer-events: none"><svg class="spin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 109 9"></path></svg>Reading…</span></div>
+<div class="how">A ring turns in the button until the model is done; then the page changes.</div>
+</div>
+
+<div class="cell">
+<div class="cap">Who speaks in a call</div>
+<div class="stage" style="gap: 30px; padding-left: 10px"><span class="speak" style="width: 40px; height: 40px; border-radius: 50%; background: #3d321f; color: $t1; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">TI</span><span style="width: 40px; height: 40px; border-radius: 50%; background: $t1; color: $ground; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Er</span></div>
+<div class="how">A white ring breathes around the one who speaks. Never red.</div>
+</div>
+
+<div class="cell">
+<div class="cap">A file is dragged in</div>
+<div class="stage" style="position: relative; justify-content: center; border-radius: 8px; overflow: hidden; background: $lift"><span class="mdrop" style="position: absolute; inset: 4px; display: flex; align-items: center; justify-content: center; border: 1.5px dashed $strong; border-radius: 8px; background: rgba(8,9,10,.88); color: $t1; font-weight: 500">Drop the file here</span><span class="mfile mono" style="position: relative; padding: 2px 8px; border: 1px solid $frame; border-radius: 6px; background: $raised; font-size: 12px; color: $t1">layout.png</span></div>
+<div class="how">The whole screen, or the dialog he writes in, takes it; it lands as a chip in the box.</div>
+</div>
+
+</div>
+</div>
+@logic
+componentDidMount() {
+this.timer = setInterval(() => this.setState({ tick: ((this.state || {}).tick || 0) + 1 }), 2800);
+}
+componentWillUnmount() {
+clearInterval(this.timer);
+}
+renderVals() {
+// He asked to see the movements apart from the screens, to judge each one. This sheet runs every one in a loop.
+// The loops are for looking only: in the program a pop-up opens once, a message arrives once.
+const t = (this.state || {}).tick || 0;
+const steps = [['Thinking…', ''], ['Reading…', 'src/checkout/Delivery.tsx'], ['Editing…', 'src/checkout/Delivery.tsx  +9 −3'], ['Testing…', 'npm test -- delivery']];
+const now = steps[t % steps.length];
+const prev = steps[(t + steps.length - 1) % steps.length];
+const said = ['Good. Now check it on a phone.', 'Use the same breakpoint as the cart page.', 'Then run the whole test suite.'];
+const counts = [4, 5, 9, 12, 11, 7];
+const n = String(counts[t % counts.length]).padStart(2, ' ');
+return {
+faces: [['Fable 5.2', 'think', 'Thinking'], ['Opus 5.5', 'read', 'Reading'], ['Sonnet 5.5', 'write', 'Writing'], ['Haiku 5.5', 'run', 'Running'], ['Sol 6.1', 'ask', 'Needs you'], ['Terra 6.1', '', 'Awake'], ['Gemini 3.1 Pro', 'stop', 'Stopped'], ['Grok', 'rest', 'At rest']].map((f) => ({ who: f[0], state: f[1], name: f[2] })),
+word: now[0], step: now[1], prevWord: t > 0 ? prev[0] : '', prevStep: t > 0 ? prev[1] : '', stepCls: t % 2 ? 'stepa' : 'stepb', goneCls: t % 2 ? 'gonea' : 'goneb',
+said: said[t % said.length], inCls: t % 2 ? 'mina' : 'minb',
+digits: n.split('').map((c) => ({ y: c === ' ' ? '1.5em' : '-' + Number(c) * 1.5 + 'em' }))
+};
+}

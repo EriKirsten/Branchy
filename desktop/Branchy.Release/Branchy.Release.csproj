@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The maker's tool: makes the key that new versions are signed with, and signs one.
+       scripts/build-setup.ps1 runs it. It shares the rules with the window (Release.cs). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Branchy.ReleaseTool</RootNamespace>
+    <AssemblyName>BranchyRelease</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Branchy.Desktop\Release.cs" Link="Release.cs" />
+  </ItemGroup>
+
+</Project>

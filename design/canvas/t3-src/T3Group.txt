@@ -1,0 +1,1183 @@
+@title A group in the third look: its tasks, chat, people, agents and files; set-up, a new task, a new group
+@props start
+@css
+.box{transition:border-color .12s ease}
+.box:focus-within{border-color:$strong}
+.tog{display:inline-flex;align-items:center;gap:6px;height:26px;box-sizing:border-box;padding:0 9px 0 5px;border-radius:13px;border:1px solid $frame;color:$t3;font-size:12px;white-space:nowrap;transition:background-color .12s ease,color .12s ease,border-color .12s ease,transform .16s $out}
+.tog:active{transform:scale(.97)}
+.tog[aria-pressed="true"]{background:$pick;border-color:$strong;color:$t1}
+.msg{transition:background-color .12s ease}
+.av{transition:box-shadow .12s ease,transform .16s $out}
+.av:active{transform:scale(.94)}
+.fold{transition:color .12s ease}
+.turn{transition:transform .16s $out}
+.lnk{color:$t2;transition:color .12s ease}
+.knob{transition:transform .16s $out,background-color .12s ease}
+.emo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;font-size:16px;line-height:1;transition:background-color .12s ease,transform .16s $out}
+.emo:active{transform:scale(.94)}
+.sign{transition:border-color .12s ease,transform .16s $out}
+.sign:active{transform:scale(.94)}
+.lit{animation:glita 1.8s ease both}
+.litb{animation:glitb 1.8s ease both}
+@keyframes glita{0%,50%{background-color:$pick}}
+@keyframes glitb{0%,50%{background-color:$pick}}
+.trow{user-select:none;-webkit-user-select:none}
+.held,.held *{cursor:grabbing !important;user-select:none;-webkit-user-select:none}
+.zsec{transition:opacity .16s ease}
+.zbar{transition:height .16s $out,background-color .12s ease,box-shadow .12s ease}
+.frow{transition:background-color .12s ease}
+.gshut{animation:gshut .3s ease .4s both}
+@keyframes gshut{to{height:0}}
+@media (hover:hover) and (pointer:fine){.tog:hover{border-color:$strong;color:$t1}.msg:hover{background:$pick}.msg:hover .onrow{opacity:1}.av:hover{box-shadow:0 0 0 2px $strong}.fold:hover{color:$t1}.lnk:hover{color:$t1;text-decoration:underline;text-underline-offset:3px}.emo:hover{background:$pick}.opt.bad:hover{background:$rtint;color:#f27f7f}.sign:hover{border-color:$strong}.frow:hover{background:$raised}}
+@media (prefers-reduced-motion:reduce){.av:active,.emo:active,.sign:active{transform:none}.zbar{transition:none}.gshut{animation:none;display:none}}
+@body
+<div class="{{rootCls}}" onPointerMove="{{dragMove}}" onPointerUp="{{dragUp}}" onPointerLeave="{{dragOff}}" onDragOver="{{fileOver}}" onDragLeave="{{fileOut}}" onDrop="{{fileDrop}}" onPaste="{{filePaste}}" style="position: relative; display: flex; height: 900px; overflow: hidden; background: $ground; color: $t2; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; color-scheme: dark; -webkit-font-smoothing: antialiased">
+<dc-import name="T3Rail" place="groups" cur="{{railCur}}" hint-size="240px,900px"></dc-import>
+<main style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; margin: 8px 8px 8px 0; border: 1px solid $hair; border-radius: 10px; background: $panel; overflow: hidden">
+
+<header style="flex: none; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 12px 0 12px; white-space: nowrap">
+<span style="position: relative; display: inline-flex">
+<button class="b" aria-haspopup="menu" aria-expanded="{{infoOpen}}" aria-label="{{switchLabel}}" onClick="{{toggleInfo}}" style="height: 40px; gap: 10px; padding: 0 10px 0 8px; font-weight: 400"><span aria-hidden="true" style="flex: none; width: 26px; height: 26px; box-sizing: border-box; border-radius: 8px; border: 1px solid {{gLine}}; background: {{gBg}}; color: {{gFg}}; font-size: {{gMarkSize}}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{gMark}}<sc-if value="{{gHasD}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round"><path d="{{gD}}"></path></svg></sc-if></span><span style="line-height: 1.3"><span style="display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">{{gName}}</span><span class="num" style="display: block; font-size: 12px; color: $t4">{{gSub}}</span></span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{infoOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="Your groups" style="position: absolute; left: 0; top: calc(100% + 6px); z-index: 12; width: 280px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top left">
+<sc-for list="{{groupParts}}" as="k" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; height: 26px; padding: 0 8px; font-size: 12px; font-weight: 500; color: $t4">{{k.name}}</div>
+<sc-for list="{{k.rows}}" as="g" hint-placeholder-count="2"><a class="opt" role="menuitem" href="{{g.href}}" aria-current="{{g.cur}}" style="min-height: 32px; gap: 10px; color: {{g.fg}}"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; box-sizing: border-box; border-radius: 6px; border: 1px solid {{g.line}}; background: {{g.bg}}; color: {{g.tileFg}}; font-size: {{g.size}}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{g.mark}}<sc-if value="{{g.hasD}}" hint-placeholder-val="{{false}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round"><path d="{{g.d}}"></path></svg></sc-if></span><span class="cut" style="flex: 1">{{g.name}}</span><sc-if value="{{g.asks}}" hint-placeholder-val="{{false}}"><span class="badge ask">Asks</span></sc-if><sc-if value="{{g.hasCount}}" hint-placeholder-val="{{false}}"><span class="count">{{g.count}}</span></sc-if><sc-if value="{{g.here}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t1" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="You are here" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></a></sc-for>
+</sc-for>
+<div style="margin-top: 4px; padding-top: 4px; border-top: 1px solid $frame">
+<a class="opt" role="menuitem" href="T3Groups.dc.html" style="min-height: 32px; gap: 10px"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="$t3" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path></svg></span><span style="flex: 1">All groups</span></a>
+<button class="opt" role="menuitem" onClick="{{openGroup}}" style="min-height: 32px; gap: 10px"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; box-sizing: border-box; border-radius: 6px; border: 1px dashed $strong; color: $t3; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span><span style="flex: 1">New group</span></button>
+</div>
+</div></sc-if>
+</span>
+<span style="flex: 1"></span>
+<span aria-label="{{crewLabel}}" style="display: inline-flex; padding-left: 6px"><sc-for list="{{crew}}" as="p" hint-placeholder-count="5"><span aria-hidden="true" style="width: 22px; height: 22px; margin-left: -6px; box-sizing: border-box; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; border: 2px solid $panel; opacity: {{p.op}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}</span></sc-for></span>
+<button class="ic" aria-haspopup="dialog" aria-label="Set up the group" data-tip="Set up" onClick="{{openSetup}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5"></path></svg></button>
+<button class="b main" onClick="{{openNew}}" style="padding: 0 12px">New task</button>
+</header>
+
+<div style="flex: none; display: flex; align-items: center; gap: 2px; height: 40px; padding: 0 12px 6px 14px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span role="tablist" aria-label="Parts of the group" style="display: inline-flex; gap: 2px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button class="tab" role="tab" aria-selected="{{t.on}}" onClick="{{t.set}}">{{t.name}}<sc-if value="{{t.hasNum}}" hint-placeholder-val="{{false}}"><span class="num" style="font-weight: 400; color: $t4">{{t.num}}</span></sc-if><sc-if value="{{t.hasNew}}" hint-placeholder-val="{{false}}"><span class="count">{{t.fresh}}</span></sc-if></button></sc-for>
+</span>
+<span style="flex: 1"></span>
+<sc-if value="{{isTasks}}" hint-placeholder-val="{{true}}"><span role="group" aria-label="Whose tasks" style="display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: $lift; border: 1px solid $hair"><sc-for list="{{whose}}" as="w" hint-placeholder-count="3"><button class="tab" aria-pressed="{{w.on}}" onClick="{{w.set}}" style="height: 22px; padding: 0 9px; font-size: 12px">{{w.name}}</button></sc-for></span></sc-if>
+<sc-if value="{{showSeenAs}}" hint-placeholder-val="{{false}}"><span style="margin-right: 6px; font-size: 12px; color: $t4">Seen as</span><span role="group" aria-label="Seen as" style="display: inline-flex; gap: 2px; margin-right: 10px; padding: 2px; border-radius: 8px; background: $lift; border: 1px solid $hair"><sc-for list="{{seenAs}}" as="w" hint-placeholder-count="3"><button class="tab" aria-pressed="{{w.on}}" onClick="{{w.set}}" style="height: 22px; padding: 0 9px; font-size: 12px">{{w.name}}</button></sc-for></span></sc-if>
+<sc-if value="{{canInviteHere}}" hint-placeholder-val="{{false}}"><span class="num" style="margin-right: 10px; font-size: 12px; color: $t4">{{peopleCount}}</span><button class="b line" aria-haspopup="dialog" onClick="{{openInv}}" style="padding: 0 10px 0 8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Invite</button></sc-if>
+</div>
+
+<sc-if value="{{isTasks}}" hint-placeholder-val="{{true}}">
+<div class="scroll" role="table" aria-label="Tasks" style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 24px">
+<sc-if value="{{noTasks}}" hint-placeholder-val="{{false}}"><div style="padding: 40px 20px; color: $t4">{{noTasksWord}}</div></sc-if>
+<sc-for list="{{sections}}" as="g" hint-placeholder-count="5">
+<div class="zsec" onPointerMove="{{g.over}}" onPointerLeave="{{g.out}}" style="opacity: {{g.op}}">
+<sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}"><div class="zbar" role="row" style="display: flex; align-items: center; gap: 9px; height: {{g.barH}}; padding: 0 20px; background: {{g.barBg}}; box-shadow: {{g.barRing}}; border-bottom: 1px solid $hair; font-size: 13px; font-weight: 500; color: {{g.barFg}}">
+<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex: none"><circle cx="7" cy="7" r="5.5" stroke="{{g.ring}}" stroke-width="1.5" stroke-dasharray="{{g.dash}}" fill="{{g.disc}}"></circle><path d="{{g.d}}" fill="{{g.fill}}" stroke="{{g.line}}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+{{g.name}}<span class="num" style="font-weight: 400; color: $t4">{{g.count}}</span></div></sc-if>
+<sc-if value="{{g.folds}}" hint-placeholder-val="{{false}}"><button class="fold zbar" aria-expanded="{{g.openS}}" onClick="{{g.fold}}" style="display: flex; align-items: center; gap: 9px; width: 100%; height: {{g.foldH}}; box-sizing: border-box; padding: 0 20px; background: {{g.barBg}}; box-shadow: {{g.barRing}}; border-bottom: 1px solid $hair; font-size: 13px; font-weight: 500; color: {{g.barFg}}"><svg class="turn" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: {{g.turn}}"><path d="M9 6l6 6-6 6"></path></svg>{{g.name}}<span class="num" style="font-weight: 400; color: $t4">{{g.count}}</span></button></sc-if>
+<sc-if value="{{g.open}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{g.rows}}" as="c" hint-placeholder-count="2">
+<div class="row trow hov" role="row" onPointerDown="{{c.down}}" style="position: relative; border-bottom: 1px solid $hair; opacity: {{c.rowOp}}">
+<a href="{{c.href}}" draggable="false" aria-label="{{c.label}}" onClick="{{c.click}}" style="display: grid; grid-template-columns: minmax(0, 270px) 58px minmax(0, 1fr) auto 62px 28px 62px; column-gap: 14px; align-items: center; height: 42px; padding: 0 20px; white-space: nowrap; opacity: {{c.op}}">
+<span class="cut" style="font-weight: 500; color: $t1">{{c.title}}</span>
+<span><span class="chip">{{c.tag}}</span></span>
+<span style="min-width: 0; display: flex; align-items: center; gap: 8px; overflow: hidden">
+<sc-if value="{{c.isLive}}" hint-placeholder-val="{{false}}"><span style="position: relative; flex: 1; min-width: 0; display: block"><span class="{{c.goneCls}}" aria-hidden="true" style="display: flex; align-items: center; gap: 8px; overflow: hidden"><span style="flex: none; color: $t3">{{c.prevWord}}</span><span class="mono cut" style="font-size: 12px; color: $t4">{{c.prevStep}}</span></span><span class="{{c.stepCls}}" style="min-width: 0; display: flex; align-items: center; gap: 8px"><span class="shine" style="flex: none">{{c.word}}</span><span class="mono cut" style="font-size: 12px; color: $t3">{{c.step}}</span></span></span></sc-if>
+<sc-if value="{{c.isStill}}" hint-placeholder-val="{{true}}"><span class="cut" style="color: {{c.whatFg}}">{{c.what}}</span></sc-if>
+</span>
+<span style="display: inline-flex; gap: 4px"><sc-for list="{{c.agents}}" as="a" hint-placeholder-count="2"><span style="display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{a.model}}" size="20" state="{{a.face}}" note="{{a.note}}" hint-size="20px,20px"></dc-import></span></sc-for></span>
+<span aria-label="{{c.peopleLabel}}" style="display: inline-flex; align-items: center; gap: 3px"><sc-for list="{{c.people}}" as="p" hint-placeholder-count="2"><span aria-hidden="true" style="position: relative; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; font-size: 8px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}<sc-if value="{{p.made}}" hint-placeholder-val="{{false}}"><svg width="10" height="8" viewBox="0 0 12 9" fill="$t2" style="position: absolute; left: 5px; top: -7px"><path d="M1 8.5L.5 2l3 2.5L6 .5l2.5 4 3-2.5L11 8.5z"></path></svg></sc-if></span></sc-for></span>
+<span></span>
+<span style="display: flex; justify-content: flex-end"><sc-if value="{{c.hasBadge}}" hint-placeholder-val="{{false}}"><span class="badge ask">{{c.badge}}</span></sc-if><sc-if value="{{c.hasTime}}" hint-placeholder-val="{{true}}"><span class="mono" style="font-size: 12px; color: $t4">{{c.time}}</span></sc-if></span>
+</a>
+<sc-if value="{{c.hasAct}}" hint-placeholder-val="{{false}}"><button class="b line" onPointerDown="{{keep}}" onClick="{{c.act}}" style="position: absolute; left: 376px; top: 9px; height: 24px; padding: 0 9px; font-size: 12px; color: $t3">{{c.actWord}}</button></sc-if>
+<button class="ic onhov" aria-haspopup="menu" aria-expanded="{{c.menuS}}" aria-label="{{c.moreLabel}}" onPointerDown="{{keep}}" onClick="{{c.toggleMenu}}" style="position: absolute; right: 96px; top: 7px; color: {{c.moreFg}}; background: {{c.moreBg}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 10.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM12 10.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM19 10.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"></path></svg></button>
+<sc-if value="{{c.menuOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="{{c.moreLabel}}" onPointerDown="{{keep}}" style="position: absolute; right: 96px; top: {{c.menuTop}}; bottom: {{c.menuBottom}}; z-index: 12; width: 168px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: {{c.menuFrom}}">
+<button class="opt" role="menuitem" onClick="{{c.openInfo}}">Info</button>
+<button class="opt" role="menuitem" onClick="{{c.arch}}">{{c.archWord}}</button>
+<div style="margin-top: 4px; padding-top: 4px; border-top: 1px solid $frame"><button class="opt bad" role="menuitem" onClick="{{c.askDel}}" style="color: #f27f7f">Delete</button></div>
+</div></sc-if>
+<sc-if value="{{c.infoOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="dialog" aria-label="{{c.infoLabel}}" onPointerDown="{{keep}}" style="position: absolute; right: 96px; top: {{c.infoTop}}; bottom: {{c.infoBottom}}; z-index: 12; width: 440px; box-sizing: border-box; padding: 12px 14px 8px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: {{c.infoFrom}}; white-space: nowrap; cursor: default">
+<div style="display: flex; align-items: center; gap: 8px"><span class="cut" style="flex: 1; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">{{c.title}}</span><span class="chip">{{c.tag}}</span></div>
+<div style="font-size: 12px; color: $t4">{{c.infoState}}</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 64px 72px; column-gap: 10px; align-items: center; height: 28px; margin-top: 6px; font-size: 12px; font-weight: 500; color: $t4"><span>People and their agents</span><span style="text-align: right">Tokens</span><span style="text-align: right">Time</span></div>
+<sc-for list="{{c.infoRows}}" as="q" hint-placeholder-count="4">
+<sc-if value="{{q.isP}}" hint-placeholder-val="{{true}}"><div style="display: grid; grid-template-columns: 20px minmax(0, 1fr) 64px 72px; column-gap: 10px; align-items: center; height: 34px; border-top: 1px solid $frame"><span aria-hidden="true" style="position: relative; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: {{q.bg}}; color: {{q.fg}}; font-size: 8px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{q.mark}}<sc-if value="{{q.made}}" hint-placeholder-val="{{false}}"><svg width="10" height="8" viewBox="0 0 12 9" fill="$t2" style="position: absolute; left: 5px; top: -7px"><path d="M1 8.5L.5 2l3 2.5L6 .5l2.5 4 3-2.5L11 8.5z"></path></svg></sc-if></span><span class="cut" style="font-weight: 500; color: $t1">{{q.name}}</span><span class="mono" style="text-align: right; font-size: 12px; color: $t1">{{q.tok}}</span><span class="mono" style="text-align: right; font-size: 12px; color: $t2">{{q.time}}</span></div></sc-if>
+<sc-if value="{{q.isA}}" hint-placeholder-val="{{false}}"><div style="position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr) 64px 72px; column-gap: 8px; align-items: center; height: 28px; margin-top: {{q.lift}}; padding-left: 30px"><span aria-hidden="true" style="position: absolute; left: 9px; top: {{q.from}}; width: 1px; height: {{q.trunk}}; background: $frame"></span><span aria-hidden="true" style="position: absolute; left: 9px; top: {{q.from}}; width: 15px; height: {{q.elbow}}; box-sizing: border-box; border-left: 1px solid $frame; border-bottom: 1px solid $frame; border-bottom-left-radius: 8px"></span><span style="display: block; width: 16px; height: 16px"><dc-import name="T3Face" who="{{q.model}}" size="16" tip="false" hint-size="16px,16px"></dc-import></span><span style="min-width: 0; display: flex; align-items: baseline; gap: 8px"><span style="flex: none; color: $t2">{{q.model}}</span><span class="cut" style="font-size: 12px; color: $t4">{{q.did}}</span></span><span class="mono" style="text-align: right; font-size: 12px; color: $t3">{{q.tok}}</span><span class="mono" style="text-align: right; font-size: 12px; color: $t3">{{q.time}}</span></div></sc-if>
+</sc-for>
+<div style="height: 6px"></div>
+</div></sc-if>
+</div>
+</sc-for>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isChat}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1 1 0; min-height: 0; display: flex">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<sc-if value="{{hasPin}}" hint-placeholder-val="{{true}}"><div style="position: relative; flex: none">
+<button class="fold" aria-haspopup="dialog" aria-expanded="{{pinsOpenS}}" aria-label="{{pinsLabel}}" onClick="{{togglePins}}" style="display: flex; align-items: center; gap: 9px; width: 100%; height: 35px; box-sizing: border-box; padding: 0 14px 0 20px; background: $lift; border-bottom: 1px solid $hair; font-size: 13px; white-space: nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="$t4" stroke="$t4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"></path></svg><span style="flex: none; font-weight: 500; color: $t2">{{pinWho}}</span><span class="cut" style="flex: 1; color: $t3">{{pinText}}</span><span class="num" style="flex: none; margin-left: 12px; font-size: 12px; color: $t3">{{pinCount}}</span><svg class="turn" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: {{pinsTurn}}"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{pinsOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="dialog" aria-label="Pinned messages" style="position: absolute; right: 8px; top: calc(100% + 4px); z-index: 12; width: 440px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top right">
+<sc-for list="{{pinRows}}" as="q" hint-placeholder-count="3"><div class="row" style="display: flex; align-items: center; gap: 2px; padding-right: 4px; border-radius: 6px">
+<button class="opt" aria-label="{{q.goLabel}}" onClick="{{q.go}}" style="flex: 1; min-width: 0; min-height: 48px; gap: 10px; padding: 6px 8px"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{q.bg}}; color: {{q.fg}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{q.mark}}</span><span style="flex: 1; min-width: 0; line-height: 1.4"><span style="display: flex; align-items: baseline; gap: 8px"><span style="font-weight: 500; color: $t1">{{q.who}}</span><span style="font-size: 12px; color: $t4">{{q.day}}</span><span class="mono" style="font-size: 11px; color: $t4">{{q.time}}</span></span><span class="cut" style="display: block; color: $t3">{{q.text}}</span></span></button>
+<button class="ic" aria-label="{{q.offLabel}}" data-tip="Unpin" onClick="{{q.off}}" style="width: 26px; height: 26px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div></sc-for>
+</div></sc-if>
+</div></sc-if>
+<div class="scroll" style="flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column-reverse; padding: 6px 8px 8px">
+<div style="margin-bottom: auto">
+<sc-if value="{{noChat}}" hint-placeholder-val="{{false}}"><div style="padding: 28px 12px; color: $t4">Nobody has written yet.</div></sc-if>
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="5">
+<sc-if value="{{m.newDay}}" hint-placeholder-val="{{false}}"><div class="dayline" style="padding: 0 12px">{{m.dayLong}}</div></sc-if>
+<div class="{{m.cls}}" style="position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; padding: 7px 12px; border-radius: 8px">
+<button class="av" aria-label="{{m.openLabel}}" onClick="{{m.open}}" style="width: 28px; height: 28px; margin-top: 2px; border-radius: 50%; background: {{m.bg}}; color: {{m.fg}}; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{m.mark}}</button>
+<div style="min-width: 0">
+<sc-if value="{{m.hasRe}}" hint-placeholder-val="{{false}}"><div class="cut" style="font-size: 12px; color: $t4"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 5px; vertical-align: -1px"><path d="M9 14l-4-4 4-4M5 10h9a5 5 0 015 5v3"></path></svg>{{m.re}}</div></sc-if>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-weight: 500; color: $t1">{{m.who}}</span><span class="mono" style="font-size: 11px; color: $t4">{{m.time}}</span><sc-if value="{{m.isPinned}}" hint-placeholder-val="{{false}}"><svg width="11" height="11" viewBox="0 0 24 24" fill="$t4" stroke="$t4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Pinned" style="flex: none; align-self: center"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"></path></svg></sc-if></div>
+<sc-if value="{{m.hasText}}" hint-placeholder-val="{{true}}"><div style="font-size: 14px; line-height: 1.55; color: $t2; text-wrap: pretty">{{m.text}}</div></sc-if>
+<sc-if value="{{m.shared}}" hint-placeholder-val="{{false}}"><div style="display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; margin-top: 6px; padding: 10px 12px; max-width: 560px; border: 1px solid $hair; border-radius: 8px; background: $lift"><span style="display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{m.model}}" size="20" tip="false" hint-size="20px,20px"></dc-import></span><div style="min-width: 0"><div class="cut" style="font-size: 12px; color: $t4"><span style="font-weight: 500; color: $t2">{{m.model}}</span> in {{m.from}}</div><div style="color: $t2; text-wrap: pretty">{{m.answer}}</div></div></div></sc-if>
+<sc-if value="{{m.hasFiles}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px"><sc-for list="{{m.files}}" as="f" hint-placeholder-count="1"><button class="card mono" aria-haspopup="dialog" aria-label="{{f.label}}" onClick="{{f.open}}" style="display: inline-flex; align-items: center; gap: 7px; height: 28px; box-sizing: border-box; padding: 0 10px 0 8px; border: 1px solid $hair; border-radius: 6px; background: $lift; font-size: 12px; color: $t2; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4"></path></svg>{{f.name}}</button></sc-for></div></sc-if>
+<sc-if value="{{m.hasLikes}}" hint-placeholder-val="{{false}}"><button aria-pressed="{{m.mine}}" aria-label="{{m.likeLabel}}" onClick="{{m.like}}" class="{{m.likeCls}}" style="height: 22px; margin-top: 5px; padding: 0 8px; gap: 5px; font-size: 12px">👍<span class="num">{{m.likes}}</span></button></sc-if>
+</div>
+<span class="onrow" style="position: absolute; right: 10px; top: -10px; display: inline-flex; padding: 2px; border: 1px solid $frame; border-radius: 8px; background: $raised">
+<button class="ic" aria-label="React with a thumb" data-tip="React" onClick="{{m.like}}" style="width: 26px; height: 24px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM8.5 14.5a4.5 4.5 0 007 0M9 9.5v.1M15 9.5v.1"></path></svg></button>
+<button class="ic" aria-label="Reply" data-tip="Reply" onClick="{{m.reply}}" style="width: 26px; height: 24px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-4-4 4-4M5 10h9a5 5 0 015 5v3"></path></svg></button>
+<button class="ic" aria-pressed="{{m.pinned}}" aria-label="{{m.pinLabel}}" data-tip="{{m.pinTip}}" onClick="{{m.pin}}" style="width: 26px; height: 24px; color: {{m.pinFg}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="{{m.pinFill}}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"></path></svg></button>
+</span>
+</div>
+</sc-for>
+<sc-if value="{{typing}}" hint-placeholder-val="{{true}}"><div role="status" style="display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 12px 0 52px; font-size: 12px; color: $t3"><span class="dots" aria-hidden="true" style="display: inline-flex"><i></i><i></i><i></i></span>{{typingText}}</div></sc-if>
+</div>
+</div>
+<div style="flex: none; padding: 0 20px 16px">
+<sc-if value="{{hasRe}}" hint-placeholder-val="{{false}}"><div class="stepa" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 4px 0 12px; font-size: 13px; white-space: nowrap"><span style="flex: none; color: $t4">Reply to {{reWho}}</span><span class="cut" style="flex: 1; color: $t3">{{reText}}</span><button class="ic" aria-label="Stop replying" onClick="{{noRe}}" style="width: 24px; height: 24px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></sc-if>
+<div class="box" style="border: 1px solid $frame; border-radius: 10px; background: $lift">
+<sc-if value="{{hasAtt}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px 0"><sc-for list="{{atts}}" as="f" hint-placeholder-count="1"><span class="chip mono msgin" style="height: 24px; padding: 0 3px 0 8px; gap: 3px; border-radius: 6px; background: $raised; color: $t2"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 3px"><path d="M7 3h7l4 4v14H7zM14 3v4h4"></path></svg>{{f.name}}<button class="ic" aria-label="{{f.label}}" onClick="{{f.drop}}" style="width: 18px; height: 18px; border-radius: 4px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span></sc-for></div></sc-if>
+<div style="display: flex; align-items: flex-end; gap: 4px; padding: 6px">
+<button class="ic tu" aria-label="Add a file" data-tip="Add a file" onClick="{{addFile}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<textarea rows="1" aria-label="{{sayLabel}}" placeholder="{{sayHint}}" autocomplete="off" value="{{draft}}" onChange="{{typeDraft}}" onKeyDown="{{sayKey}}" class="scroll" style="flex: 1 1 0; min-width: 0; height: {{draftH}}; box-sizing: border-box; margin: 3px 0 4px; background: none; border: 0; outline: none; resize: none; overflow-y: {{draftFlow}}; padding: 0 4px; font-size: 14px; line-height: 21px; color: $t1"></textarea>
+<span style="position: relative; display: inline-flex">
+<button class="ic tu" aria-label="Emoji" data-tip="Emoji" aria-haspopup="menu" aria-expanded="{{emojiOpen}}" onClick="{{toggleEmoji}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM8.5 14.5a4.5 4.5 0 007 0M9 9.5v.1M15 9.5v.1"></path></svg></button>
+<sc-if value="{{emojiOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="Emoji" style="position: absolute; right: 0; bottom: calc(100% + 10px); z-index: 12; display: flex; gap: 2px; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: bottom right"><sc-for list="{{emojis}}" as="e" hint-placeholder-count="8"><button class="emo" role="menuitem" onClick="{{e.pick}}">{{e.e}}</button></sc-for></div></sc-if>
+</span>
+<sc-if value="{{canSay}}" hint-placeholder-val="{{false}}"><button class="b main stepa" onClick="{{say}}" style="padding: 0 12px">Send</button></sc-if>
+</div>
+</div>
+</div>
+</div>
+<aside class="scroll" aria-label="Who is here, and what the agents do" style="flex: none; width: 232px; box-sizing: border-box; padding: 10px 10px 16px; border-left: 1px solid $hair; overflow-y: auto">
+<sc-for list="{{sideParts}}" as="g" hint-placeholder-count="5">
+<button class="fold" aria-expanded="{{g.openS}}" aria-label="{{g.label}}" onClick="{{g.fold}}" style="display: flex; align-items: center; gap: 6px; width: 100%; height: {{g.h}}; box-sizing: border-box; padding: 0 8px 0 6px; border-radius: 6px; font-size: 12px; font-weight: 500; color: $t4; white-space: nowrap"><svg class="turn" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: {{g.turn}}"><path d="M9 6l6 6-6 6"></path></svg><span style="flex: 1">{{g.name}}</span>
+<sc-if value="{{g.plain}}" hint-placeholder-val="{{true}}"><span class="num" style="font-weight: 400">{{g.count}}</span></sc-if>
+<sc-if value="{{g.big}}" hint-placeholder-val="{{false}}"><span class="num" aria-hidden="true" style="display: inline-flex; align-items: center; height: 24px; margin-right: -2px; padding: 0 8px; border-radius: 6px; background: $pick; font-size: 15px; font-weight: 600; color: $t1"><sc-for list="{{g.digits}}" as="d" hint-placeholder-count="1"><span class="reel"><span style="transform: translateY({{d.y}})">0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9</span></span></sc-for><sc-if value="{{g.plus}}" hint-placeholder-val="{{false}}"><span>+</span></sc-if></span></sc-if>
+</button>
+<sc-if value="{{g.open}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{g.people}}" as="p" hint-placeholder-count="3"><button class="row" aria-label="{{p.openLabel}}" onClick="{{p.open}}" style="display: flex; align-items: center; gap: 9px; width: 100%; height: 30px; box-sizing: border-box; padding: 0 8px; border-radius: 6px; white-space: nowrap; color: {{p.nameFg}}"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; opacity: {{p.op}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}</span><span class="cut" style="flex: 1">{{p.name}}</span><span style="flex: none; font-size: 12px; color: $t4">{{p.role}}</span></button></sc-for>
+<sc-for list="{{g.agents}}" as="a" hint-placeholder-count="3"><div class="{{a.wrap}}" style="height: 36px; overflow: hidden"><a class="{{a.cls}}" href="{{a.href}}" aria-label="{{a.label}}" onClick="{{a.open}}" style="display: flex; align-items: center; gap: 9px; height: 36px; box-sizing: border-box; padding: 0 8px; border-radius: 6px; white-space: nowrap; opacity: {{a.op}}"><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{a.model}}" size="20" state="{{a.face}}" tip="false" hint-size="20px,20px"></dc-import></span><span style="flex: 1; min-width: 0; line-height: 1.3"><span class="cut" style="display: block; color: $t2">{{a.model}}</span><span class="cut" style="display: block; font-size: 12px; color: $t4">{{a.task}}</span></span><sc-if value="{{a.hasWord}}" hint-placeholder-val="{{false}}"><span class="badge ask">{{a.word}}</span></sc-if></a></div></sc-for>
+</sc-if>
+<div style="height: 8px"></div>
+</sc-for>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{isPeople1}}" hint-placeholder-val="{{false}}">
+<div class="scroll" role="table" aria-label="People of the group, and what their agents work on" style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 24px">
+<sc-for list="{{persons}}" as="p" hint-placeholder-count="5">
+<div role="row" style="display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 12px 0 20px; background: $lift; border-bottom: 1px solid $hair; font-size: 13px; font-weight: 500; color: $t2; white-space: nowrap">
+<button class="b" aria-label="{{p.openLabel}}" onClick="{{p.open}}" style="height: 26px; margin-left: -4px; padding: 0 8px 0 4px; gap: 9px; color: {{p.nameFg}}"><span aria-hidden="true" style="position: relative; flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; opacity: {{p.op}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}<sc-if value="{{p.hasDot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: -1px; bottom: -1px; width: 7px; height: 7px; border-radius: 50%; background: {{p.dot}}; box-shadow: 0 0 0 2px $lift"></span></sc-if></span>{{p.name}}</button>
+<sc-if value="{{p.hasCount}}" hint-placeholder-val="{{true}}"><span class="num" style="font-weight: 400; color: $t4">{{p.count}}</span></sc-if>
+<sc-if value="{{p.hasSub}}" hint-placeholder-val="{{false}}"><span style="margin-left: 6px; font-size: 12px; font-weight: 400; color: $t4">{{p.sub}}</span></sc-if>
+<span style="flex: 1"></span>
+<span style="display: inline-flex; gap: 6px"><sc-for list="{{p.plans}}" as="k" hint-placeholder-count="1"><span class="chip" style="font-weight: 400">{{k.name}}</span></sc-for></span>
+<sc-if value="{{p.noPlans}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; font-weight: 400; color: $t4">No subscription</span></sc-if>
+<span style="position: relative; flex: none; display: flex; width: 92px; margin-left: 10px">
+<sc-if value="{{p.canRole}}" hint-placeholder-val="{{true}}"><button class="b" aria-haspopup="menu" aria-expanded="{{p.roleOpenS}}" onClick="{{p.toggleRole}}" style="height: 24px; padding: 0 6px 0 8px; font-size: 13px; color: $t2">{{p.role}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></sc-if>
+<sc-if value="{{p.fixRole}}" hint-placeholder-val="{{false}}"><span style="padding: 0 8px; line-height: 24px; color: $t3">{{p.role}}</span></sc-if>
+<sc-if value="{{p.roleOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="{{p.roleLabel}}" style="position: absolute; right: 0; top: calc(100% + 6px); z-index: 12; width: 268px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top right; font-size: 13px; font-weight: 400">
+<sc-for list="{{p.roles}}" as="r" hint-placeholder-count="5"><sc-if value="{{r.can}}" hint-placeholder-val="{{true}}"><button class="opt" role="menuitemradio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="min-height: 44px; align-items: flex-start; padding: 6px 8px; white-space: normal"><span style="flex: 1; line-height: 1.4"><span style="display: block; font-weight: 500; color: $t1">{{r.name}}</span><span style="display: block; font-size: 12px; color: $t4">{{r.note}}</span></span><sc-if value="{{r.picked}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t1" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button></sc-if><sc-if value="{{r.fixed}}" hint-placeholder-val="{{false}}"><div role="menuitemradio" aria-checked="false" aria-disabled="true" style="min-height: 44px; box-sizing: border-box; padding: 6px 8px; line-height: 1.4; opacity: .55"><span style="display: block; font-weight: 500; color: $t1">{{r.name}}</span><span style="display: block; font-size: 12px; color: $t4">{{r.note}}</span></div></sc-if></sc-for>
+<div style="margin-top: 4px; padding-top: 4px; border-top: 1px solid $frame"><button class="opt bad" role="menuitem" onClick="{{p.out}}" style="color: #f27f7f">Take out of the group</button></div>
+</div></sc-if>
+</span>
+<span style="flex: none; display: flex; justify-content: flex-end; width: 76px"><sc-if value="{{p.canWrite}}" hint-placeholder-val="{{true}}"><a class="b" href="{{p.msgHref}}" onClick="{{p.write}}" style="height: 24px; padding: 0 8px; font-size: 13px">Message</a></sc-if></span>
+</div>
+<sc-for list="{{p.work}}" as="c" hint-placeholder-count="1">
+<a class="row" role="row" href="{{c.href}}" aria-label="{{c.label}}" style="display: grid; grid-template-columns: minmax(0, 241px) 58px minmax(0, 1fr) auto 84px 62px; column-gap: 14px; align-items: center; height: 42px; padding: 0 20px 0 49px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span class="cut" style="font-weight: 500; color: $t1">{{c.title}}</span>
+<span><span class="chip">{{c.tag}}</span></span>
+<span style="min-width: 0; display: flex; align-items: center; gap: 8px; overflow: hidden">
+<sc-if value="{{c.isLive}}" hint-placeholder-val="{{false}}"><span style="position: relative; flex: 1; min-width: 0; display: block"><span class="{{c.goneCls}}" aria-hidden="true" style="display: flex; align-items: center; gap: 8px; overflow: hidden"><span style="flex: none; color: $t3">{{c.prevWord}}</span><span class="mono cut" style="font-size: 12px; color: $t4">{{c.prevStep}}</span></span><span class="{{c.stepCls}}" style="min-width: 0; display: flex; align-items: center; gap: 8px"><span class="shine" style="flex: none">{{c.word}}</span><span class="mono cut" style="font-size: 12px; color: $t3">{{c.step}}</span></span></span></sc-if>
+<sc-if value="{{c.isStill}}" hint-placeholder-val="{{true}}"><span class="cut" style="color: {{c.whatFg}}">{{c.what}}</span></sc-if>
+</span>
+<span style="display: inline-flex; gap: 4px"><sc-for list="{{c.agents}}" as="a" hint-placeholder-count="2"><span style="display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{a.model}}" size="20" state="{{a.face}}" note="{{a.note}}" hint-size="20px,20px"></dc-import></span></sc-for></span>
+<span style="font-size: 12px; color: $t4">{{c.plan}}</span>
+<span style="display: flex; justify-content: flex-end"><sc-if value="{{c.hasBadge}}" hint-placeholder-val="{{false}}"><span class="badge ask">{{c.badge}}</span></sc-if><sc-if value="{{c.hasTime}}" hint-placeholder-val="{{true}}"><span class="mono" style="font-size: 12px; color: $t4">{{c.time}}</span></sc-if></span>
+</a>
+</sc-for>
+</sc-for>
+<sc-if value="{{hasInvited}}" hint-placeholder-val="{{true}}"><div role="row" style="display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 20px; background: $lift; border-bottom: 1px solid $hair; font-size: 13px; font-weight: 500; color: $t2">
+<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex: none"><circle cx="7" cy="7" r="5.5" stroke="$t4" stroke-width="1.5" stroke-dasharray="1.4 2.3"></circle></svg>
+Invited<span class="num" style="font-weight: 400; color: $t4">{{invitedCount}}</span></div></sc-if>
+<sc-for list="{{invited}}" as="v" hint-placeholder-count="1">
+<div class="row" role="row" style="display: flex; align-items: center; gap: 9px; height: 42px; padding: 0 12px 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span aria-hidden="true" style="flex: none; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: {{v.bg}}; border: {{v.ring}}; color: $t1; opacity: {{v.op}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{v.mark}}</span>
+<span class="cut" style="flex: none; width: 299px; font-weight: 500; color: $t1">{{v.name}}</span>
+<span style="flex: 1; color: $t4">{{v.sub}}</span>
+<button class="b" onClick="{{v.back}}" style="height: 24px; padding: 0 8px; font-size: 13px">Take back</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isPeople2}}" hint-placeholder-val="{{false}}">
+<div class="scroll" role="table" aria-label="People of the group, in one table" style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 24px">
+<div role="row" style="display: grid; grid-template-columns: {{p2Cols}}; column-gap: 14px; align-items: center; height: 32px; padding: 0 20px; background: $lift; border-bottom: 1px solid $hair; font-size: 12px; font-weight: 500; color: $t4; white-space: nowrap">
+<span style="padding-left: 23px">Person</span>
+<span>Role</span>
+<sc-if value="{{asOwner}}" hint-placeholder-val="{{true}}"><span>Subscriptions</span></sc-if>
+<sc-if value="{{seesTasks}}" hint-placeholder-val="{{true}}"><span style="text-align: right">Tasks</span></sc-if>
+<sc-if value="{{asOwner}}" hint-placeholder-val="{{true}}"><span style="padding-left: 22px">Tokens this week</span><span style="text-align: right">Messages</span><span style="text-align: right">Time at work</span></sc-if>
+</div>
+<sc-for list="{{people2}}" as="p" hint-placeholder-count="5">
+<div class="row" role="row" style="position: relative; display: grid; grid-template-columns: {{p2Cols}}; column-gap: 14px; align-items: center; height: 42px; padding: 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<button aria-expanded="{{p.openS}}" aria-label="{{p.toggleLabel}}" onClick="{{p.toggle}}" style="display: flex; align-items: center; gap: 9px; min-width: 0; height: 42px; color: {{p.nameFg}}"><svg class="turn" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; opacity: {{p.turnOp}}; transform: {{p.turn}}"><path d="M9 6l6 6-6 6"></path></svg><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; opacity: {{p.op}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}</span><span class="cut" style="font-weight: 500">{{p.name}}</span><span style="flex: none; font-size: 12px; color: $t4">{{p.sub}}</span></button>
+<span style="position: relative; display: flex">
+<sc-if value="{{p.canRole2}}" hint-placeholder-val="{{true}}"><button class="b" aria-haspopup="menu" aria-expanded="{{p.roleOpenS}}" onClick="{{p.toggleRole}}" style="height: 24px; margin-left: -8px; padding: 0 6px 0 8px; font-size: 13px; color: $t2">{{p.role}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></sc-if>
+<sc-if value="{{p.fixRole2}}" hint-placeholder-val="{{false}}"><span style="line-height: 24px; color: $t3">{{p.role}}</span></sc-if>
+<sc-if value="{{p.roleOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="{{p.roleLabel}}" style="position: absolute; left: -8px; top: calc(100% + 6px); z-index: 12; width: 276px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top left; font-size: 13px; font-weight: 400">
+<sc-for list="{{p.roles}}" as="r" hint-placeholder-count="5"><sc-if value="{{r.can}}" hint-placeholder-val="{{true}}"><button class="opt" role="menuitemradio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="min-height: 44px; align-items: flex-start; padding: 6px 8px; white-space: normal"><span style="flex: 1; line-height: 1.4"><span style="display: block; font-weight: 500; color: $t1">{{r.name}}</span><span style="display: block; font-size: 12px; color: $t4">{{r.note}}</span></span><sc-if value="{{r.picked}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t1" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button></sc-if><sc-if value="{{r.fixed}}" hint-placeholder-val="{{false}}"><div role="menuitemradio" aria-checked="false" aria-disabled="true" style="min-height: 44px; box-sizing: border-box; padding: 6px 8px; line-height: 1.4; opacity: .55"><span style="display: block; font-weight: 500; color: $t1">{{r.name}}</span><span style="display: block; font-size: 12px; color: $t4">{{r.note}}</span></div></sc-if></sc-for>
+<div style="margin-top: 4px; padding-top: 4px; border-top: 1px solid $frame"><button class="opt bad" role="menuitem" onClick="{{p.out}}" style="color: #f27f7f">Take out of the group</button></div>
+</div></sc-if>
+</span>
+<sc-if value="{{asOwner}}" hint-placeholder-val="{{true}}"><span style="min-width: 0; display: flex; gap: 6px; overflow: hidden"><sc-for list="{{p.plans}}" as="k" hint-placeholder-count="1"><span class="chip">{{k.name}}</span></sc-for><sc-if value="{{p.noPlans}}" hint-placeholder-val="{{false}}"><span style="color: $t4">—</span></sc-if></span></sc-if>
+<sc-if value="{{seesTasks}}" hint-placeholder-val="{{true}}"><span class="num" style="text-align: right; color: $t2">{{p.taskCount}}</span></sc-if>
+<sc-if value="{{asOwner}}" hint-placeholder-val="{{true}}"><span role="img" aria-label="{{p.tokTip}}" style="display: flex; align-items: center; gap: 10px"><span class="mono" style="flex: 0 0 52px; text-align: right; font-size: 12px; color: $t1">{{p.tok}}</span><span aria-hidden="true" style="flex: 1; height: 3px; border-radius: 2px; background: $frame; overflow: hidden"><span style="display: block; width: {{p.tokW}}; height: 3px; background: $t3"></span></span></span><span class="num" style="text-align: right; color: $t2">{{p.msgs}}</span><span class="mono" style="text-align: right; font-size: 12px; color: $t2">{{p.time}}</span></sc-if>
+</div>
+<sc-if value="{{p.isOpen}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{p.noTasks2}}" hint-placeholder-val="{{false}}"><div role="row" style="height: 36px; padding: 0 20px 0 72px; border-bottom: 1px solid $hair; line-height: 36px; color: $t4">No task.</div></sc-if>
+<sc-for list="{{p.tasks2}}" as="k" hint-placeholder-count="2">
+<a class="row" role="row" href="{{k.href}}" style="display: grid; grid-template-columns: {{p2Cols}}; column-gap: 14px; align-items: center; height: 36px; padding: 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span class="cut" style="padding-left: 52px; color: $t2">{{k.title}}</span>
+<span style="font-size: 12px; color: $t4">{{k.state}}</span>
+<sc-if value="{{asOwner}}" hint-placeholder-val="{{true}}"><span></span><span></span><span style="display: flex"><span class="mono" style="flex: 0 0 52px; text-align: right; font-size: 12px; color: $t3">{{k.tok}}</span></span><span></span><span class="mono" style="text-align: right; font-size: 12px; color: $t4">{{k.time}}</span></sc-if>
+</a>
+</sc-for>
+</sc-if>
+</sc-for>
+<sc-if value="{{hasInvited2}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{invited}}" as="v" hint-placeholder-count="1">
+<div class="row" role="row" style="display: grid; grid-template-columns: {{p2Cols}}; column-gap: 14px; align-items: center; height: 42px; padding: 0 12px 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span style="display: flex; align-items: center; gap: 9px; min-width: 0; padding-left: 23px"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: {{v.bg}}; border: {{v.ring}}; color: $t1; opacity: {{v.op}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{v.mark}}</span><span class="cut" style="font-weight: 500; color: $t1">{{v.name}}</span></span>
+<span style="color: $t4">Invited</span>
+<span style="grid-column: 3 / -1; display: flex; justify-content: flex-end"><button class="b" onClick="{{v.back}}" style="height: 24px; padding: 0 8px; font-size: 13px">Take back</button></span>
+</div>
+</sc-for>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isPeople3}}" hint-placeholder-val="{{false}}">
+<div class="scroll" role="table" aria-label="People of the group: their subscriptions, their agents, how they let them work" style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 24px">
+<div role="row" style="display: grid; grid-template-columns: {{p3Cols}}; column-gap: 16px; align-items: center; height: 32px; padding: 0 20px; background: $lift; border-bottom: 1px solid $hair; font-size: 12px; font-weight: 500; color: $t4; white-space: nowrap">
+<span>Person</span>
+<span>Role</span>
+<sc-if value="{{asOwner}}" hint-placeholder-val="{{true}}"><span>Subscriptions</span></sc-if>
+<sc-if value="{{seesTasks}}" hint-placeholder-val="{{true}}"><span>Agents</span></sc-if>
+<sc-if value="{{asOwner}}" hint-placeholder-val="{{true}}"><span>Mode</span><span>Waiting</span></sc-if>
+</div>
+<sc-for list="{{people3}}" as="p" hint-placeholder-count="5">
+<div class="row" role="row" style="position: relative; display: grid; grid-template-columns: {{p3Cols}}; column-gap: 16px; align-items: center; min-height: 56px; padding: 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span style="display: flex; min-width: 0"><button class="b" aria-label="{{p.openLabel}}" onClick="{{p.open}}" style="min-width: 0; height: 28px; margin-left: -6px; padding: 0 8px 0 6px; gap: 9px; color: {{p.nameFg}}"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; opacity: {{p.op}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}</span><span class="cut" style="font-weight: 500">{{p.name}}</span><span style="flex: none; font-size: 12px; font-weight: 400; color: $t4">{{p.sub}}</span></button></span>
+<span style="position: relative; display: flex">
+<sc-if value="{{p.canRole2}}" hint-placeholder-val="{{true}}"><button class="b" aria-haspopup="menu" aria-expanded="{{p.roleOpenS}}" onClick="{{p.toggleRole}}" style="height: 24px; margin-left: -8px; padding: 0 6px 0 8px; font-size: 13px; color: $t2">{{p.role}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></sc-if>
+<sc-if value="{{p.fixRole2}}" hint-placeholder-val="{{false}}"><span style="line-height: 24px; color: $t3">{{p.role}}</span></sc-if>
+<sc-if value="{{p.roleOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="{{p.roleLabel}}" style="position: absolute; left: -8px; top: calc(100% + 6px); z-index: 12; width: 276px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top left; font-size: 13px; font-weight: 400">
+<sc-for list="{{p.roles}}" as="r" hint-placeholder-count="5"><sc-if value="{{r.can}}" hint-placeholder-val="{{true}}"><button class="opt" role="menuitemradio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="min-height: 44px; align-items: flex-start; padding: 6px 8px; white-space: normal"><span style="flex: 1; line-height: 1.4"><span style="display: block; font-weight: 500; color: $t1">{{r.name}}</span><span style="display: block; font-size: 12px; color: $t4">{{r.note}}</span></span><sc-if value="{{r.picked}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t1" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button></sc-if><sc-if value="{{r.fixed}}" hint-placeholder-val="{{false}}"><div role="menuitemradio" aria-checked="false" aria-disabled="true" style="min-height: 44px; box-sizing: border-box; padding: 6px 8px; line-height: 1.4; opacity: .55"><span style="display: block; font-weight: 500; color: $t1">{{r.name}}</span><span style="display: block; font-size: 12px; color: $t4">{{r.note}}</span></div></sc-if></sc-for>
+<div style="margin-top: 4px; padding-top: 4px; border-top: 1px solid $frame"><button class="opt bad" role="menuitem" onClick="{{p.out}}" style="color: #f27f7f">Take out of the group</button></div>
+</div></sc-if>
+</span>
+<sc-if value="{{asOwner}}" hint-placeholder-val="{{true}}"><span style="min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 0"><sc-for list="{{p.plans3}}" as="k" hint-placeholder-count="2"><span role="img" aria-label="{{k.tip}}" style="display: flex; align-items: center; gap: 10px; height: 20px"><span class="cut" style="flex: 0 0 92px; color: $t2">{{k.name}}</span><span aria-hidden="true" style="flex: none; width: 64px; height: 3px; border-radius: 2px; background: $frame; overflow: hidden"><span style="display: block; width: {{k.w}}; height: 3px; background: {{k.bg}}"></span></span><span class="mono" style="flex: none; width: 34px; font-size: 12px; color: {{k.fg}}">{{k.use}}</span><span class="cut" style="font-size: 12px; color: $t4">{{k.note}}</span></span></sc-for><sc-if value="{{p.noPlans}}" hint-placeholder-val="{{false}}"><span style="color: $t4">—</span></sc-if></span></sc-if>
+<sc-if value="{{seesTasks}}" hint-placeholder-val="{{true}}"><span style="min-width: 0; display: flex; align-items: center; gap: 12px"><sc-if value="{{p.hasAgents3}}" hint-placeholder-val="{{true}}"><span style="flex: none; display: inline-flex; gap: 4px"><sc-for list="{{p.agents3}}" as="a" hint-placeholder-count="2"><span style="display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{a.model}}" size="20" state="{{a.face}}" note="{{a.note}}" hint-size="20px,20px"></dc-import></span></sc-for></span></sc-if><span class="num cut" style="font-size: 12px; color: {{p.tallyFg}}">{{p.tally}}</span></span></sc-if>
+<sc-if value="{{asOwner}}" hint-placeholder-val="{{true}}"><span style="color: {{p.modeFg}}">{{p.mode}}</span><span style="display: flex; gap: 6px"><sc-for list="{{p.wants}}" as="w" hint-placeholder-count="1"><span class="badge ask" role="img" aria-label="{{w.label}}">{{w.word}}<span class="num" style="font-weight: 600">{{w.n}}</span></span></sc-for></span></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{hasInvited2}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{invited}}" as="v" hint-placeholder-count="1">
+<div class="row" role="row" style="display: grid; grid-template-columns: {{p3Cols}}; column-gap: 16px; align-items: center; height: 42px; padding: 0 12px 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span style="display: flex; align-items: center; gap: 9px; min-width: 0"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: {{v.bg}}; border: {{v.ring}}; color: $t1; opacity: {{v.op}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{v.mark}}</span><span class="cut" style="font-weight: 500; color: $t1">{{v.name}}</span></span>
+<span style="color: $t4">Invited</span>
+<span style="grid-column: 3 / -1; display: flex; justify-content: flex-end"><button class="b" onClick="{{v.back}}" style="height: 24px; padding: 0 8px; font-size: 13px">Take back</button></span>
+</div>
+</sc-for>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isAgents1}}" hint-placeholder-val="{{false}}">
+<div class="scroll" role="table" aria-label="Which agents work in this group, and on whose subscription" style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 24px">
+<sc-for list="{{owners}}" as="o" hint-placeholder-count="4">
+<div role="row" style="display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 20px; background: $lift; border-bottom: 1px solid $hair; font-size: 13px; font-weight: 500; color: {{o.nameFg}}; white-space: nowrap">
+<span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{o.bg}}; color: {{o.fg}}; opacity: {{o.op}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{o.mark}}</span>
+{{o.name}}<span class="num" style="font-weight: 400; color: $t4">{{o.count}}</span></div>
+<sc-for list="{{o.rows}}" as="a" hint-placeholder-count="3">
+<div role="row" style="display: grid; grid-template-columns: 78px 108px 190px minmax(0, 1fr); column-gap: 14px; align-items: center; height: 42px; padding: 0 20px 0 49px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span style="font-size: 12px; color: $t4">{{a.maker}}</span>
+<span style="font-weight: 500; color: $t1">{{a.plan}}</span>
+<span><sc-if value="{{a.hasUse}}" hint-placeholder-val="{{true}}"><span role="img" aria-label="{{a.useTip}}" style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 64px; height: 3px; border-radius: 2px; background: $frame; overflow: hidden"><span style="display: block; width: {{a.useW}}; height: 3px; background: {{a.useBg}}"></span></span><span class="mono" style="width: 30px; font-size: 12px; color: {{a.useFg}}">{{a.use}}</span><span style="font-size: 12px; color: $t4">{{a.note}}</span></span></sc-if></span>
+<sc-if value="{{a.isUsed}}" hint-placeholder-val="{{true}}"><span style="min-width: 0; display: flex; align-items: center; gap: 9px"><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{a.model}}" size="20" state="{{a.face}}" hint-size="20px,20px"></dc-import></span><span style="flex: none; width: 112px; color: $t1">{{a.model}}</span><span style="flex: 1; min-width: 0; display: flex; gap: 16px; overflow: hidden"><sc-for list="{{a.tasks}}" as="k" hint-placeholder-count="1"><a class="lnk" href="{{k.href}}" style="flex: none">{{k.name}}</a></sc-for></span><sc-if value="{{a.isAsk}}" hint-placeholder-val="{{false}}"><span class="badge ask">{{a.badge}}</span></sc-if><sc-if value="{{a.isWord}}" hint-placeholder-val="{{true}}"><span style="flex: none; color: {{a.wordFg}}">{{a.word}}</span></sc-if></span></sc-if>
+<sc-if value="{{a.isFree}}" hint-placeholder-val="{{false}}"><span style="min-width: 0; display: flex; align-items: center; gap: 9px"><span style="flex: none; display: inline-flex; gap: 4px"><sc-for list="{{a.free}}" as="f" hint-placeholder-count="2"><span style="display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{f.name}}" size="20" state="rest" hint-size="20px,20px"></dc-import></span></sc-for></span><span class="cut" style="flex: 1; color: $t4">{{a.freeNames}}</span><span style="flex: none; color: $t4">Not used</span></span></sc-if>
+</div>
+</sc-for>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isAgents2}}" hint-placeholder-val="{{false}}">
+<div class="scroll" role="table" aria-label="The models that work in this group, and who uses each" style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 12px">
+<sc-if value="{{noModels2}}" hint-placeholder-val="{{false}}"><div style="padding: 40px 20px; color: $t4">{{noModelsWord}}</div></sc-if>
+<sc-for list="{{models2}}" as="m" hint-placeholder-count="6">
+<div role="row" style="display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 20px; background: $lift; border-bottom: 1px solid $hair; font-size: 13px; font-weight: 500; color: $t1; white-space: nowrap">
+<span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{m.model}}" size="20" state="{{m.face}}" tip="false" hint-size="20px,20px"></dc-import></span>
+{{m.model}}<span style="font-size: 12px; font-weight: 400; color: $t4">{{m.maker}}</span>
+</div>
+<sc-for list="{{m.rows}}" as="a" hint-placeholder-count="2">
+<div role="row" style="display: grid; grid-template-columns: 104px 108px 190px minmax(0, 1fr) auto 60px; column-gap: 14px; align-items: center; height: 40px; padding: 0 20px 0 49px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span style="display: flex; align-items: center; gap: 9px; min-width: 0; color: {{a.nameFg}}"><sc-if value="{{a.first}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{a.bg}}; color: {{a.fg}}; opacity: {{a.op}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{a.mark}}</span><span class="cut">{{a.name}}</span></sc-if></span>
+<span style="font-weight: 500; color: $t1">{{a.plan}}</span>
+<span><sc-if value="{{a.first}}" hint-placeholder-val="{{true}}"><span role="img" aria-label="{{a.useTip}}" style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 64px; height: 3px; border-radius: 2px; background: $frame; overflow: hidden"><span style="display: block; width: {{a.useW}}; height: 3px; background: {{a.useBg}}"></span></span><span class="mono" style="width: 30px; font-size: 12px; color: {{a.useFg}}">{{a.use}}</span><span style="font-size: 12px; color: $t4">{{a.note}}</span></span></sc-if></span>
+<span style="min-width: 0; display: flex"><a class="lnk cut" href="{{a.href}}">{{a.task}}</a></span>
+<span style="display: flex; justify-content: flex-end"><sc-if value="{{a.isAsk}}" hint-placeholder-val="{{false}}"><span class="badge ask">{{a.badge}}</span></sc-if><sc-if value="{{a.isDone}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 5px; color: $t3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Finished</span></sc-if><sc-if value="{{a.isWord}}" hint-placeholder-val="{{true}}"><span style="color: {{a.wordFg}}">{{a.word}}</span></sc-if></span>
+<span class="mono" style="text-align: right; font-size: 12px; color: $t2">{{a.tok}}</span>
+</div>
+</sc-for>
+</sc-for>
+<sc-if value="{{hasUnused2}}" hint-placeholder-val="{{true}}"><div role="row" style="display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 20px; background: $lift; border-bottom: 1px solid $hair; font-size: 13px; font-weight: 500; color: $t2">
+<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style="flex: none; margin: 0 3px"><circle cx="7" cy="7" r="5.5" stroke="$t4" stroke-width="1.5" stroke-dasharray="1.4 2.3"></circle></svg>
+Not used<span class="num" style="font-weight: 400; color: $t4">{{unusedCount}}</span></div></sc-if>
+<sc-for list="{{unused2}}" as="u" hint-placeholder-count="2">
+<div role="row" style="display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{u.model}}" size="20" state="rest" tip="false" hint-size="20px,20px"></dc-import></span>
+<span style="flex: 0 0 144px; color: $t2">{{u.model}}</span>
+<span style="flex: 0 0 108px; font-size: 12px; color: $t4">{{u.maker}}</span>
+<span aria-label="{{u.label}}" style="display: inline-flex; align-items: center; gap: 4px"><sc-for list="{{u.who}}" as="q" hint-placeholder-count="1"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: {{q.bg}}; color: {{q.fg}}; opacity: {{q.op}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{q.mark}}</span></sc-for></span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isFiles}}" hint-placeholder-val="{{false}}">
+<div class="scroll" aria-label="Files sent in the chat of this group" style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 4px 20px 24px">
+<sc-if value="{{noFiles}}" hint-placeholder-val="{{false}}"><div style="padding: 36px 0; color: $t4">No file was sent in this chat yet.</div></sc-if>
+<sc-for list="{{fileDays}}" as="d" hint-placeholder-count="2">
+<div class="dayline">{{d.name}}</div>
+<div role="group" aria-label="{{d.name}}" style="border: 1px solid $hair; border-radius: 8px; background: $lift; overflow: hidden">
+<sc-for list="{{d.files}}" as="f" hint-placeholder-count="3">
+<button class="frow" aria-haspopup="dialog" aria-label="{{f.label}}" onClick="{{f.open}}" style="display: grid; grid-template-columns: 20px minmax(0, 290px) minmax(0, 1fr) 60px 60px; column-gap: 12px; align-items: center; width: 100%; height: 43px; box-sizing: border-box; padding: 0 14px; border-top: {{f.line}}; white-space: nowrap">
+<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: {{f.bg}}; color: {{f.fg}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{f.mark}}</span>
+<span class="mono cut" style="font-size: 13px; color: $t1">{{f.name}}</span>
+<span style="min-width: 0; display: flex; align-items: center; gap: 8px"><sc-if value="{{f.byAgent}}" hint-placeholder-val="{{false}}"><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{f.model}}" size="20" tip="false" hint-size="20px,20px"></dc-import></span><span class="cut" style="color: $t3">{{f.from}}</span></sc-if></span>
+<span class="mono" style="text-align: right; font-size: 12px; color: $t4">{{f.size}}</span>
+<span class="mono" style="text-align: right; font-size: 12px; color: $t4">{{f.at}}</span>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</main>
+
+<sc-if value="{{profOpen}}" hint-placeholder-val="{{false}}">
+<div class="pop" role="dialog" aria-label="{{pfLabel}}" style="position: absolute; left: {{pfLeft}}; right: {{pfRight}}; top: {{pfTop}}; z-index: 12; width: 376px; box-sizing: border-box; padding: 14px 14px 12px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: {{pfFrom}}">
+<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%; background: {{pfBg}}; color: {{pfFg}}; opacity: {{pfOp}}; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{pfMark}}<sc-if value="{{pfHasDot}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: 0px; bottom: 0px; width: 11px; height: 11px; border-radius: 50%; background: {{pfDot}}; box-shadow: 0 0 0 2px $raised"></span></sc-if></span><div style="min-width: 0; line-height: 1.45; white-space: nowrap"><div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">{{pfName}}</span><span class="badge soft">{{pfRole}}</span></div><div style="display: flex; align-items: baseline; gap: 8px; font-size: 12px"><span class="mono" style="color: $t4">{{pfTag}}</span><span style="color: {{pfStatusFg}}">{{pfStatus}}</span></div><sc-if value="{{pfHasBio}}"><div style="margin-top: 6px; font-size: 12px; color: $t2; white-space: pre-wrap; overflow-wrap: anywhere">{{pfBio}}</div></sc-if></div></div>
+<sc-if value="{{pfHasAgents}}" hint-placeholder-val="{{true}}"><div role="list" aria-label="{{pfAgentsLabel}}" style="padding-top: 3px">
+<sc-for list="{{pfAgents}}" as="a" hint-placeholder-count="3"><div role="listitem" style="position: relative; display: flex; align-items: center; gap: 8px; height: 30px; padding-left: 56px; white-space: nowrap"><span aria-hidden="true" style="position: absolute; left: 21px; top: 0; width: 1px; height: {{a.trunk}}; background: $frame"></span><span aria-hidden="true" style="position: absolute; left: 21px; top: 0; width: 27px; height: 15px; box-sizing: border-box; border-left: 1px solid $frame; border-bottom: 1px solid $frame; border-bottom-left-radius: 8px"></span><span style="flex: none; display: block; width: 18px; height: 18px"><dc-import name="T3Face" who="{{a.model}}" size="18" state="{{a.face}}" note="{{a.note}}" hint-size="18px,18px"></dc-import></span><span style="flex: none; color: $t2">{{a.model}}</span>
+<sc-if value="{{a.isLive}}" hint-placeholder-val="{{false}}"><span class="{{a.stepCls}}" style="min-width: 0; display: flex; align-items: baseline; gap: 6px"><span class="shine" style="flex: none; font-size: 13px">{{a.word}}</span><span class="mono cut" style="font-size: 12px; color: $t4">{{a.step}}</span></span></sc-if>
+<sc-if value="{{a.isAsk}}" hint-placeholder-val="{{false}}"><span class="badge ask">{{a.word}}</span></sc-if>
+<sc-if value="{{a.isStill}}" hint-placeholder-val="{{true}}"><span class="cut" style="font-size: 12px; color: $t4">{{a.word}}</span></sc-if>
+</div></sc-for>
+</div></sc-if>
+<sc-if value="{{pfHasTabs}}" hint-placeholder-val="{{true}}"><div role="tablist" aria-label="{{pfLabel}}" style="display: flex; gap: 2px; margin: 10px -4px 4px"><sc-for list="{{pfTabs}}" as="t" hint-placeholder-count="2"><button class="tab" role="tab" aria-selected="{{t.on}}" onClick="{{t.set}}" style="height: 24px; padding: 0 8px; font-size: 12px">{{t.name}}</button></sc-for></div></sc-if>
+<sc-if value="{{pfOnlyTasks}}" hint-placeholder-val="{{false}}"><div style="margin: 12px 0 2px; font-size: 12px; font-weight: 500; color: $t4">Tasks</div></sc-if>
+<sc-if value="{{pfShowSubs}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{pfNoPlans}}" hint-placeholder-val="{{false}}"><div style="height: 30px; line-height: 30px; color: $t4">None</div></sc-if>
+<sc-for list="{{pfPlans}}" as="k" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 8px; height: 30px; white-space: nowrap"><span style="flex: 0 0 64px; font-size: 12px; color: $t4">{{k.maker}}</span><span class="cut" style="flex: 1; color: $t2">{{k.name}}</span><span style="display: inline-flex; gap: 3px"><sc-for list="{{k.models}}" as="m" hint-placeholder-count="2"><span style="display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{m.name}}" size="20" hint-size="20px,20px"></dc-import></span></sc-for></span></div></sc-for>
+</sc-if>
+<sc-if value="{{pfShowTasks}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{pfNoWork}}" hint-placeholder-val="{{false}}"><div style="height: 30px; line-height: 30px; color: $t4">None</div></sc-if>
+<sc-for list="{{pfWork}}" as="k" hint-placeholder-count="2"><a class="opt" href="{{k.href}}" style="margin: 0 -8px; width: auto; padding: 5px 8px"><span class="cut" style="flex: 1">{{k.title}}</span><sc-if value="{{k.isAsk}}" hint-placeholder-val="{{false}}"><span class="badge ask">{{k.badge}}</span></sc-if><sc-if value="{{k.isWord}}" hint-placeholder-val="{{true}}"><span style="flex: none; font-size: 12px; color: $t4">{{k.state}}</span></sc-if></a></sc-for>
+</sc-if>
+<sc-if value="{{pfCanWrite}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 6px; margin-top: 12px"><a class="b line" href="{{pfMsgHref}}" onClick="{{pfWrite}}">Message</a><sc-if value="{{pfCanAdd}}" hint-placeholder-val="{{false}}"><button class="b" onClick="{{pfAdd}}" style="padding: 0 10px 0 8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M19 8v6M16 11h6"></path></svg>Add person</button></sc-if><a class="b" href="{{pfCallHref}}" onClick="{{pfCall}}" style="padding: 0 10px 0 8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"></path></svg>Call</a></div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{anyOpen}}" hint-placeholder-val="{{false}}"><button aria-label="Close" onClick="{{closeAll}}" style="position: absolute; inset: 0; z-index: 5; cursor: default"></button></sc-if>
+
+<sc-if value="{{dragOn}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="position: absolute; left: {{ghostLeft}}; top: {{ghostTop}}; z-index: 50; pointer-events: none; display: flex; align-items: center; gap: 12px; width: 440px; height: 42px; box-sizing: border-box; padding: 0 14px; border: 1px solid $strong; border-radius: 8px; background: $raised; box-shadow: 0 16px 40px rgba(0,0,0,.6); white-space: nowrap; transform: rotate(-1deg)">
+<span class="cut" style="flex: 1; font-weight: 500; color: $t1">{{ghostTitle}}</span><span class="chip">{{ghostTag}}</span>
+<span style="display: inline-flex; gap: 4px"><sc-for list="{{ghostAgents}}" as="a" hint-placeholder-count="1"><span style="display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{a.model}}" size="20" tip="false" hint-size="20px,20px"></dc-import></span></sc-for></span>
+<span style="display: inline-flex; align-items: center; gap: 3px"><sc-for list="{{ghostPeople}}" as="p" hint-placeholder-count="1"><span style="width: 20px; height: 20px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; font-size: 8px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}</span></sc-for></span>
+<sc-if value="{{dragHand}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="$t1" stroke="$ground" stroke-width="1.4" stroke-linejoin="round" style="position: absolute; left: 96px; top: 24px; transform: rotate(1deg)"><path d="M7.5 11.5V9a1.600 1.600 0 013.200 0V8.300a1.600 1.600 0 013.200 0V9a1.600 1.600 0 013.200 0v1.200a1.600 1.600 0 013.200 0V15a6.5 6.5 0 01-6.5 6.5h-1.600a6.5 6.5 0 01-5.600-3.200L4.300 14.600a1.600 1.600 0 012.700-1.700z"></path></svg></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{delOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding-top: 250px">
+<button class="shade" aria-label="Close without deleting" onClick="{{closeDel}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="dlg" role="alertdialog" aria-modal="true" aria-label="{{delTitle}}" style="position: relative; width: 460px; box-sizing: border-box; padding: 18px 18px 12px; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div class="cut" style="font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">{{delTitle}}</div>
+<div class="cut" style="margin-top: 6px; color: $t2">{{delText}}</div>
+<label style="display: block; margin-top: 16px"><span style="display: block; margin-bottom: 6px; font-size: 12px; color: $t4">Type its name</span><input class="field" type="text" aria-label="{{delFieldLabel}}" placeholder="{{delWant}}" autocomplete="off" spellcheck="false" value="{{delName}}" onChange="{{typeDel}}" onKeyDown="{{delKey}}" style="display: block; width: 100%"></label>
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px"><button class="b" onClick="{{closeDel}}">Cancel</button><button class="b bad" aria-disabled="{{delOff}}" onClick="{{doDel}}" style="padding: 0 12px; background: $rtint; color: #f27f7f; opacity: {{delOp}}; cursor: {{delCur}}">Delete task</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{newOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding-top: 130px">
+<button class="shade" aria-label="Close the dialog" onClick="{{shadeNew}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="{{dlgCls}}" role="dialog" aria-modal="true" aria-label="New task" style="position: relative; width: 600px; box-sizing: border-box; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px 0 16px; font-size: 12px; color: $t3"><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 5px; border: 1px solid {{gLine}}; background: {{gBgP}}; color: {{gFg}}; font-size: {{gMarkTiny}}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{gMark}}<sc-if value="{{gHasD}}" hint-placeholder-val="{{false}}"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="{{gD}}"></path></svg></sc-if></span>{{gName}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><span style="flex: 1; color: $t1">New task</span><button class="ic" aria-label="Close" onClick="{{closeNew}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="padding: 4px 16px 0">
+<input type="text" aria-label="Title" placeholder="Task title…" autocomplete="off" value="{{nTitle}}" onChange="{{typeTitle}}" style="display: block; width: 100%; box-sizing: border-box; background: none; border: 0; outline: none; padding: 4px 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: $t1">
+<textarea rows="3" aria-label="What it is about" placeholder="What is it about…" value="{{nAbout}}" onChange="{{typeAbout}}" style="display: block; width: 100%; box-sizing: border-box; background: none; border: 0; outline: none; resize: none; padding: 4px 0 10px; font-size: 14px; line-height: 1.55; color: $t2"></textarea>
+</div>
+<div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); row-gap: 10px; align-items: center; padding: 12px 16px 14px; border-top: 1px solid $frame">
+<span style="font-size: 12px; color: $t4">Also on it</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{nPeople}}" as="p" hint-placeholder-count="3"><button class="tog" aria-pressed="{{p.on}}" onClick="{{p.flip}}"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; font-size: 7px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}</span>{{p.name}}</button></sc-for>
+<sc-if value="{{nHasMore}}" hint-placeholder-val="{{true}}"><span style="position: relative; display: inline-flex"><button class="tog" aria-haspopup="dialog" aria-expanded="{{nPeopleOpenS}}" aria-label="Add people" onClick="{{toggleNPeople}}" style="padding: 0 9px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.27" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button>
+<sc-if value="{{nPeopleOpen}}" hint-placeholder-val="{{false}}"><button aria-label="Close the list of people" onClick="{{closePick}}" style="position: absolute; inset: -700px; z-index: 2; cursor: default"></button><div class="pop" role="dialog" aria-label="Add people" style="position: absolute; left: 0; top: calc(100% + 6px); z-index: 3; width: 240px; box-sizing: border-box; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top left; overflow: hidden; font-size: 13px">
+<label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-bottom: 1px solid $frame"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.77" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4"></path></svg><input type="text" aria-label="Search people" placeholder="Search people…" autocomplete="off" spellcheck="false" value="{{nq}}" onChange="{{typeNq}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0"></label>
+<div style="padding: 4px"><sc-for list="{{nFound}}" as="p" hint-placeholder-count="4"><button class="opt" aria-pressed="{{p.on}}" onClick="{{p.flip}}"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}</span><span class="cut" style="flex: 1">{{p.name}}</span><sc-if value="{{p.picked}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t1" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button></sc-for><sc-if value="{{nNone}}" hint-placeholder-val="{{false}}"><div style="padding: 8px; color: $t4">Nobody with that name.</div></sc-if></div>
+</div></sc-if></span></sc-if>
+</span>
+<span style="font-size: 12px; color: $t4">Agents</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{nAgents}}" as="a" hint-placeholder-count="1"><button class="tog" aria-pressed="true" aria-label="{{a.label}}" onClick="{{a.drop}}"><span style="display: block; width: 16px; height: 16px"><dc-import name="T3Face" who="{{a.model}}" size="16" tip="false" hint-size="16px,16px"></dc-import></span>{{a.model}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-for>
+<span style="position: relative; display: inline-flex"><button class="tog" aria-haspopup="dialog" aria-expanded="{{pickOpenS}}" aria-label="Add an agent" onClick="{{togglePick}}" style="padding: 0 9px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.27" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button>
+<sc-if value="{{pickOpen}}" hint-placeholder-val="{{false}}"><button aria-label="Close the list of models" onClick="{{closePick}}" style="position: absolute; inset: -700px; z-index: 2; cursor: default"></button><div class="pop" role="dialog" aria-label="Models this group allows" style="position: absolute; left: 0; top: calc(100% + 6px); z-index: 3; width: 280px; box-sizing: border-box; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top left; overflow: hidden; font-size: 13px">
+<div class="scroll" style="max-height: 344px; overflow-y: auto; padding: 4px 4px 6px">
+<sc-for list="{{nAllowed}}" as="g" hint-placeholder-count="3"><div style="display: flex; align-items: center; height: 26px; margin-top: 2px; padding: 0 8px; font-size: 12px; font-weight: 500; color: $t4">{{g.name}}</div>
+<sc-for list="{{g.rows}}" as="m" hint-placeholder-count="2"><button class="opt" aria-pressed="{{m.on}}" onClick="{{m.pick}}"><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{m.name}}" size="20" tip="false" hint-size="20px,20px"></dc-import></span><span class="cut" style="flex: 1; color: {{m.fg}}">{{m.name}}</span><sc-if value="{{m.picked}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t1" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button></sc-for></sc-for>
+<sc-if value="{{nNoAllowed}}" hint-placeholder-val="{{false}}"><div style="padding: 10px 8px; color: $t4">None of your models is allowed here.</div></sc-if>
+</div>
+<sc-if value="{{canAny}}" hint-placeholder-val="{{true}}"><div style="padding: 4px; border-top: 1px solid $frame"><button class="opt" aria-haspopup="dialog" onClick="{{openAny}}"><span style="flex: 1">Any model</span><span class="badge soft">{{myRole}}</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg></button></div></sc-if>
+</div></sc-if>
+<sc-if value="{{anyModelOpen}}" hint-placeholder-val="{{false}}"><button aria-label="Close the list of models" onClick="{{closePick}}" style="position: absolute; inset: -700px; z-index: 2; cursor: default"></button><div style="position: absolute; left: 0; top: calc(100% + 6px); z-index: 3"><dc-import name="T3Models" on-pick="{{addAgent}}" from="top left" tall="330px" hint-size="300px,330px"></dc-import></div></sc-if>
+</span>
+</span>
+<span style="font-size: 12px; color: $t4">Tag</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{nTags}}" as="t" hint-placeholder-count="6"><button class="tog" aria-pressed="{{t.on}}" onClick="{{t.set}}" style="padding: 0 10px">{{t.name}}</button></sc-for>
+<span style="position: relative; display: inline-flex"><button class="tog" aria-haspopup="dialog" aria-expanded="{{tagOpenS}}" aria-label="Add a tag" onClick="{{toggleTag}}" style="padding: 0 9px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.27" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button>
+<sc-if value="{{tagOpen}}" hint-placeholder-val="{{false}}"><button aria-label="Close the list of tags" onClick="{{closePick}}" style="position: absolute; inset: -700px; z-index: 2; cursor: default"></button><div class="pop" role="dialog" aria-label="Add a tag" style="position: absolute; left: 0; top: calc(100% + 6px); z-index: 3; width: 232px; box-sizing: border-box; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top left; overflow: hidden; font-size: 13px">
+<label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-bottom: 1px solid $frame"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.77" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4"></path></svg><input type="text" aria-label="Search or make a tag" placeholder="Search or make a tag…" autocomplete="off" spellcheck="false" value="{{tq}}" onChange="{{typeTq}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0"></label>
+<div style="padding: 4px"><sc-for list="{{tFound}}" as="t" hint-placeholder-count="6"><button class="opt" aria-pressed="{{t.on}}" onClick="{{t.set}}"><span class="chip">{{t.name}}</span><span style="flex: 1"></span><sc-if value="{{t.picked}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t1" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button></sc-for>
+<sc-if value="{{canMakeTag}}" hint-placeholder-val="{{false}}"><button class="opt" onClick="{{makeTag}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true" style="flex: none; margin: 0 4px"><path d="M12 5v14M5 12h14"></path></svg><span class="cut">Make “{{tqShown}}”</span></button></sc-if></div>
+</div></sc-if></span>
+</span>
+</div>
+<div style="position: relative; display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-top: 1px solid $frame"><span aria-hidden="true" style="position: relative; width: 20px; height: 20px; border-radius: 50%; background: {{meBg}}; color: $ground; font-size: 8px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{meMark}}<svg width="10" height="8" viewBox="0 0 12 9" fill="$t2" style="position: absolute; left: 5px; top: -7px"><path d="M1 8.5L.5 2l3 2.5L6 .5l2.5 4 3-2.5L11 8.5z"></path></svg></span><span style="flex: 1; font-size: 12px; color: $t3">{{nNote}}</span><sc-if value="{{warnOn}}" hint-placeholder-val="{{false}}"><span class="warn" role="alert" style="position: absolute; left: 0; right: 0; top: 50%; margin-top: -9px; line-height: 18px; text-align: center; pointer-events: none">Save your changes, or close with ×</span></sc-if><button class="b" onClick="{{closeNew}}">Cancel</button><button class="b main" onClick="{{make}}" style="padding: 0 12px">Create task</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{invOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding-top: 130px">
+<button class="shade" aria-label="Close without inviting" onClick="{{closeInv}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="dlg" role="dialog" aria-modal="true" aria-label="Invite" style="position: relative; width: 480px; box-sizing: border-box; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px 0 16px; font-size: 12px; color: $t3"><span aria-hidden="true" style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 5px; border: 1px solid {{gLine}}; background: {{gBgP}}; color: {{gFg}}; font-size: {{gMarkTiny}}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{gMark}}<sc-if value="{{gHasD}}" hint-placeholder-val="{{false}}"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="{{gD}}"></path></svg></sc-if></span>{{gName}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><span style="flex: 1; color: $t1">Invite</span><button class="ic" aria-label="Close" onClick="{{closeInv}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="padding: 4px 16px 12px">
+<input type="text" aria-label="{{invLabel}}" placeholder="{{invHint}}" autocomplete="off" spellcheck="false" value="{{invName}}" onChange="{{typeInv}}" style="display: block; width: 100%; box-sizing: border-box; background: none; border: 0; outline: none; padding: 4px 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: $t1">
+</div>
+<div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); row-gap: 10px; align-items: center; padding: 12px 16px 14px; border-top: 1px solid $frame">
+<span style="font-size: 12px; color: $t4">They are</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{invModes}}" as="t" hint-placeholder-count="2"><button class="tog" aria-pressed="{{t.on}}" onClick="{{t.set}}" style="padding: 0 10px">{{t.name}}</button></sc-for></span>
+<span style="font-size: 12px; color: $t4">Role</span>
+<span role="group" aria-label="Their role in the group" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{invRoles}}" as="r" hint-placeholder-count="4"><button class="tog" aria-pressed="{{r.on}}" data-tip="{{r.note}}" onClick="{{r.pick}}" style="padding: 0 10px">{{r.name}}</button></sc-for></span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-top: 1px solid $frame"><span style="flex: 1; font-size: 12px; color: $t3">{{invNote}}</span><button class="b" onClick="{{closeInv}}">Cancel</button><button class="b main" aria-disabled="{{invOff}}" onClick="{{sendInvite}}" style="padding: 0 12px; opacity: {{invOp}}">{{invWord}}</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{setupOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding-top: 72px">
+<button class="shade" aria-label="Close the dialog" onClick="{{shadeSetup}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="{{dlgCls}}" role="dialog" aria-modal="true" aria-label="Set up the group" style="position: relative; width: 600px; box-sizing: border-box; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px 0 16px; font-size: 12px; color: $t3"><span style="flex: 1; color: $t1">Set up</span><button class="ic" aria-label="Close" onClick="{{closeSetup}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="padding: 4px 16px 0">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="flex: none; width: 30px; height: 30px; box-sizing: border-box; border-radius: 9px; border: 1px solid {{suLine}}; background: {{suBg}}; color: {{suFg}}; font-size: {{suSize}}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{suMark}}<sc-if value="{{suHasD}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="{{suD}}"></path></svg></sc-if></span>
+<input type="text" aria-label="Name of the group" placeholder="Group name…" autocomplete="off" value="{{suName}}" onChange="{{typeName}}" style="flex: 1; min-width: 0; box-sizing: border-box; background: none; border: 0; outline: none; padding: 4px 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: $t1">
+</div>
+<input type="text" aria-label="What the group is for" placeholder="What is it for…" autocomplete="off" value="{{suAbout}}" onChange="{{typeGAbout}}" style="display: block; width: 100%; box-sizing: border-box; background: none; border: 0; outline: none; padding: 6px 0 12px; font-size: 14px; line-height: 1.55; color: $t2">
+<div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: start; margin-bottom: 16px"><span style="font-size: 12px; line-height: 30px; color: $t4">Picture</span><span><span style="display: flex; align-items: center; gap: 6px"><span role="radiogroup" aria-label="Ready-made signs" style="display: inline-flex; gap: 6px"><sc-for list="{{signs}}" as="g" hint-placeholder-count="8"><button class="sign" role="radio" aria-checked="{{g.on}}" aria-label="{{g.label}}" onClick="{{g.pick}}" style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 9px; border: 1px solid {{g.line}}; background: {{g.bg}}; color: {{g.fg}}; box-shadow: {{g.ring}}; font-size: {{g.size}}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{g.mark}}<sc-if value="{{g.hasD}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.d}}"></path></svg></sc-if></button></sc-for></span><span aria-hidden="true" style="width: 1px; height: 20px; margin: 0 8px; background: $frame"></span><button class="b line" aria-pressed="{{suPicS}}" onClick="{{suUpload}}" style="padding: 0 10px 0 8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"></path></svg>Upload a picture</button></span><span style="display: block; margin-top: 8px; font-size: 12px; color: $t4">PNG, JPG or WebP · up to 2 MB · shown as a square</span></span></div>
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 0 4px 0 10px; height: 32px; border-radius: 6px; background: $ground; border: 1px solid $hair; white-space: nowrap"><span style="font-size: 12px; color: $t4">Code to join</span><span class="mono" style="flex: 1; font-size: 13px; color: $t1">{{code}}</span><button class="b" onClick="{{copy}}" style="height: 24px; padding: 0 8px; font-size: 12px">{{copyWord}}</button></div>
+</div>
+<div style="padding: 10px 16px 6px; border-top: 1px solid $frame">
+<div style="height: 24px; font-size: 12px; color: $t4">Models that may work here</div>
+<sc-for list="{{allows}}" as="a" hint-placeholder-count="11">
+<div style="display: flex; align-items: center; gap: 12px; height: 34px; white-space: nowrap">
+<span style="flex: 0 0 84px; font-weight: 500; color: $t1; opacity: {{a.op}}">{{a.name}}</span>
+<span style="flex: 0 0 92px; display: inline-flex; gap: 4px; opacity: {{a.op}}"><sc-for list="{{a.models}}" as="m" hint-placeholder-count="2"><span style="display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{m.name}}" size="20" hint-size="20px,20px"></dc-import></span></sc-for></span>
+<span class="cut" style="flex: 1; font-size: 12px; color: $t4; opacity: {{a.op}}">{{a.list}}</span>
+<button role="switch" aria-checked="{{a.on}}" aria-label="{{a.label}}" onClick="{{a.flip}}" style="flex: none; width: 26px; height: 14px; border-radius: 7px; background: {{a.track}}; transition: background-color .12s ease"><span class="knob" aria-hidden="true" style="display: block; width: 10px; height: 10px; margin: 2px; border-radius: 50%; background: {{a.knob}}; transform: {{a.at}}"></span></button>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 16px; border-top: 1px solid $frame; white-space: nowrap"><span style="flex: 1; color: $t2">Skills may be made from this group’s tasks</span><button role="switch" aria-checked="{{skillsOn}}" aria-label="Skills may be made from this group’s tasks" onClick="{{flipSkills}}" style="flex: none; width: 26px; height: 14px; border-radius: 7px; background: {{skillsTrack}}; transition: background-color .12s ease"><span class="knob" aria-hidden="true" style="display: block; width: 10px; height: 10px; margin: 2px; border-radius: 50%; background: {{skillsKnob}}; transform: {{skillsAt}}"></span></button></div>
+<div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 16px; border-top: 1px solid $frame; white-space: nowrap"><span style="flex: 1; color: $t2">Skills may be used in this group’s tasks</span><button role="switch" aria-checked="{{useOn}}" aria-label="Skills may be used in this group’s tasks" onClick="{{flipUse}}" style="flex: none; width: 26px; height: 14px; border-radius: 7px; background: {{useTrack}}; transition: background-color .12s ease"><span class="knob" aria-hidden="true" style="display: block; width: 10px; height: 10px; margin: 2px; border-radius: 50%; background: {{useKnob}}; transform: {{useAt}}"></span></button></div>
+<div style="position: relative; display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-top: 1px solid $frame"><span style="flex: 1"></span><sc-if value="{{warnOn}}" hint-placeholder-val="{{false}}"><span class="warn" role="alert" style="position: absolute; left: 0; right: 0; top: 50%; margin-top: -9px; line-height: 18px; text-align: center; pointer-events: none">Save your changes, or close with ×</span></sc-if><button class="b main" onClick="{{saveSetup}}" style="padding: 0 12px">Save</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ngOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding-top: 130px">
+<button class="shade" aria-label="Close the dialog" onClick="{{shadeGroup}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="{{dlgCls}}" role="dialog" aria-modal="true" aria-label="New group" style="position: relative; width: 600px; box-sizing: border-box; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px 0 16px; font-size: 12px; color: $t3"><span style="flex: 1; color: $t1">New group</span><button class="ic" aria-label="Close" onClick="{{closeGroup}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="padding: 4px 16px 0">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="flex: none; width: 30px; height: 30px; box-sizing: border-box; border-radius: 9px; border: 1px solid {{ngLine}}; background: {{ngBg}}; color: {{ngFg}}; font-size: {{ngSize}}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ngMark}}<sc-if value="{{ngHasD}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="{{ngD}}"></path></svg></sc-if></span>
+<input type="text" aria-label="Name of the group" placeholder="Group name…" autocomplete="off" value="{{ngName}}" onChange="{{typeNgName}}" style="flex: 1; min-width: 0; box-sizing: border-box; background: none; border: 0; outline: none; padding: 4px 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; color: $t1">
+</div>
+<textarea rows="2" aria-label="What it is for" placeholder="What is it for…" value="{{ngAbout}}" onChange="{{typeNgAbout}}" style="display: block; width: 100%; box-sizing: border-box; background: none; border: 0; outline: none; resize: none; padding: 6px 0 10px; font-size: 14px; line-height: 1.55; color: $t2"></textarea>
+</div>
+<div style="display: grid; grid-template-columns: 76px minmax(0, 1fr); row-gap: 10px; align-items: center; padding: 12px 16px 14px; border-top: 1px solid $frame">
+<span style="align-self: start; font-size: 12px; line-height: 30px; color: $t4">Picture</span>
+<span><span style="display: flex; align-items: center; gap: 6px"><span role="radiogroup" aria-label="Ready-made signs" style="display: inline-flex; gap: 6px"><sc-for list="{{ngSigns}}" as="g" hint-placeholder-count="8"><button class="sign" role="radio" aria-checked="{{g.on}}" aria-label="{{g.label}}" onClick="{{g.pick}}" style="width: 30px; height: 30px; box-sizing: border-box; border-radius: 9px; border: 1px solid {{g.line}}; background: {{g.bg}}; color: {{g.fg}}; box-shadow: {{g.ring}}; font-size: {{g.size}}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{g.mark}}<sc-if value="{{g.hasD}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.d}}"></path></svg></sc-if></button></sc-for></span><span aria-hidden="true" style="width: 1px; height: 20px; margin: 0 8px; background: $frame"></span><button class="b line" aria-pressed="{{ngPicS}}" onClick="{{ngUpload}}" style="padding: 0 10px 0 8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"></path></svg>Upload a picture</button></span><span style="display: block; margin-top: 8px; font-size: 12px; color: $t4">PNG, JPG or WebP · up to 2 MB · shown as a square</span></span>
+<span style="font-size: 12px; color: $t4">People</span>
+<span role="group" aria-label="People to invite" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ngPeople}}" as="p" hint-placeholder-count="4"><button class="tog" aria-pressed="{{p.on}}" onClick="{{p.flip}}"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; font-size: 7px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}</span>{{p.name}}</button></sc-for>
+<sc-if value="{{ngHasMore}}" hint-placeholder-val="{{true}}"><span style="position: relative; display: inline-flex"><button class="tog num" aria-haspopup="dialog" aria-expanded="{{ngPeopleOpenS}}" aria-label="{{ngMoreLabel}}" onClick="{{toggleNgPeople}}" style="padding: 0 10px">{{ngMore}}</button>
+<sc-if value="{{ngPeopleOpen}}" hint-placeholder-val="{{false}}"><button aria-label="Close the list of people" onClick="{{toggleNgPeople}}" style="position: absolute; inset: -700px; z-index: 2; cursor: default"></button><div class="pop" role="dialog" aria-label="Add people" style="position: absolute; left: 0; top: calc(100% + 6px); z-index: 3; width: 240px; box-sizing: border-box; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top left; overflow: hidden; font-size: 13px">
+<label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-bottom: 1px solid $frame"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.77" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4"></path></svg><input type="text" aria-label="Search people" placeholder="Search people…" autocomplete="off" spellcheck="false" value="{{ngq}}" onChange="{{typeNgq}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0"></label>
+<div class="scroll" style="max-height: 340px; overflow-y: auto; padding: 4px"><sc-for list="{{ngFound}}" as="p" hint-placeholder-count="6"><button class="opt" aria-pressed="{{p.on}}" onClick="{{p.flip}}"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{p.bg}}; color: {{p.fg}}; font-size: 8.5px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{p.mark}}</span><span class="cut" style="flex: 1">{{p.name}}</span><sc-if value="{{p.picked}}" hint-placeholder-val="{{false}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$t1" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button></sc-for><sc-if value="{{ngNone}}" hint-placeholder-val="{{false}}"><div style="padding: 8px; color: $t4">Nobody with that name.</div></sc-if></div>
+</div></sc-if></span></sc-if>
+</span>
+<sc-if value="{{ngHasPeople}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: $t4">Their role</span><span role="group" aria-label="Their role in the group" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ngRoles}}" as="r" hint-placeholder-count="4"><button class="tog" aria-pressed="{{r.on}}" data-tip="{{r.note}}" onClick="{{r.pick}}" style="padding: 0 10px">{{r.name}}</button></sc-for></span></sc-if>
+</div>
+<div style="position: relative; display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-top: 1px solid $frame"><span aria-hidden="true" style="position: relative; width: 20px; height: 20px; border-radius: 50%; background: {{meBg}}; color: $ground; font-size: 8px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{meMark}}<svg width="10" height="8" viewBox="0 0 12 9" fill="$t2" style="position: absolute; left: 5px; top: -7px"><path d="M1 8.5L.5 2l3 2.5L6 .5l2.5 4 3-2.5L11 8.5z"></path></svg></span><span style="flex: 1; font-size: 12px; color: $t3">{{ngNote}}</span><sc-if value="{{warnOn}}" hint-placeholder-val="{{false}}"><span class="warn" role="alert" style="position: absolute; left: 0; right: 0; top: 50%; margin-top: -9px; line-height: 18px; text-align: center; pointer-events: none">Save your changes, or close with ×</span></sc-if><button class="b" onClick="{{closeGroup}}">Cancel</button><button class="b main" aria-disabled="{{ngOff}}" onClick="{{makeGroup}}" style="padding: 0 12px; opacity: {{ngOp}}">Create group</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{dropOn}}" hint-placeholder-val="{{false}}"><div class="drop"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>Drop the file here</div></sc-if>
+
+<sc-if value="{{hasFile}}" hint-placeholder-val="{{false}}"><dc-import name="T3Viewer" file="{{fileName}}" size="{{fileSize}}" from="{{fileFrom}}" look="{{fileLook}}" text="{{fileText}}" src="{{fileSrc}}" on-close="{{closeFile}}" hint-size="100%,100%"></dc-import></sc-if>
+</div>
+@logic
+componentDidMount() {
+this.timer = setInterval(() => this.setState({ tick: ((this.state || {}).tick || 0) + 1 }), 4000);
+}
+componentWillUnmount() {
+clearInterval(this.timer);
+}
+renderVals() {
+const pr = this.props || {};
+// A group, with his decisions kept (a task has a maker with a crown, the others beside; the chat is for people, an agent's
+// answer comes in when shared; who is online and which agents work at the right) and drawn the way Linear draws lists: a bar
+// with a sign and a count over each state, one line per task, the state as a word.
+// After his review of 28 November: the button at the top left only switches the group (pinned ones first, then All groups and
+// New group); Set up is a sign at the right. Tasks: Everyone, Shared with me, Mine; every line has a "…" menu (Info, Archive or
+// Bring back, Delete that asks first); a line can be dragged to Paused, Done or Archived, the three states a person decides.
+// Chat: several pinned messages behind one bar, a file opens in a viewer, Send shows once something is written.
+// Everyone has their own agents in a task: an agent belongs to the maker unless a third value names its owner.
+// Roles are Owner (made the group, fixed), Admin, Manager, Contributor, Viewer. Nobody uses another person's agent or
+// subscription. People and Agents each have a second version (v2) for him to compare: one table, and by model.
+// After his review of 29 November: the chat's right column has four parts that fold (Online, Agents at work with a number
+// that rolls, Waiting for you, Offline) and a folded Seen; the timer moves one agent across once. The pinned bar shows the
+// newest MESSAGE. People has a third version (v3): subscriptions, agents, mode and what waits, per person. Set up, New group
+// and New task save only with their button; a press beside them after a change shakes them. Agents v2 lists every agent that
+// is on a task. Files stand in one block per day. A group's picture: eight ready signs or an upload. A person's agents hang
+// under the person on a branch line (info of a task, the profile). Deleting a task needs its name typed. The chat's
+// box grows, takes files as chips and shows a drop overlay. An opened file uses the shared viewer.
+// A working agent's step depends on its task only (never on where a line stands in a list), so faces stay still on a press.
+const pre = { chat: { tab: 'chat' }, newtask: { dlg: true }, info: { info: true }, mine: { mine: true }, archived: { mine: true, arch: true }, people: { tab: 'people', roleOpen: 'jo' }, invite: { tab: 'people', inv: true }, agents: { tab: 'agents' }, files: { tab: 'files' }, setup: { setup: true }, newgroup: { ng: true, ngName: 'Client product C', ngAbout: 'The loyalty card of client C.', ngPeople: ['le', 'ti'] }, profile: { tab: 'chat', prof: 'le' },
+rowmenu: { menu: 'badge' }, delete: { del: 'badge' }, taskinfo: { tinfo: 'checkout' }, drag: { dragId: 'address', dragOver: 'done', dragX: 900, dragY: 622, dragHand: true }, pins: { tab: 'chat', pinsOpen: true }, file: { tab: 'chat', view: 'checkout-step-2.png' }, people2: { tab: 'people', v2: true, openP: ['le'] }, agents2: { tab: 'agents', v2: true }, profile2: { tab: 'chat', prof: 'le', as: 'Viewer' },
+chatseen: { tab: 'chat', seenOpen: true }, chatdrop: { tab: 'chat', drop: true }, people3: { tab: 'people', v3: true }, setupshake: { setup: true, sd: { about: 'The shop for client A: checkout, delivery, product pages, emails.' }, shake: 1 }, deletetyped: { del: 'badge', delName: 'Cart badge' } };
+const s = { tab: 'tasks', v2: false, v3: false, as: 'Owner', mine: false, whose: '', arch: false, moved: {}, dead: [], info: false, copied: false, dlg: false, pick: '', nq: '', tq: '', nTitle: '', nAbout: '', nPeople: [], nAgents: ['Fable 5.2'], nTag: 'Build', tags: [], made: [], liked: [], re: -1, pins: ['style', 1, 0], pinsOpen: false, lit: -1, litN: 0, said: [], draft: '', att: [], drop: false, emoji: false, writing: ['le'], view: '', tick: 0,
+shutParts: [], seenOpen: false, seen: [], sd: null, shake: 0,
+menu: '', tinfo: '', del: '', delName: '', dragId: '', dragOver: '', dragX: 0, dragY: 0, dragHand: false,
+prof: '', profFrom: 'side', pfTab: 'subs', roles: {}, roleOpen: '', gone: [], openP: [], inv: false, invMode: 'name', invName: '', invited: [['kai@example.com', 'email', '']],
+setup: false, name: 'Client product A', sign: 'a', about: 'The shop for client A: checkout, delivery, product pages.', skills: true, skillsUse: true, fresh: false,
+allow: { anthropic: true, openai: true, google: true, xai: false, deepseek: false, mistral: false, alibaba: false, meta: false, moonshot: false, zhipu: false, minimax: false },
+ng: false, ngName: '', ngSign: 'a', ngAbout: '', ngPeople: [], ngPick: false, ngq: '', ...(pre[pr.start] || {}), ...(this.state || {}) };
+const P = { er: ['Erich', 'Er', '$t1', '$ground'], le: ['Lena', 'LE', '#1f3d3a', '$t1'], ti: ['Tim', 'TI', '#3d321f', '$t1'], ma: ['Mara', 'MA', '#4a2330', '$t1'], jo: ['Jonas', 'JO', '#27314d', '$t1'],
+ni: ['Nina', 'NI', '#1f3d3a', '$t1'], pa: ['Paul', 'PA', '#3d321f', '$t1'], id: ['Ida', 'ID', '#4a2330', '$t1'], om: ['Omar', 'OM', '#27314d', '$t1'], sv: ['Sven', 'SV', '#1f3d3a', '$t1'], ya: ['Yara', 'YA', '#3d321f', '$t1'], be: ['Ben', 'BE', '#4a2330', '$t1'] };
+const ids = ['er', 'le', 'ti', 'ma', 'jo'];
+// the people he knows on Branchy, for a new group
+const known = ['le', 'ti', 'ma', 'jo', 'ni', 'pa', 'id', 'om', 'sv', 'ya', 'be'];
+const person = (id) => ({ name: P[id][0], mark: P[id][1], bg: P[id][2], fg: P[id][3] });
+const fresh = !!s.fresh;
+const inGroup = fresh ? ['er'] : ids.filter((id) => !s.gone.includes(id));
+const online = ['er', 'le', 'ti'];
+const inCall = ['ti'];
+const statusOf = (id) => (inCall.includes(id) ? 'In a call' : online.includes(id) ? 'Online' : 'Offline');
+const roleOf = (id) => (id === 'er' ? 'Owner' : s.roles[id] || { le: 'Admin', ti: 'Manager', jo: 'Viewer' }[id] || 'Contributor');
+const as = ['Owner', 'Contributor', 'Viewer'].includes(s.as) ? s.as : 'Owner';
+const v2 = !!s.v2;
+const v3 = !!s.v3;
+const shut = { info: false, copied: false, prof: '', roleOpen: '', emoji: false, menu: '', tinfo: '', pinsOpen: false };
+const stop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+// what an agent does: the word, and what its face does meanwhile
+const words = { think: 'Thinking…', plan: 'Planning…', read: 'Reading…', search: 'Searching…', fetch: 'Fetching…', edit: 'Editing…', write: 'Writing…', run: 'Running…', test: 'Testing…', build: 'Building…' };
+const faceOf = { think: 'think', plan: 'think', read: 'read', search: 'read', fetch: 'read', edit: 'write', write: 'write', run: 'run', test: 'run', build: 'run' };
+const noteOf = (verb, step) => (words[verb] ? words[verb].replace('…', '') + (step ? ' ' + step.split('  ')[0] : '') : verb === 'ask' ? 'Asks' : verb === 'rest' ? 'Paused' : '');
+const fmtTok = (k) => (!k ? '—' : k >= 1000 ? (k / 1000).toFixed(2) + 'M' : k + 'k');
+const fmtTime = (m) => (!m ? '—' : m >= 60 ? Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm' : m + 'm');
+// what each person has: maker, subscription, percent used, a note, its models
+const claude = ['Fable 5.2', 'Opus 5.5', 'Sonnet 5.5', 'Haiku 5.5'];
+const plansOf = {
+er: [['Anthropic', 'Claude Max', 82, 'resets 16:00', claude], ['OpenAI', 'ChatGPT Pro', 40, '', ['Sol 6.1', 'Terra 6.1']]],
+le: [['Anthropic', 'Claude Max', 35, '', claude], ['OpenAI', 'ChatGPT Pro', 100, 'back 14:00', ['Sol 6.1', 'Terra 6.1']]],
+ti: [['Google', 'Gemini', 12, '', ['Gemini 3.1 Pro', 'Gemini 3.5 Flash']]],
+ma: [['Anthropic', 'Claude Pro', 40, '', ['Sonnet 5.5', 'Haiku 5.5']]],
+jo: []
+};
+// id, title, tag, state, what it waits for or the steps, its agents (model, face, whose if not the maker's), who made it, who else, badge or time
+const base = [
+['checkout', 'Checkout screen redesign', 'Design', 'ask', 'Fable 5.2 asks to add Sol 6.1 for the delivery block', [['Fable 5.2', 'ask'], ['Opus 5.5', 'read'], ['Sonnet 5.5', 'write'], ['Haiku 5.5', 'read', 'le']], 'er', ['le', 'ma'], 'Asks'],
+['address', 'Address form', 'Build', 'ask', 'Opus 5.5 finished: 9 tests pass', [['Opus 5.5', '']], 'er', [], 'Replied'],
+['prices', 'Delivery prices', 'Data', 'work', [['read', 'delivery-prices.csv'], ['edit', 'checkout/delivery.ts  +18 −3'], ['test', 'npm test -- delivery'], ['think', '']], [['Opus 5.5', '']], 'le', ['er'], '2:10'],
+['photos', 'Product photos', 'Design', 'work', [['write', 'product-03.png'], ['plan', ''], ['write', 'product-04.png'], ['read', 'brief/photo-style.md']], [['Gemini 3.1 Pro', '']], 'ti', [], '18:05'],
+['emails', 'Order emails', 'Text', 'work', [['think', ''], ['write', 'emails/order-confirmed.md  +31 −0'], ['search', '“tone” in emails/'], ['write', 'emails/order-shipped.md  +28 −0']], [['Sonnet 5.5', '']], 'ma', ['le'], '6:32'],
+['search', 'Search page', 'Build', 'pause', 'Paused until 14:00: Lena’s ChatGPT Pro is used up', [['Sol 6.1', 'rest']], 'le', [], '14:00'],
+['returns', 'Returns policy page', 'Text', 'todo', '', [], 'er', [], ''],
+['stock', 'Stock import', 'Data', 'todo', '', [], 'ti', ['ma'], ''],
+['badge', 'Cart badge', 'Bug', 'done', '', [['Haiku 5.5', '']], 'er', [], 'Thu'],
+['footer', 'Footer links', 'Build', 'done', '', [['Sonnet 5.5', '']], 'le', ['er'], 'Wed'],
+['mock', 'First checkout mock-up', 'Design', 'arch', '', [['Sonnet 5.5', '']], 'er', [], '28 Oct'],
+['pixel', 'Tracking on the order page', 'Data', 'arch', '', [['Sol 6.1', '']], 'le', [], '24 Oct'],
+['font', 'Font sizes of the shop', 'Design', 'arch', '', [['Haiku 5.5', '']], 'er', [], '21 Oct']
+];
+// tokens in thousands per task and agent, minutes per task and person, files per task
+const tok = { 'checkout/Fable 5.2': 1210, 'checkout/Opus 5.5': 420, 'checkout/Sonnet 5.5': 210, 'checkout/Haiku 5.5': 210, 'address/Opus 5.5': 640, 'prices/Opus 5.5': 1420, 'photos/Gemini 3.1 Pro': 1510, 'emails/Sonnet 5.5': 720, 'search/Sol 6.1': 880, 'badge/Haiku 5.5': 48, 'footer/Sonnet 5.5': 310, 'mock/Sonnet 5.5': 260, 'pixel/Sol 6.1': 190, 'font/Haiku 5.5': 35 };
+const mins = { 'checkout/er': 372, 'checkout/le': 40, 'address/er': 95, 'prices/le': 130, 'photos/ti': 1085, 'emails/ma': 392, 'search/le': 210, 'badge/er': 12, 'footer/le': 64, 'mock/er': 70, 'pixel/le': 44, 'font/er': 9 };
+const fileCount = { checkout: 4, address: 2, prices: 3, photos: 6, emails: 2, search: 1, badge: 3, footer: 1, mock: 2, pixel: 1, font: 1 };
+// minutes of an agent where a person has several on one task, and what each agent did there
+const aMins = { 'checkout/Fable 5.2': 372, 'checkout/Opus 5.5': 228, 'checkout/Sonnet 5.5': 96, 'checkout/Haiku 5.5': 40 };
+const did = { 'checkout/Fable 5.2': 'Leads: planned the steps', 'checkout/Opus 5.5': 'Built step two', 'checkout/Sonnet 5.5': 'Wrote the summary line', 'checkout/Haiku 5.5': 'Checked it on phones', 'address/Opus 5.5': 'Built the form, 9 tests', 'prices/Opus 5.5': 'Put in the new prices', 'photos/Gemini 3.1 Pro': '3 of 6 photos', 'emails/Sonnet 5.5': 'Wrote two emails', 'search/Sol 6.1': 'Started the search box', 'badge/Haiku 5.5': 'Fixed the count', 'footer/Sonnet 5.5': 'Sorted the links', 'mock/Sonnet 5.5': 'Drew the first mock-up', 'pixel/Sol 6.1': 'Added the tracking', 'font/Haiku 5.5': 'Set the sizes' };
+const all = (fresh ? [] : base).concat(s.made);
+const orig = {};
+all.forEach((d) => { orig[d[0]] = d[3]; });
+// where a working task stands in its steps: it depends on the task alone, so the same task shows the same step and the
+// same face in every list, whatever is filtered or pressed
+const phase = {};
+all.filter((d) => Array.isArray(d[4])).forEach((d, i) => { phase[d[0]] = i; });
+const stepAt = (d) => Math.floor((s.tick + (phase[d[0]] || 0)) / 2);
+// a task that a person moved: to Paused, Done or Archived, or back
+const defs = all.filter((d) => !s.dead.includes(d[0])).map((d) => {
+const to = s.moved[d[0]];
+if (!to || to === d[3]) return d;
+const old = d[3] === 'done' || d[3] === 'arch';
+return [d[0], d[1], d[2], to, to === 'pause' ? 'Paused by you' : '', d[5].map((a) => [a[0], to === 'pause' ? 'rest' : '', a[2]]), d[6], d[7], to === 'pause' ? '' : old ? d[8] : 'now'];
+});
+const glyphs = {
+ask: { ring: '$red', dash: 'none', disc: 'none', d: 'M7 4.2v3.2M7 9.7v.1', fill: 'none', line: '$red' },
+work: { ring: '$green', dash: 'none', disc: 'none', d: 'M7 3.5a3.5 3.5 0 010 7z', fill: '$green', line: 'none' },
+pause: { ring: '$t4', dash: 'none', disc: 'none', d: 'M5.7 5v4M8.3 5v4', fill: 'none', line: '$t4' },
+todo: { ring: '$t4', dash: '1.4 2.3', disc: 'none', d: '', fill: 'none', line: 'none' },
+done: { ring: '$t3', dash: 'none', disc: '$t3', d: 'M4.6 7.2l1.7 1.7 3.1-3.6', fill: 'none', line: '$lift' }
+};
+const names = [['ask', 'Waiting for you'], ['work', 'Working'], ['pause', 'Paused'], ['todo', 'Not started'], ['done', 'Done'], ['arch', 'Archived']];
+const stateWord = { ask: 'waits for you', work: 'working', pause: 'paused', todo: 'not started', done: 'done', arch: 'archived' };
+const stateName = { ask: as === 'Owner' ? 'Waits for you' : 'Waits for Erich', work: 'Working', pause: 'Paused', todo: 'Not started', done: 'Done', arch: 'Archived' };
+const hrefOf = (d) => (d[0] === 'address' ? 'PopT3WorkReview.dc.html' : 'T3Work.dc.html');
+const ownerOf = (d, a) => a[2] || d[6];
+const agentsOf = (d, id) => d[5].filter((a) => ownerOf(d, a) === id);
+const planFor = (d, id) => { const mine = agentsOf(d, id); const p = mine.length ? (plansOf[id] || []).find((x) => x[4].includes(mine[0][0])) : null; return p ? p[1] : ''; };
+const tokOn = (d, id) => agentsOf(d, id).reduce((sum, a) => sum + (tok[d[0] + '/' + a[0]] || 0), 0);
+const moveTo = (id, to) => ({ moved: { ...s.moved, [id]: to === orig[id] ? '' : to } });
+const backOf = (id) => (orig[id] === 'arch' ? 'done' : orig[id]);
+const dragging = !!s.dragId;
+// one line of a task: the Tasks tab and the People tab draw the same line
+const rowOf = (d, i, at0) => {
+const st = d[3];
+const live = Array.isArray(d[4]);
+const at = live ? stepAt(d) : 0;
+const step = live ? d[4][at % d[4].length] : null;
+const was = live && s.tick > 0 && at > 0 ? d[4][(at - 1) % d[4].length] : null;
+const people = [d[6]].concat(d[7]);
+const old = st === 'done' || st === 'arch';
+const menuOpen = s.menu === d[0];
+const moreOn = menuOpen || s.tinfo === d[0];
+const n = fileCount[d[0]] || 0;
+// near the bottom of the list a pop-up opens upward
+const low = (h) => typeof at0 === 'number' && at0 + 43 + h > 770;
+// the info of a task: each person in front, their agents hanging under them on a branch line, tokens and time on every line
+const infoRows = people.reduce((list, id, k) => {
+const mine = agentsOf(d, id);
+return list.concat([{ isP: true, isA: false, ...person(id), made: k === 0, model: '', did: '', from: '0', trunk: '0', elbow: '0', lift: '0', tok: fmtTok(tokOn(d, id)), time: fmtTime(mins[d[0] + '/' + id] || 0) }],
+mine.map((a, j) => ({ isP: false, isA: true, name: '', mark: '', bg: 'transparent', fg: '$t1', made: false, model: a[0], did: did[d[0] + '/' + a[0]] || stateName[st],
+from: j === 0 ? '-5px' : '0', trunk: j === mine.length - 1 ? '0' : j === 0 ? 'calc(100% + 5px)' : '100%', elbow: j === 0 ? '19px' : '14px', lift: '0',
+tok: fmtTok(tok[d[0] + '/' + a[0]] || 0), time: fmtTime(aMins[d[0] + '/' + a[0]] || mins[d[0] + '/' + id] || 0) })));
+}, []);
+const infoH = 96 + infoRows.reduce((sum, q) => sum + (q.isP ? 35 : 28), 0);
+return { id: d[0], title: d[1], tag: d[2], op: old ? '.55' : '1', rowOp: s.dragId === d[0] ? '.3' : '1', href: hrefOf(d), label: d[1] + ', ' + stateWord[st],
+isLive: live, isStill: !live, word: live ? words[step[0]] : '', step: live ? step[1] : '', stepCls: at % 2 ? 'stepa' : 'stepb',
+prevWord: was ? words[was[0]] : '', prevStep: was ? was[1] : '', goneCls: at % 2 ? 'gonea' : 'goneb',
+what: live ? '' : d[4], whatFg: st === 'ask' ? '$t2' : '$t4',
+agents: d[5].map((a, k) => { const verb = live && k === 0 ? step[0] : a[1]; return { model: a[0], face: faceOf[verb] || verb, note: noteOf(verb, live && k === 0 ? step[1] : '') }; }),
+people: people.map((id, k) => ({ ...person(id), made: k === 0 })), peopleLabel: 'Made by ' + P[d[6]][0] + (d[7].length ? ', with ' + d[7].map((id) => P[id][0]).join(' and ') : ''),
+hasBadge: st === 'ask', badge: d[8], hasTime: st !== 'ask', time: d[8], plan: planFor(d, d[6]),
+hasAct: old, actWord: st === 'done' ? 'Archive' : st === 'arch' ? 'Bring back' : '', act: old ? () => this.setState({ ...shut, ...moveTo(d[0], st === 'done' ? 'arch' : backOf(d[0])) }) : () => {},
+menuOpen, menuS: moreOn ? 'true' : 'false', moreLabel: 'More for ' + d[1], moreFg: moreOn ? '$t1' : '$t4', moreBg: moreOn ? '$pick' : 'transparent',
+toggleMenu: () => this.setState({ ...shut, menu: menuOpen ? '' : d[0] }),
+openInfo: () => this.setState({ ...shut, tinfo: d[0] }),
+archWord: st === 'arch' ? 'Bring back' : 'Archive', arch: () => this.setState({ ...shut, ...moveTo(d[0], st === 'arch' ? backOf(d[0]) : 'arch') }),
+askDel: () => this.setState({ ...shut, del: d[0], delName: '' }),
+menuTop: low(112) ? 'auto' : '38px', menuBottom: low(112) ? '38px' : 'auto', menuFrom: low(112) ? 'bottom right' : 'top right',
+infoTop: low(infoH) ? 'auto' : '38px', infoBottom: low(infoH) ? '38px' : 'auto', infoFrom: low(infoH) ? 'bottom right' : 'top right',
+infoOpen: s.tinfo === d[0], infoLabel: 'About ' + d[1], infoState: names.find((x) => x[0] === st)[1], infoRows,
+delTitle: 'Delete “' + d[1] + '”?', delText: 'Its conversation, ' + (n ? 'its ' + (n === 1 ? 'file' : n + ' files') : 'its files') + ' and the work of its agents go with it.',
+down: (e) => { this.hold = { id: d[0], x: e ? e.clientX : 0, y: e ? e.clientY : 0 }; this.dragged = false; },
+click: (e) => { if (this.dragged && e && e.preventDefault) e.preventDefault(); } };
+};
+const whose = ['all', 'shared', 'mine'].includes(s.whose) ? s.whose : s.mine ? 'mine' : 'all';
+const shown = defs.filter((d) => whose === 'all' || (whose === 'mine' ? d[6] === 'er' : d[6] !== 'er' && d[7].includes('er')));
+const targets = ['pause', 'done', 'arch'];
+let rowAt = 0;
+const sections = names.map((n) => {
+const list = shown.filter((d) => d[3] === n[0]);
+const folds = n[0] === 'arch';
+const open = !folds || !!s.arch;
+const target = dragging && targets.includes(n[0]);
+const over = target && s.dragOver === n[0];
+if (list.length > 0 || target) rowAt += target ? 41 : 33;
+const rows = list.map((d, i) => { const r = rowOf(d, i, rowAt); if (open) rowAt += 43; return r; });
+return { name: n[1], count: String(list.length), any: list.length > 0 || target, plain: !folds, folds, open, openS: open ? 'true' : 'false', turn: s.arch ? 'rotate(90deg)' : 'rotate(0deg)',
+fold: () => this.setState({ arch: !s.arch }), ...(glyphs[n[0]] || glyphs.done),
+op: dragging && !target ? '.35' : '1', barH: target ? '40px' : '32px', foldH: target ? '41px' : '33px', barBg: over ? '$pick' : target ? '$raised' : '$lift', barRing: over ? 'inset 0 0 0 1px $strong' : 'none', barFg: target ? '$t1' : '$t2',
+over: () => { if (target && s.dragOver !== n[0]) this.setState({ dragOver: n[0] }); },
+out: () => { if (this.hold && s.dragOver === n[0]) this.setState({ dragOver: '' }); },
+rows };
+}).filter((g) => g.any);
+const held = defs.find((d) => d[0] === s.dragId);
+const delRow = defs.find((d) => d[0] === s.del);
+const delVals = delRow ? rowOf(delRow, 0) : null;
+const boardXY = (e) => { const r = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null; const k = r && r.width ? 1440 / r.width : 1; return r ? [(e.clientX - r.left) * k, (e.clientY - r.top) * k] : [640, 400]; };
+// the chat: who, time, text, a reply to, thumbs from others, a shared answer of an agent, files, the day
+const days = { thu: ['Thursday 26 November', 'Thu 26 Nov'], fri: ['Friday 27 November', 'Fri 27 Nov'], sat: ['Today', 'Today'] };
+const chat = (fresh ? [] : [
+['le', '17:40', 'Design review Monday 10:00. Bring the phone screenshots.', '', 0, null, [], 'fri'],
+['le', '09:02', 'Morning. The delivery prices from the client are in Files now.', '', 0, null, ['delivery-prices.csv'], 'sat'],
+['ti', '09:05', 'I’ll take the product photos today. Gemini is already on the first batch.', '', 2, null, ['photo-style.md'], 'sat'],
+['er', '09:08', '', '', 0, ['Fable 5.2', 'store · checkout', 'Step two now stacks below 720 px. The summary folds into one line that stays at the top, and a press opens it.'], ['checkout-step-2.png'], 'sat'],
+['er', '09:09', 'Step two works on a phone now. Lena, can you look at the summary line?', '', 0, null, [], 'sat'],
+['le', '09:11', 'Looks right. One thing: the total should stay visible when it is folded.', 'Erich: Step two works on a phone now. Lena, can you look at the summary line?', 1, null, [], 'sat']
+]).concat(s.said);
+const before = chat.length - s.said.length;
+// pinned messages that are further up than the chat shows
+const elder = { style: ['ti', 'thu', 'Photo style is final: white ground, soft shadow, no props.', '15:12'] };
+const textOf = (m) => m[2] || (m[5] ? m[5][2] : '');
+// pinned messages stand by the age of the MESSAGE, the newest first, whenever each was pinned; the bar shows the first
+const dayRank = { thu: 0, fri: 1, sat: 2 };
+const pinList = s.pins.map((k) => (typeof k === 'number' ? (chat[k] ? { k, n: k, who: chat[k][0], day: chat[k][7], time: chat[k][1], text: textOf(chat[k]) } : null) : elder[k] && !fresh ? { k, n: -1, who: elder[k][0], day: elder[k][1], time: elder[k][3], text: elder[k][2] } : null)).filter(Boolean)
+.sort((a, b) => (dayRank[b.day] - dayRank[a.day]) || (a.time < b.time ? 1 : a.time > b.time ? -1 : 0) || (b.n - a.n));
+// what a file is: its size, what the viewer shows of it (lines parted by " ~ ", cells by " | "), and whether a picture is tall
+const fileDefs = {
+'delivery-prices.csv': ['2 KB', 'zone | up to | price ~ city | 2 kg | 3.90 ~ city | 10 kg | 5.90 ~ country | 2 kg | 5.50 ~ country | 10 kg | 8.90 ~ abroad | 2 kg | 12.00 ~ abroad | 10 kg | 19.50', ''],
+'photo-style.md': ['1 KB', '# Photo style ~  ~ White ground, soft shadow from the top left. ~ One product per picture, no props. ~ Square, 2000 px. The product fills two thirds. ~  ~ Name the files product-01.png, product-02.png, …', ''],
+'checkout-step-2.png': ['184 KB', '', 'phone'],
+'stock-list.csv': ['6 KB', 'sku | name | stock ~ TS-0142 | T-shirt, white, M | 38 ~ TS-0143 | T-shirt, white, L | 12 ~ MG-0020 | Mug, enamel | 0 ~ BG-0007 | Tote bag, black | 54 ~ CP-0311 | Cap, navy | 7', ''],
+'checkout-flow.md': ['3 KB', '# Checkout in three steps ~  ~ 1. Cart: items, amounts, the total. ~ 2. Delivery: address, how it is sent, the price. ~ 3. Pay: the method, one last look, the button. ~  ~ The summary stays visible on every step.', ''],
+'summary-line.png': ['96 KB', '', 'phone'],
+'delivery-notes.md': ['1 KB', '# Delivery notes ~  ~ City: the next day. ~ Country: two days. ~ Abroad: five to eight days.', '']
+};
+// files he can add to a message here (a drawing has no file chooser): the "+" and a drop take the next one
+const spare = ['summary-line.png', 'delivery-notes.md'];
+const addOne = () => { const next = spare.find((name) => !s.att.includes(name)); return next ? s.att.concat(next) : s.att; };
+const openFile = (name) => () => this.setState({ ...shut, view: name });
+const openProf = (id, from) => () => this.setState({ ...shut, prof: s.prof === id ? '' : id, profFrom: from });
+const msgs = chat.map((m, i) => {
+const mine = s.liked.includes(i);
+const likes = m[4] + (mine ? 1 : 0);
+const pinned = s.pins.includes(i);
+const day = days[m[7]] || days.sat;
+return { ...person(m[0]), who: P[m[0]][0], time: m[1], text: m[2], hasText: !!m[2], hasRe: !!m[3], re: m[3],
+newDay: i === 0 || chat[i - 1][7] !== m[7], dayLong: day[0],
+cls: 'msg' + (i >= before ? ' msgin' : '') + (s.lit === i ? (s.litN % 2 ? ' lit' : ' litb') : ''),
+open: openProf(m[0], 'msg'), openLabel: 'About ' + P[m[0]][0],
+shared: !!m[5], model: m[5] ? m[5][0] : '', from: m[5] ? m[5][1] : '', answer: m[5] ? m[5][2] : '',
+hasFiles: (m[6] || []).length > 0, files: (m[6] || []).map((name) => ({ name, label: 'Open ' + name, open: openFile(name) })),
+hasLikes: likes > 0, likes: String(likes), mine: mine ? 'true' : 'false', likeCls: mine ? 'tog msgin' : 'tog', likeLabel: likes + ' thumbs' + (mine ? ', one is yours' : ''),
+like: () => this.setState({ liked: mine ? s.liked.filter((x) => x !== i) : s.liked.concat(i) }),
+reply: () => this.setState({ re: i }),
+isPinned: pinned, pinned: pinned ? 'true' : 'false', pinLabel: pinned ? 'Take the pin off' : 'Pin this message', pinTip: pinned ? 'Unpin' : 'Pin', pinFg: pinned ? '$t1' : '$t4', pinFill: pinned ? 'currentColor' : 'none',
+pin: () => this.setState({ pins: pinned ? s.pins.filter((x) => x !== i) : s.pins.concat(i) }) };
+});
+const reMsg = s.re >= 0 ? chat[s.re] : null;
+const writers = s.writing.filter((id) => id !== 'er' && inGroup.includes(id)).map((id) => P[id][0]);
+const typingText = writers.length > 3 ? 'Several people are writing' : writers.length > 1 ? writers.slice(0, -1).join(', ') + ' and ' + writers[writers.length - 1] + ' are writing' : (writers[0] || '') + ' is writing';
+// files: what was sent in the chat, the newest day first
+const sent = chat.reduce((list, m) => list.concat((m[6] || []).map((name) => [m[0], m[1], name, m[7], m[5]])), []).reverse().concat(fresh ? [] : [['ti', '16:20', 'stock-list.csv', 'fri', null], ['le', '11:05', 'checkout-flow.md', 'fri', null]]);
+// each day is one block: a line with the day, then a framed box that holds the files of that day
+const fileDays = sent.reduce((list, f) => {
+let g = list.find((x) => x.key === f[3]);
+if (!g) { g = { key: f[3], name: (days[f[3]] || days.sat)[0], files: [] }; list.push(g); }
+g.files.push({ ...person(f[0]), name: f[2], byAgent: !!f[4], model: f[4] ? f[4][0] : '', from: f[4] ? f[4][0] + ' in ' + f[4][1] : '', at: f[1], size: (fileDefs[f[2]] || ['', '', ''])[0],
+line: g.files.length ? '1px solid $hair' : '0', label: f[2] + ', from ' + P[f[0]][0] + ', ' + (days[f[3]] || days.sat)[1] + ' ' + f[1], open: openFile(f[2]) });
+return list;
+}, []);
+const vf = fileDefs[s.view] || ['', '', ''];
+const vSent = sent.find((f) => f[2] === s.view);
+// people: a bar per person, then the tasks their agents are on
+const worksOn = (id) => defs.filter((d) => ['ask', 'work', 'pause'].includes(d[3]) && agentsOf(d, id).length);
+const roleNotes = [['Owner', 'Made the group. Cannot be changed.'], ['Admin', 'Runs the group: people, tasks, set-up'], ['Manager', 'Makes tasks and puts people on them'], ['Contributor', 'Works here with their own agents'], ['Viewer', 'Only looks. A client.']];
+let y = 112;
+const persons = inGroup.map((id) => {
+const role = roleOf(id);
+const open = s.roleOpen === id;
+const on = online.includes(id);
+const work = worksOn(id).map((d, i) => ({ ...rowOf(d, i), plan: planFor(d, id) }));
+const top = y + 37;
+y += 33 + work.length * 43;
+return { ...person(id), id, top, op: on ? '1' : '.45', nameFg: on ? '$t1' : '$t3', sub: id === 'er' ? 'you' : inCall.includes(id) ? 'In a call' : on ? '' : 'Offline', hasSub: id === 'er' || inCall.includes(id) || !on, hasCount: work.length > 0, count: String(work.length),
+open: openProf(id, 'list'), openLabel: 'About ' + P[id][0],
+plans: plansOf[id].map((p) => ({ name: p[1] })), noPlans: plansOf[id].length === 0,
+role, canRole: id !== 'er', fixRole: id === 'er', roleOpen: open, roleOpenS: open ? 'true' : 'false', roleLabel: 'Role of ' + P[id][0],
+toggleRole: () => this.setState({ ...shut, roleOpen: open ? '' : id }),
+roles: roleNotes.map((r) => ({ name: r[0], note: r[1], can: r[0] !== 'Owner', fixed: r[0] === 'Owner', on: r[0] === role ? 'true' : 'false', picked: r[0] === role, pick: () => this.setState({ roles: { ...s.roles, [id]: r[0] }, roleOpen: '' }) })),
+out: () => { if (id !== 'er') this.setState({ gone: s.gone.includes(id) ? s.gone : s.gone.concat(id), roleOpen: '' }); },
+canWrite: id !== 'er', msgHref: 'T3Person.dc.html', write: () => {}, work };
+});
+const invited = s.invited.map((v, i) => ({ name: v[0], sub: v[1] === 'email' ? 'Invited to Branchy by email' : 'Invited to this group', mark: v[2] ? P[v[2]][1] : '', bg: v[2] ? P[v[2]][2] : 'transparent', ring: v[2] ? '0' : '1px dashed $strong', op: v[2] ? '.45' : '1',
+back: () => this.setState({ invited: s.invited.filter((x, j) => j !== i) }) }));
+const byMail = s.invMode === 'email';
+const canInvite = byMail ? /.+@.+\..+/.test(s.invName.trim()) : s.invName.trim().length > 2;
+// people, the second version: one table. An owner or admin sees all of it, a contributor names, roles and tasks, a viewer names and roles
+const tasksOn = (id) => defs.filter((d) => d[3] !== 'arch' && (d[6] === id || d[7].includes(id) || agentsOf(d, id).length));
+const totals = inGroup.map((id) => tasksOn(id).reduce((sum, d) => sum + tokOn(d, id), 0));
+const most = Math.max(1, ...totals);
+const msgCount = { er: 46, le: 58, ti: 23, ma: 17, jo: 4 };
+const people2 = persons.map((p, n) => {
+const list = tasksOn(p.id);
+const isOpen = as !== 'Viewer' && s.openP.includes(p.id);
+const m = list.reduce((sum, d) => sum + (mins[d[0] + '/' + p.id] || 0), 0);
+return { ...p, sub: p.id === 'er' ? 'you' : '', canRole2: as === 'Owner' && p.canRole, fixRole2: !(as === 'Owner' && p.canRole), roleOpen: p.roleOpen && as === 'Owner',
+taskCount: String(list.length), tok: fmtTok(totals[n]), tokW: Math.round((totals[n] / most) * 100) + '%', tokTip: totals[n] ? fmtTok(totals[n]) + ' tokens this week' : 'No tokens this week', msgs: String(msgCount[p.id] || 0), time: fmtTime(m),
+isOpen, openS: isOpen ? 'true' : 'false', toggleLabel: 'Tasks of ' + p.name, turn: isOpen ? 'rotate(90deg)' : 'rotate(0deg)', turnOp: as === 'Viewer' ? '0' : '1',
+toggle: () => { if (as !== 'Viewer') this.setState({ ...shut, openP: isOpen ? s.openP.filter((x) => x !== p.id) : s.openP.concat(p.id) }); },
+noTasks2: isOpen && list.length === 0,
+tasks2: list.map((d) => ({ href: hrefOf(d), title: d[1], state: stateName[d[3]], tok: fmtTok(tokOn(d, p.id)), time: fmtTime(mins[d[0] + '/' + p.id] || 0) })) };
+});
+// the agents a person has on open tasks here, each with what it does now: at work (its word, its step), waiting, or paused
+const agentsIn = (id) => worksOn(id).reduce((list, d) => {
+const live = Array.isArray(d[4]);
+const at = live ? stepAt(d) : 0;
+const step = live ? d[4][at % d[4].length] : null;
+return list.concat(agentsOf(d, id).map((a) => {
+const lead = d[5][0] === a;
+const verb = live && lead ? step[0] : a[1];
+const kind = words[verb] ? 'work' : verb === 'rest' || d[3] === 'pause' ? 'pause' : d[3] === 'work' ? 'work' : 'wait';
+return { model: a[0], task: d[1], kind, at, face: kind === 'work' ? (faceOf[verb] || '') : kind === 'pause' ? 'rest' : verb === 'ask' ? 'ask' : '',
+word: kind === 'work' ? (words[verb] || 'Working…') : kind === 'wait' ? d[8] : d[8] ? 'Paused until ' + d[8] : 'Paused', step: live && lead ? step[1] : '' };
+}));
+}, []);
+// people, the third version: what an owner must see of each person. Their subscriptions and how full each is, their agents
+// here as faces with a count, the mode their agents mostly run in, and what waits for that person. No tokens, time or messages
+const modeOf = { er: 'Manual', le: 'Auto', ti: 'Accept edits', ma: 'Plan' };
+const people3 = persons.map((p, n) => {
+const mine = agentsIn(p.id);
+const count = (kind) => mine.filter((a) => a.kind === kind).length;
+const tally = [[count('work'), ' at work', ' at work'], [count('wait'), ' waits', ' wait'], [count('pause'), ' paused', ' paused']].filter((c) => c[0] > 0).map((c) => c[0] + (c[0] === 1 ? c[1] : c[2])).join(' · ');
+const wants = mine.filter((a) => a.kind === 'wait').reduce((list, a) => { const w = list.find((x) => x.word === a.word); if (w) w.count += 1; else list.push({ word: a.word, count: 1 }); return list; }, []);
+return { ...p, top3: 188 + n * 57, sub: p.id === 'er' ? 'you' : '', canRole2: as === 'Owner' && p.canRole, fixRole2: !(as === 'Owner' && p.canRole), roleOpen: p.roleOpen && as === 'Owner',
+plans3: plansOf[p.id].map((k) => ({ name: k[1], use: k[2] + '%', w: Math.min(100, k[2]) + '%', bg: k[2] >= 100 ? '$red' : '$t3', fg: k[2] >= 100 ? '#f27f7f' : '$t3', note: k[3], tip: k[1] + ', ' + k[2] + ' percent used' })),
+agents3: mine.map((a) => ({ model: a.model, face: a.face, note: a.task })), hasAgents3: mine.length > 0, tally: tally || '—', tallyFg: tally ? '$t3' : '$t4',
+mode: mine.length || plansOf[p.id].length ? (modeOf[p.id] || 'Manual') : '—', modeFg: mine.length || plansOf[p.id].length ? '$t2' : '$t4',
+wants: wants.map((w) => ({ word: w.word, n: String(w.count), label: w.count + ' × ' + w.word })) };
+});
+// agents: who runs which model on which subscription, and on which tasks. It only informs.
+const rank = { work: 3, ask: 2, pause: 1 };
+const usage = (id) => {
+const mine = worksOn(id);
+return plansOf[id].map((p) => {
+const used = [];
+mine.forEach((d) => {
+const live = Array.isArray(d[4]);
+const step = live ? d[4][stepAt(d) % d[4].length] : null;
+const own = agentsOf(d, id);
+own.forEach((a) => {
+if (!p[4].includes(a[0])) return;
+const lead = d[5][0] === a;
+const verb = live && lead ? step[0] : a[1];
+const kind = words[verb] ? 'work' : verb === 'ask' ? 'ask' : verb === 'rest' ? 'pause' : d[3];
+let u = used.find((x) => x.model === a[0]);
+if (!u) { u = { model: a[0], tasks: [], kind: '', verb: '', mark: '', tok: 0 }; used.push(u); }
+u.tasks.push({ name: (lead && own.length > 1 ? 'Leads ' : '') + d[1], href: hrefOf(d) });
+u.tok += tok[d[0] + '/' + a[0]] || 0;
+if (!u.kind || rank[kind] > rank[u.kind]) { u.kind = kind; u.verb = verb; u.mark = d[8]; }
+});
+});
+return { p, used, free: p[4].filter((m) => !used.some((u) => u.model === m)) };
+});
+};
+const lineOf = (u) => ({ isUsed: true, isFree: false, model: u.model, face: u.kind === 'ask' ? 'ask' : u.kind === 'pause' ? 'rest' : faceOf[u.verb] || '', tasks: u.tasks,
+isAsk: u.kind === 'ask', badge: u.mark, isWord: u.kind !== 'ask', word: u.kind === 'work' ? (words[u.verb] || 'Working…') : u.mark ? 'Paused until ' + u.mark : 'Paused', wordFg: u.kind === 'work' ? '$t2' : '$t4', free: [], freeNames: '', tok: fmtTok(u.tok) });
+const useOf = (p, id) => { const full = p[2] >= 100 && id === 'er'; return { use: p[2] + '%', useW: Math.min(100, p[2]) + '%', useBg: full ? '$red' : '$t3', useFg: full ? '#f27f7f' : '$t3', note: p[3], useTip: p[1] + ', ' + p[2] + ' percent used' }; };
+const havers = inGroup.filter((id) => plansOf[id].length);
+const owners = havers.map((id) => {
+let inUse = 0;
+const rows = usage(id).reduce((list, pl) => {
+inUse += pl.used.length;
+const lines = pl.used.map(lineOf).concat(pl.free.length ? [{ isUsed: false, isFree: true, model: '', face: '', tasks: [], isAsk: false, badge: '', isWord: false, word: '', wordFg: '$t4', free: pl.free.map((name) => ({ name })), freeNames: pl.free.join(', '), tok: '' }] : []);
+return list.concat(lines.map((l, n) => ({ ...l, maker: n === 0 ? pl.p[0] : '', plan: n === 0 ? pl.p[1] : '', hasUse: n === 0, ...useOf(pl.p, id) })));
+}, []);
+const on = online.includes(id);
+return { ...person(id), op: on ? '1' : '.45', nameFg: on ? '$t2' : '$t3', count: inUse ? String(inUse) : '', rows };
+});
+// agents, the second version: the same by model. Each model once, then every agent of that model that is on a task, one
+// line per agent and task with its state as a word: also when it stands still (waits, paused, finished, not started).
+// A model nobody has on a task stands under Not used at the end
+const makerOfModel = {};
+ids.forEach((id) => plansOf[id].forEach((p) => p[4].forEach((m) => { makerOfModel[m] = p[0]; })));
+const dot = (id) => ({ ...person(id), op: online.includes(id) ? '1' : '.45' });
+const rank2 = { work: 4, ask: 3, pause: 2, todo: 1, done: 0 };
+const onTask = [];
+havers.forEach((id) => defs.filter((d) => d[3] !== 'arch').forEach((d) => {
+const live = Array.isArray(d[4]);
+const step = live ? d[4][stepAt(d) % d[4].length] : null;
+const own = agentsOf(d, id);
+own.forEach((a) => {
+const p = plansOf[id].find((x) => x[4].includes(a[0]));
+if (!p) return;
+const lead = d[5][0] === a;
+const verb = live && lead ? step[0] : a[1];
+const kind = words[verb] ? 'work' : d[3] === 'done' ? 'done' : d[3] === 'todo' ? 'todo' : verb === 'rest' || d[3] === 'pause' ? 'pause' : d[3] === 'work' ? 'work' : 'ask';
+const mineToAnswer = kind === 'ask' && id === 'er';
+onTask.push({ id, model: a[0], kind, face: kind === 'work' ? (faceOf[verb] || '') : kind === 'ask' ? (verb === 'ask' ? 'ask' : '') : 'rest',
+row: { ...dot(id), nameFg: online.includes(id) ? '$t2' : '$t3', plan: p[1], ...useOf(p, id), task: (lead && own.length > 1 ? 'Leads ' : '') + d[1], href: hrefOf(d),
+isAsk: mineToAnswer, badge: d[8], isDone: kind === 'done', isWord: kind !== 'done' && !mineToAnswer,
+word: kind === 'work' ? (words[verb] || 'Working…') : kind === 'ask' ? 'Waits for ' + P[id][0] : kind === 'todo' ? 'Not started' : d[8] && d[3] === 'pause' && orig[d[0]] === 'pause' ? 'Paused until ' + d[8] : 'Paused',
+wordFg: kind === 'work' ? '$t2' : '$t4', tok: fmtTok(tok[d[0] + '/' + a[0]] || 0) } });
+});
+}));
+const byModel = claude.concat(['Sol 6.1', 'Terra 6.1', 'Gemini 3.1 Pro', 'Gemini 3.5 Flash']).map((model) => {
+const used = onTask.filter((x) => x.model === model);
+const has = havers.filter((id) => plansOf[id].some((p) => p[4].includes(model)));
+const top = used.reduce((best, x) => (!best || rank2[x.kind] > rank2[best.kind] ? x : best), null);
+// a person and their subscription are named on their first line under a model only
+const rows = used.map((x, n) => { const first = !used.slice(0, n).some((y) => y.id === x.id); return { ...x.row, first, plan: first ? x.row.plan : '' }; });
+return { model, maker: makerOfModel[model] || '', any: has.length > 0, isUsed: used.length > 0, face: top ? top.face : 'rest',
+who: has.map(dot), label: has.map((id) => P[id][0]).join(', ') + (has.length === 1 ? ' has it' : ' have it'), rows };
+}).filter((m) => m.any);
+const models2 = byModel.filter((m) => m.isUsed);
+const unused2 = byModel.filter((m) => !m.isUsed);
+// set-up: which makers may work here
+const allowDefs = [['anthropic', 'Anthropic', claude, ''], ['openai', 'OpenAI', ['Sol 6.1', 'Terra 6.1'], ''], ['google', 'Google', ['Gemini 3.1 Pro', 'Gemini 3.5 Flash'], ''], ['xai', 'xAI', ['Grok'], ''], ['deepseek', 'DeepSeek', ['DeepSeek V4'], ''], ['mistral', 'Mistral', ['Mistral'], ''], ['alibaba', 'Alibaba', ['Qwen 3 Coder'], ''], ['meta', 'Meta', ['Llama'], 'runs on a computer'], ['moonshot', 'Moonshot', [], 'Kimi'], ['zhipu', 'Zhipu', [], 'GLM'], ['minimax', 'MiniMax', [], 'MiniMax']];
+// Set up changes a copy; Done writes it to the group, × drops it. A press beside the dialog closes it only when nothing changed
+const su = { name: s.name, about: s.about, sign: s.sign, allow: s.allow, skills: s.skills, skillsUse: s.skillsUse, ...(s.sd || {}) };
+const suChanged = su.name !== s.name || su.about !== s.about || su.sign !== s.sign || su.skills !== s.skills || su.skillsUse !== s.skillsUse || JSON.stringify(su.allow) !== JSON.stringify(s.allow);
+const draftSu = (part) => ({ sd: { ...(s.sd || {}), ...part } });
+const allows = allowDefs.map((a) => { const on = !!su.allow[a[0]]; return { name: a[1], list: a[2].length ? a[2].join(', ') + (a[3] ? ', ' + a[3] : '') : a[3], models: a[2].map((name) => ({ name })), on: on ? 'true' : 'false', op: on ? '1' : '.5', label: a[1] + ' may work in this group',
+track: on ? '$t1' : '$strong', knob: on ? '$ground' : '$t2', at: on ? 'translateX(12px)' : 'translateX(0)', flip: () => this.setState(draftSu({ allow: { ...su.allow, [a[0]]: !on } })) }; });
+// the group itself, its sign, and a new one. A sign is one of eight ready ones (the letter in four looks, four line signs)
+// or a picture he uploads
+const autoMark = (name) => (name.trim().split(' ').pop()[0] || '?').toUpperCase();
+const twoMark = (name) => { const w = name.trim().split(' ').filter(Boolean); return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : name.trim().slice(0, 2) || '?').toUpperCase(); };
+const sized = (mark, one, two) => (mark.length > 1 ? two : one);
+const signIds = ['a', 'b', 'c', 'd', 'bag', 'code', 'pen', 'chart'];
+const signD = { bag: 'M6 8h12l-1 12H7zM9 8V6.5a3 3 0 016 0V8', code: 'M9 8l-4 4 4 4M15 8l4 4-4 4', pen: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', chart: 'M5 19v-7M12 19V5M19 19v-10', pic: 'M3 17l5.5-6 4 4.5 3-3L21 17M8 7.5v.1' };
+const signName = { a: 'The letter', b: 'The letter, light', c: 'Two letters', d: 'The letter, outlined', bag: 'A bag', code: 'Code', pen: 'A pen', chart: 'A chart' };
+const lookOf = (id, name, ground) => { const d = signD[id] || ''; return { mark: d ? '' : id === 'c' ? twoMark(name) : autoMark(name), d, hasD: !!d, bg: id === 'b' ? '$t1' : id === 'd' ? 'transparent' : id === 'pic' ? '$strong' : ground, fg: id === 'b' ? '$ground' : '$t1', line: id === 'b' ? '$t1' : id === 'd' || id === 'pic' ? '$strong' : '$frame' }; };
+const signList = (name, cur, set) => signIds.map((id) => { const l = lookOf(id, name, '$pick'); return { ...l, on: id === cur ? 'true' : 'false', label: signName[id], size: sized(l.mark, '13px', '11px'), ring: id === cur ? '0 0 0 2px $raised, 0 0 0 3.5px $t1' : 'none', pick: () => this.setState(set(id)) }; });
+const gLook = lookOf(s.sign, s.name, '$raised');
+const suLook = lookOf(su.sign, su.name, '$pick');
+const ngLook = lookOf(s.ngSign, s.ngName, '$pick');
+const gMark = gLook.mark;
+const letters = s.name.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const code = fresh ? (letters.slice(0, 4) + letters.slice(-1) || 'GROUP') + '-T4W8' : 'PRODA-7K2M';
+const canGroup = s.ngName.trim().length > 1;
+const resetNg = { ng: false, ngName: '', ngSign: 'a', ngAbout: '', ngPeople: [], ngPick: false, ngq: '', shake: 0 };
+const ngChanged = s.ngName.trim().length > 0 || s.ngAbout.trim().length > 0 || s.ngPeople.length > 0 || s.ngSign !== 'a';
+const resetNew = { dlg: false, pick: '', nq: '', tq: '', nTitle: '', nAbout: '', nPeople: [], nAgents: ['Fable 5.2'], nTag: 'Build', shake: 0 };
+const newChanged = s.nTitle.trim().length > 0 || s.nAbout.trim().length > 0 || s.nPeople.length > 0 || s.nTag !== 'Build' || s.nAgents.join('|') !== 'Fable 5.2';
+// a press beside a dialog that has changes: it shakes (the class flips so it runs again) and a red line shows in its foot
+const shook = { shake: s.shake + 1 };
+// his groups, for the button at the top left: id, name, sign, an agent asks, messages not read, pinned
+const groupDefs = (fresh ? [['new', s.name, '', false, 0, false]] : []).concat([['groupA', 'Client product A', 'A', true, 0, true], ['company', 'Company', 'C', false, 3, true], ['clientB', 'Client product B', 'B', false, 0, false], ['wavez', 'WaveZ', 'W', false, 0, false]]);
+const hereId = fresh ? 'new' : 'groupA';
+const groupRow = (g) => { const l = g[0] === hereId ? lookOf(s.sign, s.name, '$pick') : { mark: g[2], d: '', hasD: false, bg: '$pick', fg: '$t1', line: '$frame' };
+return { ...l, href: 'T3Group.dc.html', size: sized(l.mark, '10px', '8px'), name: g[0] === hereId ? s.name : g[1], asks: g[3], hasCount: g[4] > 0, count: String(g[4]), here: g[0] === hereId, cur: g[0] === hereId ? 'page' : 'false', tileFg: l.fg, fg: g[0] === hereId ? '$t1' : '$t2' }; };
+const groupParts = [['Pinned', groupDefs.filter((g) => g[5])], ['Other groups', groupDefs.filter((g) => !g[5])]].filter((k) => k[1].length).map((k) => ({ name: k[0], rows: k[1].map(groupRow) }));
+// the chat's right column, in four parts and a folded fifth. Agents at work: task, model, task name, the steps of its work.
+// One of them (his Opus on the checkout) stops some seconds after the board opens and goes to Waiting for you: once, at the
+// third step of the timer; nothing else changes place. Waiting for you holds only what concerns him. An answer he opened
+// (a press on a Replied line) goes to Seen
+const live4 = fresh ? [] : [['prices', 'Opus 5.5', 'Delivery prices', ['read', 'edit', 'test', 'think']], ['photos', 'Gemini 3.1 Pro', 'Product photos', ['write', 'plan', 'write', 'read']], ['emails', 'Sonnet 5.5', 'Order emails', ['think', 'write', 'search', 'write']], ['checkout', 'Opus 5.5', 'Checkout screen redesign', ['read', 'read', 'think', 'edit']]];
+const alive = (id) => defs.some((d) => d[0] === id && d[3] === orig[id]);
+const moverAt = 3;
+const left = s.tick >= 2;
+const leaving = s.tick === 2;
+const sideAgent = (model, task, face, href, word, cls, wrap, open, dim) => ({ model, task, face, href, hasWord: !!word, word, cls, wrap, open, op: dim ? '.6' : '1', label: model + ' on ' + task + (word ? ', ' + word : '') });
+const busyRows = live4.map((a, k) => ({ a, k })).filter((x) => alive(x.a[0]) && !(x.k === moverAt && s.tick > 2));
+const busy = busyRows.map((x) => { const out = x.k === moverAt && leaving; return sideAgent(x.a[1], x.a[2], faceOf[x.a[3][Math.floor((s.tick + x.k) / 2) % 4]], 'T3Work.dc.html', '', out ? 'row goaway' : 'row', out ? 'gshut' : '', () => {}, false); });
+const busyCount = busyRows.filter((x) => !(x.k === moverAt && left)).length;
+const waitDefs = (fresh ? [] : [['w1', 'checkout', 'Fable 5.2', 'Checkout screen redesign', 'Asks', 'ask'], ['w2', 'address', 'Opus 5.5', 'Address form', 'Replied', '']]).concat(left && live4.length > 0 && alive('checkout') ? [['w3', 'checkout', 'Opus 5.5', 'Checkout screen redesign', 'Approve', 'ask']] : []);
+const waitRows = waitDefs.filter((w) => alive(w[1]) && !s.seen.includes(w[0])).map((w) => sideAgent(w[2], w[3], w[5], w[1] === 'address' ? 'PopT3WorkReview.dc.html' : 'T3Work.dc.html', w[4], w[0] === 'w3' && leaving ? 'row msgin' : 'row', '',
+w[4] === 'Replied' ? () => this.setState({ seen: s.seen.includes(w[0]) ? s.seen : s.seen.concat(w[0]) }) : () => {}, false));
+const seenRows = waitDefs.filter((w) => s.seen.includes(w[0])).concat(fresh ? [] : [['s1', 'badge', 'Haiku 5.5', 'Cart badge'], ['s2', 'footer', 'Sonnet 5.5', 'Footer links']]).filter((w) => defs.some((d) => d[0] === w[1]))
+.map((w) => sideAgent(w[2], w[3], 'rest', w[1] === 'address' ? 'PopT3WorkReview.dc.html' : 'T3Work.dc.html', '', s.seen.includes(w[0]) ? 'row msgin' : 'row', '', () => {}, true));
+const sidePerson = (on) => (id) => ({ ...person(id), op: on ? '1' : '.45', nameFg: on ? '$t2' : '$t4', role: roleOf(id) === 'Contributor' ? '' : roleOf(id), open: openProf(id, 'side'), openLabel: 'About ' + P[id][0] });
+const partOf = (id, name, n, people, agents, big) => {
+const open = id === 'seen' ? !!s.seenOpen : !s.shutParts.includes(id);
+return { id, name, n, count: String(n), label: name + ', ' + n, plain: !big, big: !!big, h: big ? '32px' : '28px', digits: big ? String(Math.min(n, 9999)).split('').map((c) => ({ y: '-' + Number(c) * 1.5 + 'em' })) : [], plus: !!big && n > 9999,
+open, openS: open ? 'true' : 'false', turn: open ? 'rotate(90deg)' : 'rotate(0deg)', people, agents,
+fold: () => this.setState(id === 'seen' ? { seenOpen: !s.seenOpen } : { shutParts: open ? s.shutParts.concat(id) : s.shutParts.filter((x) => x !== id) }) };
+};
+const sideParts = [
+partOf('on', 'Online', inGroup.filter((id) => online.includes(id)).length, inGroup.filter((id) => online.includes(id)).map(sidePerson(true)), [], false),
+partOf('busy', 'Agents at work', busyCount, [], busy, true),
+partOf('wait', 'Waiting for you', waitRows.length, [], waitRows, false),
+partOf('off', 'Offline', inGroup.filter((id) => !online.includes(id)).length, inGroup.filter((id) => !online.includes(id)).map(sidePerson(false)), [], false),
+partOf('seen', 'Seen', seenRows.length, [], seenRows, false)
+].filter((g) => g.n > 0 || (g.id === 'busy' && busyRows.length > 0));
+const tabDefs = [['tasks', 'Tasks'], ['chat', 'Chat'], ['people', 'People'], ['agents', 'Agents'], ['files', 'Files']];
+// a new task: the people of the group, the models the group allows, the tags the people made
+const others = inGroup.filter((id) => id !== 'er');
+const nShown = others.filter((id, i) => i < 3 || s.nPeople.includes(id));
+const flipN = (id) => () => this.setState({ nPeople: s.nPeople.includes(id) ? s.nPeople.filter((x) => x !== id) : s.nPeople.concat(id) });
+const pickRow = (list, flip) => (id) => { const on = list.includes(id); return { ...person(id), on: on ? 'true' : 'false', picked: on, flip: flip(id) }; };
+const hit = (q) => (id) => !q.trim() || P[id][0].toLowerCase().includes(q.trim().toLowerCase());
+const myModels = [['Claude Max', 'anthropic', claude], ['ChatGPT Pro', 'openai', ['Sol 6.1', 'Terra 6.1']], ['Gemini', 'google', ['Gemini 3.1 Pro', 'Gemini 3.5 Flash']], ['xAI', 'xai', ['Grok']], ['DeepSeek', 'deepseek', ['DeepSeek V4']], ['This computer', 'alibaba', ['Qwen 3 Coder']], ['This computer', 'meta', ['Llama']]];
+const flipAgent = (m) => ({ nAgents: s.nAgents.includes(m) ? s.nAgents.filter((x) => x !== m) : s.nAgents.concat(m) });
+const nAllowed = myModels.filter((g) => s.allow[g[1]]).map((g) => ({ name: g[0], rows: g[2].map((name) => { const on = s.nAgents.includes(name); return { name, on: on ? 'true' : 'false', picked: on, fg: on ? '$t1' : '$t2', pick: () => this.setState(flipAgent(name)) }; }) }));
+const tags = ['Build', 'Design', 'Test', 'Text', 'Data', 'Bug'].concat(s.tags);
+const tq = s.tq.trim();
+const tagRow = (name) => ({ name, on: s.nTag === name ? 'true' : 'false', picked: s.nTag === name, set: () => this.setState({ nTag: name, pick: '', tq: '' }) });
+const canMakeTag = tq.length > 0 && !tags.some((t) => t.toLowerCase() === tq.toLowerCase());
+const ngShown = known.filter((id, i) => i < 4 || s.ngPeople.includes(id));
+const flipNg = (id) => () => this.setState({ ngPeople: s.ngPeople.includes(id) ? s.ngPeople.filter((x) => x !== id) : s.ngPeople.concat(id) });
+// who a press on a person shows
+const pk = P[s.prof] && inGroup.includes(s.prof) ? s.prof : '';
+const pf = pk ? person(pk) : { name: '', mark: '', bg: 'transparent', fg: '$t1' };
+const pfRow = persons.find((p) => p.id === pk);
+const inList = s.tab === 'people';
+const fromMsg = s.profFrom === 'msg' && !inList;
+const tagOf = { er: 'erich#B7K2Q', le: 'lena#K3P9X', ti: 'tim#T5H3W', ma: 'mara#M2R8V', jo: 'jonas#J6T1Z' };
+const pfSubs = as !== 'Viewer' && s.pfTab !== 'tasks';
+const pfList = pk ? tasksOn(pk).filter((d) => d[3] !== 'done') : [];
+const pfA = pk ? agentsIn(pk) : [];
+const pfRow3 = people3.find((p) => p.id === pk);
+const delOk = !!delRow && s.delName.trim() === delRow[1];
+const doDelete = () => this.setState({ del: '', delName: '', dead: s.del && !s.dead.includes(s.del) ? s.dead.concat(s.del) : s.dead });
+// the box he writes in: it is as high as its lines, up to six; Enter sends, Shift+Enter breaks the line
+const draftLines = s.draft.split('\n').reduce((sum, l) => sum + Math.max(1, Math.ceil(l.length / 100)), 0);
+const sayIt = () => { const text = s.draft.trim(); if (text || s.att.length) this.setState({ said: s.said.concat([['er', '09:12', text, reMsg ? P[reMsg[0]][0] + ': ' + (reMsg[2] || 'a shared answer') : '', 0, null, s.att, 'sat']]), draft: '', att: [], re: -1 }); };
+const dragsFile = (e) => { const types = e && e.dataTransfer && e.dataTransfer.types; return !types || Array.from(types).includes('Files'); };
+const open = defs.filter((d) => d[3] !== 'arch');
+return {
+rootCls: dragging ? 'held' : '',
+dragMove: (e) => { const h = this.hold; if (!h || !e) return; if (!s.dragId && Math.abs(e.clientX - h.x) + Math.abs(e.clientY - h.y) < 8) return; const at = boardXY(e); this.setState({ ...(s.dragId ? {} : shut), dragId: h.id, dragX: at[0], dragY: at[1], dragHand: false }); },
+dragUp: () => { const h = this.hold; this.hold = null; if (!s.dragId) return; this.dragged = !!h; const to = s.dragOver; this.setState({ dragId: '', dragOver: '', dragHand: false, ...(held && to && held[3] !== to ? moveTo(s.dragId, to) : {}) }); },
+dragOff: () => { if (!this.hold) return; this.hold = null; if (s.dragId) this.setState({ dragId: '', dragOver: '', dragHand: false }); },
+keep: stop,
+dragOn: dragging && !!held, ghostLeft: Math.round(Math.max(256, Math.min(980, s.dragX - 110))) + 'px', ghostTop: Math.round(Math.max(60, Math.min(846, s.dragY - 21))) + 'px', dragHand: !!s.dragHand,
+ghostTitle: held ? held[1] : '', ghostTag: held ? held[2] : '', ghostAgents: held ? held[5].map((a) => ({ model: a[0] })) : [], ghostPeople: held ? [held[6]].concat(held[7]).map(person) : [],
+railCur: fresh ? '' : 'groupA', meMark: 'Er', meBg: '$t1',
+noTasksWord: 'No task yet.', noModelsWord: 'No agent works here yet.', fileSrc: '',
+gName: s.name, gMark, gMarkSize: sized(gMark, '12px', '10px'), gMarkTiny: sized(gMark, '9px', '7px'), gHasD: gLook.hasD, gD: gLook.d, gBg: gLook.bg, gBgP: gLook.bg === '$raised' ? '$pick' : gLook.bg, gFg: gLook.fg, gLine: gLook.line, gSub: inGroup.length + (inGroup.length === 1 ? ' person' : ' people'),
+switchLabel: s.name + ', switch the group',
+typeName: (e) => this.setState(draftSu({ name: e.target.value })), typeGAbout: (e) => this.setState(draftSu({ about: e.target.value })),
+suName: su.name, suAbout: su.about, suMark: suLook.mark, suSize: sized(suLook.mark, '13px', '11px'), suHasD: suLook.hasD, suD: suLook.d, suBg: suLook.bg, suFg: suLook.fg, suLine: suLook.line,
+signs: signList(su.name, su.sign, (id) => draftSu({ sign: id })), suPicS: su.sign === 'pic' ? 'true' : 'false', suUpload: () => this.setState(draftSu({ sign: 'pic' })),
+crew: inGroup.map((id) => ({ ...person(id), op: online.includes(id) ? '1' : '.5' })), crewLabel: inGroup.map((id) => P[id][0]).join(', '),
+infoOpen: !!s.info, toggleInfo: () => this.setState({ ...shut, info: !s.info }), groupParts,
+copy: () => this.setState({ copied: true }), copyWord: s.copied ? 'Copied' : 'Copy', code,
+openSetup: () => this.setState({ ...shut, setup: true, sd: null, shake: 0 }), closeSetup: () => this.setState({ setup: false, copied: false, sd: null, shake: 0 }), setupOpen: !!s.setup,
+shadeSetup: () => this.setState(suChanged ? shook : { setup: false, copied: false, sd: null, shake: 0 }),
+saveSetup: () => this.setState({ setup: false, copied: false, sd: null, shake: 0, name: su.name.trim() || s.name, about: su.about, sign: su.sign, allow: su.allow, skills: su.skills, skillsUse: su.skillsUse }),
+dlgCls: s.shake > 0 ? (s.shake % 2 ? 'dlg shakea' : 'dlg shakeb') : 'dlg', warnOn: s.shake > 0,
+skillsOn: su.skills ? 'true' : 'false', skillsTrack: su.skills ? '$t1' : '$strong', skillsKnob: su.skills ? '$ground' : '$t2', skillsAt: su.skills ? 'translateX(12px)' : 'translateX(0)', flipSkills: () => this.setState(draftSu({ skills: !su.skills })),
+useOn: su.skillsUse ? 'true' : 'false', useTrack: su.skillsUse ? '$t1' : '$strong', useKnob: su.skillsUse ? '$ground' : '$t2', useAt: su.skillsUse ? 'translateX(12px)' : 'translateX(0)', flipUse: () => this.setState(draftSu({ skillsUse: !su.skillsUse })),
+openGroup: () => this.setState({ ...shut, ng: true, shake: 0 }), closeGroup: () => this.setState(resetNg), shadeGroup: () => this.setState(ngChanged ? shook : resetNg), ngOpen: !!s.ng,
+tabs: tabDefs.map((t) => ({ name: t[1], on: s.tab === t[0] ? 'true' : 'false', set: () => this.setState({ ...shut, tab: t[0] }), hasNum: t[0] === 'tasks', num: String(open.length), hasNew: t[0] === 'chat' && s.tab !== 'chat' && !fresh, fresh: '2' })),
+isTasks: s.tab === 'tasks', isChat: s.tab === 'chat', isPeople1: s.tab === 'people' && !v2 && !v3, isPeople2: s.tab === 'people' && v2 && !v3, isPeople3: s.tab === 'people' && v3, showSeenAs: s.tab === 'people' && (v2 || v3), isAgents1: s.tab === 'agents' && !v2, isAgents2: s.tab === 'agents' && v2, isFiles: s.tab === 'files',
+whose: [['all', 'Everyone'], ['shared', 'Shared with me'], ['mine', 'Mine']].map((w) => ({ name: w[1], on: whose === w[0] ? 'true' : 'false', set: () => this.setState({ ...shut, whose: w[0] }) })),
+sections, noTasks: sections.length === 0,
+delOpen: !!delVals, delTitle: delVals ? delVals.delTitle : '', delText: delVals ? delVals.delText : '', closeDel: () => this.setState({ del: '', delName: '' }),
+delWant: delRow ? delRow[1] : '', delName: s.delName, delFieldLabel: 'Type the name of the task to delete it', typeDel: (e) => this.setState({ delName: e.target.value }),
+delOff: delOk ? 'false' : 'true', delOp: delOk ? '1' : '.4', delCur: delOk ? 'pointer' : 'default',
+delKey: (e) => { if (e && e.key === 'Enter' && delOk) doDelete(); }, doDel: () => { if (delOk) doDelete(); },
+hasPin: pinList.length > 0, pinWho: pinList.length ? P[pinList[0].who][0] : '', pinText: pinList.length ? pinList[0].text : '', pinCount: pinList.length + ' pinned',
+pinsOpen: !!s.pinsOpen && pinList.length > 0, pinsOpenS: s.pinsOpen ? 'true' : 'false', pinsTurn: s.pinsOpen ? 'rotate(180deg)' : 'rotate(0deg)', pinsLabel: pinList.length + ' pinned messages',
+togglePins: () => this.setState({ ...shut, pinsOpen: !s.pinsOpen }),
+pinRows: pinList.map((q) => ({ ...person(q.who), who: P[q.who][0], day: (days[q.day] || days.sat)[1], time: q.time, text: q.text, goLabel: 'Go to the message of ' + P[q.who][0], offLabel: 'Take the pin off',
+go: () => this.setState({ ...shut, lit: typeof q.k === 'number' ? q.k : -1, litN: s.litN + 1 }),
+off: () => this.setState({ pins: s.pins.filter((x) => x !== q.k) }) })),
+msgs, noChat: msgs.length === 0, typing: s.said.length === 0 && !fresh && writers.length > 0, typingText,
+hasRe: !!reMsg, reWho: reMsg ? P[reMsg[0]][0] : '', reText: reMsg ? (reMsg[2] || 'a shared answer') : '', noRe: () => this.setState({ re: -1 }),
+sayLabel: 'Message to ' + s.name, sayHint: 'Message ' + s.name + '…', draft: s.draft, typeDraft: (e) => this.setState({ draft: e.target.value }),
+draftH: Math.min(6, draftLines) * 21 + 'px', draftFlow: draftLines > 6 ? 'auto' : 'hidden',
+sayKey: (e) => { if (e && e.key === 'Enter' && !e.shiftKey) { if (e.preventDefault) e.preventDefault(); sayIt(); } },
+hasAtt: s.att.length > 0, atts: s.att.map((name) => ({ name, label: 'Take ' + name + ' off the message', drop: () => this.setState({ att: s.att.filter((x) => x !== name) }) })),
+addFile: () => this.setState({ att: addOne() }),
+// a file dragged over the chat: the whole screen says so; letting go puts it into the box as a chip
+dropOn: !!s.drop && s.tab === 'chat',
+fileOver: (e) => { if (s.tab !== 'chat' || !dragsFile(e)) return; if (e && e.preventDefault) e.preventDefault(); if (!s.drop) this.setState({ drop: true }); },
+fileOut: (e) => { if (s.drop && !(e && e.relatedTarget)) this.setState({ drop: false }); },
+fileDrop: (e) => { if (s.tab !== 'chat' || !dragsFile(e)) return; if (e && e.preventDefault) e.preventDefault(); this.setState({ drop: false, att: addOne() }); },
+emojiOpen: !!s.emoji, toggleEmoji: () => this.setState({ ...shut, emoji: !s.emoji }),
+emojis: ['👍', '🎉', '😄', '🙏', '👀', '🔥', '✅', '❤️'].map((e) => ({ e, pick: () => this.setState({ draft: s.draft + e, emoji: false }) })),
+canSay: s.draft.trim().length > 0 || s.att.length > 0,
+say: sayIt,
+sideParts,
+persons, peopleCount: inGroup.length + (inGroup.length === 1 ? ' person' : ' people') + (invited.length ? ' · ' + invited.length + ' invited' : ''),
+invited, hasInvited: invited.length > 0, invitedCount: String(invited.length),
+canInviteHere: s.tab === 'people' && ((!v2 && !v3) || as === 'Owner'),
+people2, asOwner: as === 'Owner', seesTasks: as !== 'Viewer', hasInvited2: as === 'Owner' && invited.length > 0,
+people3, p3Cols: as === 'Owner' ? '218px 104px 286px minmax(0, 1fr) 118px 124px' : as === 'Contributor' ? '218px 104px minmax(0, 1fr)' : '218px 104px',
+p2Cols: as === 'Owner' ? '250px 120px minmax(0, 1fr) 48px 190px 76px 96px' : as === 'Contributor' ? '250px 120px 48px' : '250px 120px',
+seenAs: ['Owner', 'Contributor', 'Viewer'].map((name) => ({ name, on: as === name ? 'true' : 'false', set: () => this.setState({ ...shut, as: name }) })),
+openInv: () => this.setState({ ...shut, inv: true, invName: '', invMode: 'name' }), closeInv: () => this.setState({ inv: false, invName: '', invMode: 'name' }), invOpen: !!s.inv,
+invName: s.invName, typeInv: (e) => this.setState({ invName: e.target.value }),
+invLabel: byMail ? 'Their email' : 'Their Branchy name', invHint: byMail ? 'Their email…' : 'Branchy name, like nina#T7Q2M…',
+invModes: [['name', 'On Branchy'], ['email', 'Not on Branchy yet']].map((m) => ({ name: m[1], on: s.invMode === m[0] ? 'true' : 'false', set: () => this.setState({ invMode: m[0], invName: '' }) })),
+invRoles: ['Admin', 'Manager', 'Contributor', 'Viewer'].map((r) => ({ name: r, note: '', on: r === 'Contributor' ? 'true' : 'false', pick: () => {} })),
+invNote: byMail ? 'They get an email to make an account first.' : '', invWord: byMail ? 'Send email' : 'Invite', invOff: canInvite ? 'false' : 'true', invOp: canInvite ? '1' : '.45',
+sendInvite: () => { if (canInvite) this.setState({ invited: s.invited.concat([[s.invName.trim(), byMail ? 'email' : 'name', '']]), inv: false, invName: '', invMode: 'name' }); },
+owners,
+models2, noModels2: byModel.length === 0, unused2, hasUnused2: unused2.length > 0, unusedCount: String(unused2.length),
+fileDays, noFiles: fileDays.length === 0,
+hasFile: !!s.view, fileName: s.view, fileSize: vf[0], fileText: vf[1], fileLook: vf[2], fileFrom: vSent ? (vSent[4] ? vSent[4][0] + ' in ' + vSent[4][1] : P[vSent[0]][0]) : '', closeFile: () => this.setState({ view: '' }),
+allows,
+ngName: s.ngName, ngAbout: s.ngAbout, ngMark: ngLook.mark, ngSize: sized(ngLook.mark, '13px', '11px'), ngHasD: ngLook.hasD, ngD: ngLook.d, ngBg: ngLook.bg, ngFg: ngLook.fg, ngLine: ngLook.line, typeNgName: (e) => this.setState({ ngName: e.target.value }), typeNgAbout: (e) => this.setState({ ngAbout: e.target.value }),
+ngSigns: signList(s.ngName, s.ngSign, (id) => ({ ngSign: id })), ngPicS: s.ngSign === 'pic' ? 'true' : 'false', ngUpload: () => this.setState({ ngSign: 'pic' }),
+ngPeople: ngShown.map(pickRow(s.ngPeople, flipNg)), ngHasMore: known.length > ngShown.length, ngMore: '+' + (known.length - ngShown.length), ngMoreLabel: (known.length - ngShown.length) + ' more people',
+ngHasPeople: false, ngRoles: [],
+ngPeopleOpen: !!s.ngPick, ngPeopleOpenS: s.ngPick ? 'true' : 'false', toggleNgPeople: () => this.setState({ ngPick: !s.ngPick, ngq: '' }),
+ngq: s.ngq, typeNgq: (e) => this.setState({ ngq: e.target.value }), ngFound: known.filter(hit(s.ngq)).map(pickRow(s.ngPeople, flipNg)), ngNone: known.filter(hit(s.ngq)).length === 0,
+ngNote: s.shake > 0 ? '' : s.ngPeople.length ? 'Made by you · ' + s.ngPeople.length + (s.ngPeople.length === 1 ? ' person is invited' : ' people are invited') : 'Made by you', ngOff: canGroup ? 'false' : 'true', ngOp: canGroup ? '1' : '.45',
+makeGroup: () => { if (canGroup) this.setState({ ...resetNg, ...shut, fresh: true, name: s.ngName.trim(), sign: s.ngSign, about: s.ngAbout.trim(), tab: 'tasks', v2: false, v3: false, as: 'Owner', setup: true, sd: null, invited: s.ngPeople.map((id) => [P[id][0], 'name', id]), made: [], moved: {}, dead: [], mine: false, whose: '', arch: false, said: [], liked: [], pins: [], lit: -1, re: -1, draft: '', att: [], seen: [], gone: [], roles: {}, openP: [], nPeople: [], tags: [], del: '', delName: '', view: '' }); },
+profOpen: !!pk, pfHasBio: false, pfBio: '', pfLabel: 'About ' + pf.name, pfName: pf.name, pfMark: pf.mark, pfBg: pf.bg, pfFg: pf.fg, pfOp: !pk || online.includes(pk) ? '1' : '.45',
+pfTag: tagOf[pk] || '', pfRole: pk ? roleOf(pk) : '', pfStatus: pk ? statusOf(pk) : '', pfStatusFg: pk && online.includes(pk) ? '$t3' : '$t4',
+pfHasTabs: as !== 'Viewer', pfOnlyTasks: as === 'Viewer', pfShowSubs: pfSubs, pfShowTasks: !pfSubs,
+pfTabs: [['subs', 'Subscriptions'], ['tasks', 'Tasks']].map((t) => ({ name: t[1], on: (t[0] === 'subs') === pfSubs ? 'true' : 'false', set: () => this.setState({ pfTab: t[0] }) })),
+pfNoPlans: !!pk && plansOf[pk].length === 0, pfPlans: pk ? plansOf[pk].map((p) => ({ maker: p[0], name: p[1], models: p[4].map((name) => ({ name })) })) : [],
+pfHasAgents: pfA.length > 0, pfAgentsLabel: 'Agents of ' + pf.name + ' in this group',
+pfAgents: pfA.map((a, n) => { const mineAsk = a.kind === 'wait' && pk === 'er' && as === 'Owner'; return { model: a.model, face: a.face, note: a.task, trunk: n === pfA.length - 1 ? '0' : '100%', isLive: a.kind === 'work', stepCls: a.at % 2 ? 'stepa' : 'stepb', isAsk: mineAsk, isStill: a.kind !== 'work' && !mineAsk, word: a.kind === 'wait' && !mineAsk ? 'Waits for ' + pf.name : a.word, step: a.step }; }),
+pfNoWork: pfList.length === 0,
+pfWork: pfList.map((d) => { const ask = d[3] === 'ask' && as === 'Owner'; return { title: d[1], href: hrefOf(d), isAsk: ask, badge: d[8], isWord: !ask, state: stateName[d[3]] }; }),
+pfCanWrite: !!pk && pk !== 'er', pfMsgHref: 'T3Person.dc.html', pfWrite: () => {}, pfCallHref: 'PopT3PersonCall.dc.html', pfCall: () => {}, pfCanAdd: false, pfAdd: () => {},
+pfLeft: inList ? '261px' : fromMsg ? '300px' : 'auto', pfRight: inList || fromMsg ? 'auto' : '249px', pfTop: inList ? Math.min(v3 && pfRow3 ? pfRow3.top3 : pfRow ? pfRow.top : 150, 500) + 'px' : '155px', pfFrom: inList || fromMsg ? 'top left' : 'top right',
+anyOpen: !!s.info || !!pk || !!s.roleOpen || !!s.emoji || !!s.menu || !!s.tinfo || !!s.pinsOpen, closeAll: () => this.setState(shut),
+openNew: () => this.setState({ ...shut, dlg: true, shake: 0 }), closeNew: () => this.setState(resetNew), shadeNew: () => this.setState(newChanged ? shook : resetNew), newOpen: !!s.dlg, nNote: s.shake > 0 ? '' : 'Made by you',
+nTitle: s.nTitle, typeTitle: (e) => this.setState({ nTitle: e.target.value }), nAbout: s.nAbout, typeAbout: (e) => this.setState({ nAbout: e.target.value }),
+nPeople: nShown.map(pickRow(s.nPeople, flipN)), nHasMore: others.length > 3,
+nPeopleOpen: s.pick === 'people', nPeopleOpenS: s.pick === 'people' ? 'true' : 'false', toggleNPeople: () => this.setState({ pick: s.pick === 'people' ? '' : 'people', nq: '' }),
+nq: s.nq, typeNq: (e) => this.setState({ nq: e.target.value }), nFound: others.filter(hit(s.nq)).map(pickRow(s.nPeople, flipN)), nNone: others.filter(hit(s.nq)).length === 0,
+closePick: () => this.setState({ pick: '', nq: '', tq: '' }),
+nAgents: s.nAgents.map((model) => ({ model, label: 'Take ' + model + ' off the task', drop: () => this.setState({ nAgents: s.nAgents.filter((x) => x !== model) }) })),
+pickOpen: s.pick === 'agent', pickOpenS: s.pick === 'agent' || s.pick === 'any' ? 'true' : 'false', togglePick: () => this.setState({ pick: s.pick === 'agent' || s.pick === 'any' ? '' : 'agent' }),
+nAllowed, nNoAllowed: nAllowed.length === 0, canAny: roleOf('er') === 'Owner' || roleOf('er') === 'Admin', myRole: roleOf('er'),
+openAny: () => this.setState({ pick: 'any' }), anyModelOpen: s.pick === 'any', addAgent: (m) => this.setState({ nAgents: !m || s.nAgents.includes(m) ? s.nAgents : s.nAgents.concat(m), pick: '' }),
+nTags: tags.map(tagRow),
+tagOpen: s.pick === 'tag', tagOpenS: s.pick === 'tag' ? 'true' : 'false', toggleTag: () => this.setState({ pick: s.pick === 'tag' ? '' : 'tag', tq: '' }),
+tq: s.tq, tqShown: tq, typeTq: (e) => this.setState({ tq: e.target.value }), tFound: tags.filter((t) => !tq || t.toLowerCase().includes(tq.toLowerCase())).map(tagRow), canMakeTag,
+makeTag: () => { if (canMakeTag) this.setState({ tags: s.tags.concat(tq), nTag: tq, pick: '', tq: '' }); },
+make: () => this.setState({ ...resetNew, tab: 'tasks', made: s.made.concat([['n' + s.made.length, s.nTitle.trim() || 'Untitled task', s.nTag, 'todo', '', s.nAgents.map((m) => [m, 'rest']), 'er', s.nPeople, '']]) })
+};
+}

@@ -1,0 +1,1614 @@
+[
+ {
+  "screen": "Main",
+  "title": "The standard",
+  "press": false,
+  "check": "T3Check",
+  "checkW": 1440,
+  "checkH": 934,
+  "states": [
+   [
+    "T3From",
+    "",
+    "What came from where: Hermes, OpenBot, Linear, the animation skills, the interface rules",
+    false,
+    "",
+    ""
+   ],
+   [
+    "T3Motion",
+    "",
+    "Every movement, running by itself: faces, steps, messages, pop-ups, numbers, a shake, a call",
+    false,
+    "",
+    ""
+   ],
+   [
+    "T3Looks",
+    "",
+    "The six appearances: the same window in Ink, Graphite, Midnight, Moss, Paper and Sand",
+    false,
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "screen": "T3Home",
+  "title": "Home: a greeting, one box, what waits for you, your schedules",
+  "press": true,
+  "check": "T3CheckHome",
+  "checkW": 1440,
+  "checkH": 1066,
+  "states": [
+   [
+    "PopT3HomeModel",
+    "pick",
+    "The model: favourites, then every model under its subscription",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeFolded",
+    "folded",
+    "The left side folded: it opens while the pointer is over it, and folds when the pointer leaves",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeSched",
+    "sched",
+    "Add a schedule: one button each for the agent, the day and the time",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeEdit",
+    "edit",
+    "A press on a schedule: a pop-up with that one schedule",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeTimes",
+    "times",
+    "The time: one, or several",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeSubs",
+    "subs",
+    "Two subscriptions of the same kind: your own name tells them apart",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeQuiet",
+    "quiet",
+    "Nothing waits for you",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeNarrow",
+    "narrow",
+    "The left side made narrower by dragging its edge",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeSubsmore",
+    "subsmore",
+    "More subscriptions than fit: two rows, then \"View 4 more subscriptions\"",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeSubsall",
+    "subsall",
+    "The subscriptions opened: all of them, and \"Show fewer\"",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeLists",
+    "lists",
+    "Left side: the terminals and groups that are not pinned, opened; the small arrow folds them again",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeRowmenu",
+    "rowmenu",
+    "Left side: three points on a terminal: Unpin, Info, Delete",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeInfo",
+    "info",
+    "Info of a conversation: its name as a field, what it is, Delete at its foot",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeDel",
+    "del",
+    "Delete a conversation asks first",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeGmenu",
+    "gmenu",
+    "Left side: three points on a group: Unpin, Info, Leave, Delete",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeGdel",
+    "gdel",
+    "Delete a group: its name must be typed",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomePmenu",
+    "pmenu",
+    "Left side: three points on a person: Profile, Call, Add to a group, Remove",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomePdel",
+    "pdel",
+    "Removing a person from your list asks first",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeMe",
+    "me",
+    "A press on your name: picture, name, your tag, how others see you",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3HomeIncall",
+    "incall",
+    "In a call while you move through Branchy: it stands in Tim’s line, with mute and hang up",
+    true,
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "screen": "T3Terms",
+  "title": "Terminal: every agent of yours; the face and a word say what it does",
+  "press": true,
+  "check": "T3CheckTerm",
+  "checkW": 2160,
+  "checkH": 960,
+  "states": [
+   [
+    "PopT3TermsNew",
+    "new",
+    "New conversation: the list of models",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermsMenu",
+    "menu",
+    "Three points on a line: Unpin, Info, Delete",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermsInfo",
+    "info",
+    "Info, opened from the list",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermsDel",
+    "del",
+    "Delete, opened from the list",
+    true,
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "screen": "T3Term",
+  "title": "A conversation with one agent",
+  "press": true,
+  "check": "",
+  "checkW": 0,
+  "checkH": 0,
+  "states": [
+   [
+    "PopT3TermAsk",
+    "ask",
+    "It wants your go-ahead before a command",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermDone",
+    "done",
+    "Finished: each answer with the face of its model, its changes to open",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermModes",
+    "modes",
+    "The mode: how much it may do without asking",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermTyped",
+    "typed",
+    "Something written while it works: Stop, When it finishes, Send",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermRaw",
+    "raw",
+    "The same conversation as the plain terminal",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermSteps",
+    "steps",
+    "The steps of an answer, opened",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermDiff",
+    "diff",
+    "An edit opened: the lines it changed",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermChanges",
+    "changes",
+    "The line under an answer opened: the changed lines of each file",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermMention",
+    "mention",
+    "The @: your other conversations",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermConnect",
+    "connect",
+    "Connect asks once, and can stop asking for good",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermConnected",
+    "connected",
+    "Connected: it reads the other conversation; \"Reads 1\" lists it",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermSlash",
+    "slash",
+    "A slash lists Branchy's commands, then your skills",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermSlashmodel",
+    "slashmodel",
+    "\"/model \" written: every model under each of your subscriptions; a press writes it",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermSlashmodeltyped",
+    "slashmodeltyped",
+    "\"/model fab\" written: only the Fables, one per subscription",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermSlasheffort",
+    "slasheffort",
+    "\"/effort \" written: Low, Medium, High, Max",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermModel",
+    "model",
+    "The model and the effort, from the button beside the box",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermQueued",
+    "queued",
+    "A message queued for when it finishes",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermSentnow",
+    "sentnow",
+    "Sent while it works: it just goes on",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermIdle",
+    "idle",
+    "You stopped it: what it did is kept, Continue",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermStudio",
+    "studio",
+    "The studio of this conversation: what is in it, Open studio, three points",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermNostudio",
+    "nostudio",
+    "No studio yet: one button creates it",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermSwitch",
+    "switch",
+    "A press on the title: switch to another conversation",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermFile",
+    "file",
+    "A picture opened in the viewer",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermFilemenu",
+    "filemenu",
+    "The opened file with its menu: Open, Open with, Show in folder, Save as, Rename, Copy",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermFilesaved",
+    "filesaved",
+    "After Download: where the file went, Show in folder",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermDrop",
+    "drop",
+    "A file dragged over the conversation: Drop the file here",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3TermAttached",
+    "attached",
+    "A file added to the box as a chip",
+    true,
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "screen": "T3Group",
+  "title": "A group: its tasks, one line each",
+  "press": true,
+  "check": "T3CheckGroup",
+  "checkW": 2160,
+  "checkH": 1090,
+  "states": [
+   [
+    "PopT3GroupChat",
+    "chat",
+    "Chat: at the right who is online, the agents at work, what waits for you, who is offline",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupChatseen",
+    "chatseen",
+    "Chat: \"Seen\" unfolded, the agents whose answer you already opened",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupChatdrop",
+    "chatdrop",
+    "Chat: a file dragged over the screen",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupPins",
+    "pins",
+    "Pinned messages: the newest message first, a cross takes a pin off",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupFile",
+    "file",
+    "A file from the chat opened in the viewer",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupProfile",
+    "profile",
+    "A person opened from the chat: their agents hang under them, the working one moves",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupProfile2",
+    "profile2",
+    "The same person as a Viewer sees them: the agents, no subscriptions",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupNewTask",
+    "newtask",
+    "New task: title and text without boxes; Add for people, agents and a tag",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupInfo",
+    "info",
+    "The button at the top left only switches the group",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupArchived",
+    "archived",
+    "Tasks: yours, with the archived ones opened",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupRowmenu",
+    "rowmenu",
+    "The three points of a task: Info, Archive, Delete",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupTaskinfo",
+    "taskinfo",
+    "Info of a task: each person, their agents under them, tokens and time",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupDelete",
+    "delete",
+    "Delete a task: its name must be typed first",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupDeletetyped",
+    "deletetyped",
+    "Delete a task: the name typed, Delete is alive",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupDrag",
+    "drag",
+    "A task held over Done: only Paused, Done and Archived take it",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupPeople",
+    "people",
+    "People, first version: five roles, one short line each",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupInvite",
+    "invite",
+    "Invite: by Branchy name, or to Branchy by email",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupAgents",
+    "agents",
+    "Agents, first version: by person and subscription",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupFiles",
+    "files",
+    "Files sent in the chat: one block per day",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupSetup",
+    "setup",
+    "Set up: name, picture (eight signs or your own), what it is for, models, skills from tasks",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupSetupshake",
+    "setupshake",
+    "Set up after a press beside it: it shakes, Save your changes or close with ×",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupNewgroup",
+    "newgroup",
+    "New group: name, what it is for, picture, people",
+    true,
+    "",
+    ""
+   ],
+   [
+    "T3Groups",
+    "",
+    "Groups: every group of yours, one line each",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3GroupsMenu",
+    "menu",
+    "Groups: three points on a group: Pin, Info, Leave, Delete",
+    true,
+    "",
+    "T3Groups"
+   ],
+   [
+    "PopT3GroupsDelete",
+    "delete",
+    "Delete a group: its name must be typed",
+    true,
+    "",
+    "T3Groups"
+   ],
+   [
+    "PopT3GroupPeople2",
+    "people2",
+    "People, second version: one table with tokens, messages, time",
+    true,
+    "people",
+    ""
+   ],
+   [
+    "PopT3GroupPeople3",
+    "people3",
+    "People, third version: subscriptions, agents, mode and what waits, per person",
+    true,
+    "people",
+    ""
+   ],
+   [
+    "PopT3GroupAgents2",
+    "agents2",
+    "Agents, second version: by model, every agent that is on a task with its state",
+    true,
+    "agents",
+    ""
+   ]
+  ]
+ },
+ {
+  "screen": "T3Work",
+  "title": "A task of a group: your conversation, and everyone’s agents at the right",
+  "press": true,
+  "check": "T3CheckTask",
+  "checkW": 2160,
+  "checkH": 772,
+  "states": [
+   [
+    "PopT3WorkAgent",
+    "agent",
+    "Ask the lead about one agent: it goes into your next message, with a file",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkAccepted",
+    "accepted",
+    "The lead asked for a third agent and you accepted: it hangs on the lead’s line",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkReview",
+    "review",
+    "You read the lead; another agent of yours answered: its card says Replied",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkShare",
+    "share",
+    "Share under an answer: in the task’s chat or in the group’s chat",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkQuestion",
+    "question",
+    "A question through the lead: two buttons",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkQuestion2",
+    "question2",
+    "A question through the lead: a list to tick",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkQuestion3",
+    "question3",
+    "A question through the lead: your own text",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkLimit",
+    "limit",
+    "A subscription is used up: wait or switch; the card stays until you choose",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkHand",
+    "hand",
+    "Switch: one row per agent that ran on it, each with the model it goes on with",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkHanded",
+    "handed",
+    "After switching: both agents go on; the finished ones need nothing",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkWaited",
+    "waited",
+    "You chose to wait: paused until 16:00, Switch stays in reach",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkMixed",
+    "mixed",
+    "A lead with two agents, and one agent on its own, in the same task",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkMenu",
+    "menu",
+    "The three points of an agent: Open big, Resume, Take from the lead, Take off",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkTake",
+    "take",
+    "Taking an agent off the task asks first",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkEach",
+    "each",
+    "No lead: the line above the box shows every agent of yours that runs",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkEachmany",
+    "eachmany",
+    "Five of your agents run: three in the line, +2 opens the rest",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkSimple",
+    "simple",
+    "A task with one agent of yours, and Lena’s agent in her part",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkTheirs",
+    "theirs",
+    "Lena’s one conversation with her two agents: you can read, each part says which agent",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkDiff",
+    "diff",
+    "An edit opened to its changed lines, in the steps and in a card at the right",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkSetup",
+    "setup",
+    "Before the first message: only the agent you write to; model, mode and Lead at the box",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkLead",
+    "lead",
+    "Lead switched on: which models it may use, and whether it asks before adding one",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkSide",
+    "side",
+    "Side by side: every agent a column with its own small box",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkHeld",
+    "held",
+    "Side by side while a card is held: the others make room",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkSidemany",
+    "sidemany",
+    "Side by side with nine agents: columns keep their width, the row scrolls sideways",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkSidelead",
+    "sidelead",
+    "Side by side with a lead: the lead and its agents in one frame, others outside",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkTalk",
+    "talk",
+    "Chat: the people on the task, without the agents",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkFiles",
+    "files",
+    "Files of the task, by day",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkFile",
+    "file",
+    "A file opened in the viewer",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkStudio",
+    "studio",
+    "The studio of the task: what is in it, Open studio, three points",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkNostudio",
+    "nostudio",
+    "No studio yet: one button creates it",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3WorkDrop",
+    "drop",
+    "A file dragged over the task",
+    true,
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "screen": "T3Person",
+  "title": "A person: talk, call, files",
+  "press": true,
+  "check": "T3CheckPeople",
+  "checkW": 1440,
+  "checkH": 694,
+  "states": [
+   [
+    "PopT3PersonFiles",
+    "files",
+    "Files of the conversation, by day",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonFile",
+    "file",
+    "A picture opened in the viewer",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonVideo",
+    "video",
+    "A screen recording opened: the viewer plays it",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonMention",
+    "mention",
+    "An @ in the box: people, groups and tasks to mention",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonLines",
+    "lines",
+    "A message of three lines: the box grows",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonAttached",
+    "attached",
+    "A file added with the plus: a chip in the box",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonDrop",
+    "drop",
+    "A file dragged over the screen: Drop the file here",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonAdd",
+    "add",
+    "Add people: a circle, people only",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonCircle",
+    "circle",
+    "A circle with Lena and Tim: two pictures, each message says who wrote",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonTogroup",
+    "togroup",
+    "Add to a group: your work groups",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonToconfirm",
+    "toconfirm",
+    "After picking a group: Invite Lena to Client product B?",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonInvited",
+    "invited",
+    "After Invite: a card in the conversation, Invitation sent, Withdraw",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonInvite",
+    "invite",
+    "The other side: Tim invited you, his card with Join group",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonJoin",
+    "join",
+    "Join group pressed: what the group is, its people, its models, Not now or Join",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonCall",
+    "call",
+    "In a call with Tim while reading Lena: the call stands on the left side",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonCallbig",
+    "callbig",
+    "The call as the whole page: who speaks has a white ring; microphone, camera, headset, share",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonSharepick",
+    "sharepick",
+    "Share screen: pick a screen or a window, Share sound, then Share",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3PersonCallshare",
+    "callshare",
+    "The big call while you share your screen",
+    true,
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "screen": "T3Market",
+  "title": "Market: your models, one card per subscription or key; each card is one button",
+  "press": true,
+  "check": "T3CheckMarket",
+  "checkW": 1440,
+  "checkH": 504,
+  "states": [
+   [
+    "PopT3MarketModelcard",
+    "modelcard",
+    "A press on a card: your name for it, how full, resume, every model it offers with your own name",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketModelcard2",
+    "modelcard2",
+    "ChatGPT Pro opened: two models brought in, three more it offers",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketModeladd",
+    "modeladd",
+    "Add model: a subscription, a key, a router, or on this computer",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketModelsub",
+    "modelsub",
+    "Add a subscription: pick the maker, then sign in on the maker’s page",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketModelkey",
+    "modelkey",
+    "Add a key: the maker, the key, your name for it",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketModellocal",
+    "modellocal",
+    "On this computer: what Ollama and LM Studio have, a refresh sign, a field to download one",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketModelpull",
+    "modelpull",
+    "A model downloading: it stands in the list at 42%",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketModelconn",
+    "modelconn",
+    "A router: one key, models of many makers, to tick",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketKits",
+    "kits",
+    "Kits: teams of agents set up once, yours and from your groups",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketKitmenu",
+    "kitmenu",
+    "Three points on a kit: Open, Make a copy, Delete",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketNewkit",
+    "newkit",
+    "New kit: empty, from a task, or a copy of one of yours",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketKitfrom",
+    "kitfrom",
+    "New kit from a task: pick one of your tasks",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketKit",
+    "kit",
+    "The editor filled from a task: each agent with its first message as its prompt",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketKitprompt",
+    "kitprompt",
+    "One agent’s prompt opened: the box grows, a plus adds a file",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketKitdrop",
+    "kitdrop",
+    "A file dragged over the kit editor",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketKitnew",
+    "kitnew",
+    "A new kit, empty",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketSkills",
+    "skills",
+    "Skills: a press on one opens its text",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketMenu",
+    "menu",
+    "New skill: write it yourself, with a model, or from a task or a conversation",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketSkillwrite",
+    "skillwrite",
+    "Write a skill yourself: its name (letters and dashes) and one plain text",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketSkillmodel",
+    "skillmodel",
+    "A skill with a model: its name, what it should do, the model, Write it",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketSkillfrom",
+    "skillfrom",
+    "A skill from a task or a conversation: pick one for a model to read",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketSkillreading",
+    "skillreading",
+    "The model reads: a ring turns, nothing else can be pressed",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketSkilldraft",
+    "skilldraft",
+    "The draft a model wrote, the .md text, to change before you save it",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketConns",
+    "conns",
+    "Connections, with their accounts; Stripe accounts say Test or Live",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketConnedit",
+    "connedit",
+    "A connection you have, opened: its accounts, what each may read, Remove, Add account",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketConnadd",
+    "connadd",
+    "Add connection: search, and 24 connections, each with a plus",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketConnsign",
+    "connsign",
+    "GitHub: one button, Sign in on github.com",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketConngithub",
+    "conngithub",
+    "GitHub after the sign-in: which repositories it may read",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketConnstripe",
+    "connstripe",
+    "Stripe: a key with the test switch off makes a Live account",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketConnblender",
+    "connblender",
+    "Blender: install the add-on; a line waits until Blender answers",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketApps",
+    "apps",
+    "Applications: programs on this computer; a press opens one",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketAppedit",
+    "appedit",
+    "An application opened: name, what it is for, its file, who uses it now",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3MarketAppadd",
+    "appadd",
+    "Add application: found on this computer, or choose the program file",
+    true,
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "screen": "T3Board",
+  "title": "Studio: what a conversation made; drag, pan, zoom, notes, a pen",
+  "press": true,
+  "check": "T3CheckBoard",
+  "checkW": 1440,
+  "checkH": 654,
+  "states": [
+   [
+    "PopT3BoardSwitch",
+    "switch",
+    "A press on the title: your other studios, of conversations and of tasks",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3BoardTwo",
+    "two",
+    "Two things picked: both go into the message",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3BoardMarquee",
+    "marquee",
+    "Dragging on empty ground draws a box; what it touches is picked",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3BoardHand",
+    "hand",
+    "Hand: the studio dragged aside",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3BoardNote",
+    "note",
+    "Text: a new note, being written",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3BoardPen",
+    "pen",
+    "Pen: two parts circled, each with its name and a small cross to take it away",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3BoardPensent",
+    "pensent",
+    "Right after sending: the loops are gone, the message went with the two parts",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3BoardRightclick",
+    "rightclick",
+    "Right click on a Blender file: Open in Blender, Mention, Copy, Download, Remove",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3BoardOpened",
+    "opened",
+    "A picture of the studio opened in the viewer",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3BoardMaking",
+    "making",
+    "The agent makes a new file: a dashed grey placeholder, its pointer with a small plus",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3BoardEditing",
+    "editing",
+    "The agent changes a file: its own frame with its face, a pencil pointer",
+    true,
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "screen": "T3Settings",
+  "title": "Settings: General",
+  "press": true,
+  "check": "T3CheckSettings",
+  "checkW": 1440,
+  "checkH": 572,
+  "states": [
+   [
+    "PopT3SettingsFolds",
+    "folds",
+    "The left side set to fold by itself",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3SettingsAppearance",
+    "appearance",
+    "Appearance: six of them, the chosen one shown bigger",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3SettingsPaper",
+    "paper",
+    "Appearance: Paper, the light one, chosen",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3SettingsAgents",
+    "agents",
+    "Agents: one key opens a new conversation with this model and mode; how they work",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3SettingsAgentskey",
+    "agentskey",
+    "Agents: changing the key: it waits for the new keys",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3SettingsAgentsmodel",
+    "agentsmodel",
+    "Agents: the model a new conversation starts with",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3SettingsKeys",
+    "keys",
+    "Keys: every key of the program, each can be changed",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3SettingsNotifications",
+    "notifications",
+    "Notifications: a notice and a sound for each kind",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3SettingsCalls",
+    "calls",
+    "Calls: microphone, headset, camera, noise reduction",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3SettingsCallsmic",
+    "callsmic",
+    "Calls: choosing the microphone",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3SettingsAccount",
+    "account",
+    "Account: you, sign-in, where you are signed in, who may write to you",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3SettingsTwostep",
+    "twostep",
+    "Two-step sign-in: scan the code with an authenticator app, type its six digits",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3SettingsTwostepon",
+    "twostepon",
+    "Account with two-step sign-in switched on",
+    true,
+    "",
+    ""
+   ],
+   [
+    "PopT3SettingsAbout",
+    "about",
+    "About: where Branchy runs, the version, the log of actions",
+    true,
+    "",
+    ""
+   ]
+  ]
+ }
+]

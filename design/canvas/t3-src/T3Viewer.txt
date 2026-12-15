@@ -1,0 +1,167 @@
+@title A file opened: one viewer for every screen, with what can be done with the file
+@props file kind size from text menu saved look src where on-close
+@css
+.vw-prev{position:relative;flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;background:$ground;border-top:1px solid $hair;overflow:hidden}
+.vw-bar{height:8px;border-radius:4px;background:$frame}
+.vw-line{display:flex;gap:14px;min-height:22px;font-size:13px;line-height:22px;color:$t2;white-space:pre}
+.vw-cell{flex:1 1 0;min-width:0;padding:0 12px;height:30px;line-height:30px;border-bottom:1px solid $hair;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.vw-run{animation:vwrun 42s linear both}
+@keyframes vwrun{from{width:0}to{width:100%}}
+@body
+<div style="position: absolute; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; color: $t2; -webkit-font-smoothing: antialiased">
+<button class="shade" aria-label="Close the file" onClick="{{close}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="dlg" role="dialog" aria-label="{{label}}" style="position: relative; display: flex; flex-direction: column; width: {{w}}; height: 680px; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 30px 80px rgba(0,0,0,.6); overflow: hidden">
+
+<div style="flex: none; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 10px 0 16px">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="$t3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{sign}}"></path></svg>
+<sc-if value="{{showName}}" hint-placeholder-val="{{true}}"><span class="mono cut" style="font-size: 13px; font-weight: 500; color: $t1">{{name}}</span></sc-if>
+<sc-if value="{{renaming}}" hint-placeholder-val="{{false}}"><input class="field mono" aria-label="Name of the file" value="{{draft}}" onChange="{{typeName}}" onKeyDown="{{nameKey}}" autofocus style="width: 280px; height: 28px; font-size: 13px"><button class="b line" onClick="{{saveName}}">Rename</button><button class="b" onClick="{{dropName}}">Cancel</button></sc-if>
+<span class="num cut" style="flex: 1; font-size: 12px; color: $t4">{{meta}}</span>
+<sc-if value="{{isSaved}}" hint-placeholder-val="{{false}}"><span class="msgin" style="flex: none; display: flex; align-items: center; gap: 8px; font-size: 12px; color: $t3"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="$green" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span class="mono">{{savedTo}}</span></span><button class="b line" onClick="{{reveal}}">Show in folder</button></sc-if>
+<sc-if value="{{canSave}}" hint-placeholder-val="{{true}}"><button class="b line" onClick="{{save}}" style="padding: 0 10px 0 8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"></path></svg>Download</button></sc-if>
+<button class="ic" aria-haspopup="menu" aria-expanded="{{menuS}}" aria-label="More for this file" data-tip="More" onClick="{{flipMenu}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></button>
+<button class="ic" aria-label="Close" data-tip="Close" onClick="{{close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+
+<div class="vw-prev" onContextMenu="{{rightClick}}">
+
+<sc-if value="{{isImage}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{hasPic}}" hint-placeholder-val="{{false}}"><img src="{{src}}" alt="{{prevLabel}}" style="max-width: 100%; max-height: 100%; object-fit: contain"></sc-if>
+<sc-if value="{{isPhone}}" hint-placeholder-val="{{false}}"><div role="img" aria-label="{{prevLabel}}" style="width: 300px; height: 560px; box-sizing: border-box; padding: 18px 16px; border: 1px solid $strong; border-radius: 22px; background: $lift; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px; border-radius: 8px; background: $pick"><span class="vw-bar" style="flex: 1"></span><span class="vw-bar" style="width: 44px; background: $strong"></span></div>
+<span class="vw-bar" style="width: 110px; margin-top: 6px"></span>
+<div style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 12px; border: 1px solid $t3; border-radius: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid $t1"></span><span class="vw-bar" style="flex: 1"></span><span class="vw-bar" style="width: 34px; background: $strong"></span></div>
+<div style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 12px; border: 1px solid $frame; border-radius: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid $strong"></span><span class="vw-bar" style="flex: 1"></span><span class="vw-bar" style="width: 34px"></span></div>
+<div style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 12px; border: 1px solid $frame; border-radius: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid $strong"></span><span class="vw-bar" style="flex: 1"></span><span class="vw-bar" style="width: 34px"></span></div>
+<span class="vw-bar" style="width: 150px; margin-top: 8px"></span>
+<span class="vw-bar" style="width: 210px"></span>
+<span class="vw-bar" style="width: 180px"></span>
+<div style="flex: 1"></div>
+<div style="display: flex; justify-content: space-between"><span class="vw-bar" style="width: 60px"></span><span class="vw-bar" style="width: 70px; background: $strong"></span></div>
+<div style="height: 42px; border-radius: 8px; background: $t3"></div>
+</div></sc-if>
+<sc-if value="{{isWide}}" hint-placeholder-val="{{true}}"><div role="img" aria-label="{{prevLabel}}" style="width: 860px; height: 540px; box-sizing: border-box; border: 1px solid $strong; border-radius: 10px; background: $lift; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex: none; display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 18px; border-bottom: 1px solid $frame"><span class="vw-bar" style="width: 90px; background: $strong"></span><span style="flex: 1"></span><span class="vw-bar" style="width: 50px"></span><span class="vw-bar" style="width: 50px"></span><span class="vw-bar" style="width: 50px"></span></div>
+<div style="flex: 1; display: flex; gap: 28px; padding: 28px 36px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 14px"><span class="vw-bar" style="width: 180px; height: 12px; background: $strong"></span>
+<div style="height: 44px; border: 1px solid $frame; border-radius: 8px"></div><div style="display: flex; gap: 12px"><div style="flex: 1; height: 44px; border: 1px solid $frame; border-radius: 8px"></div><div style="flex: 1; height: 44px; border: 1px solid $frame; border-radius: 8px"></div></div>
+<span class="vw-bar" style="width: 120px; margin-top: 10px"></span>
+<div style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border: 1px solid $t3; border-radius: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid $t1"></span><span class="vw-bar" style="flex: 1"></span><span class="vw-bar" style="width: 40px; background: $strong"></span></div>
+<div style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border: 1px solid $frame; border-radius: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid $strong"></span><span class="vw-bar" style="flex: 1"></span><span class="vw-bar" style="width: 40px"></span></div>
+<div style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border: 1px solid $frame; border-radius: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; border: 1px solid $strong"></span><span class="vw-bar" style="flex: 1"></span><span class="vw-bar" style="width: 40px"></span></div></div>
+<div style="flex: none; width: 260px; display: flex; flex-direction: column; gap: 14px; padding: 20px; border: 1px solid $frame; border-radius: 10px; background: $raised"><span class="vw-bar" style="width: 100px; height: 12px; background: $strong"></span><span class="vw-bar"></span><span class="vw-bar" style="width: 170px"></span><span class="vw-bar" style="width: 190px"></span><div style="flex: 1"></div><div style="display: flex; justify-content: space-between"><span class="vw-bar" style="width: 60px"></span><span class="vw-bar" style="width: 70px; background: $strong"></span></div><div style="height: 42px; border-radius: 8px; background: $t3"></div></div>
+</div></div></sc-if>
+</sc-if>
+
+<sc-if value="{{hasPlay}}" hint-placeholder-val="{{false}}"><video src="{{src}}" controls onError="{{playFailed}}" onLoadedMetadata="{{playReady}}" style="max-width: 100%; max-height: 100%; outline: none"></video></sc-if>
+
+<sc-if value="{{isVideo}}" hint-placeholder-val="{{false}}"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="width: 760px; height: 428px; border-radius: 8px; background: $lift; border: 1px solid $frame; display: flex; align-items: center; justify-content: center; gap: 40px"><span style="width: 150px; height: 280px; border-radius: 18px; border: 1px solid $strong; background: $raised"></span><span style="width: 150px; height: 280px; border-radius: 18px; border: 1px solid $strong; background: $raised; opacity: .5"></span></div>
+<sc-if value="{{paused}}" hint-placeholder-val="{{true}}"><button aria-label="Play" onClick="{{play}}" style="position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(8,9,10,.72); border: 1px solid $strong; display: flex; align-items: center; justify-content: center; color: $t1"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button></sc-if>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 14px; background: rgba(8,9,10,.82); border-top: 1px solid $hair">
+<button class="ic" aria-label="{{playLabel}}" onClick="{{play}}" style="color: $t1"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{playD}}"></path></svg></button>
+<span class="mono" style="font-size: 12px; color: $t2">{{clock}}</span>
+<span aria-hidden="true" style="flex: 1; height: 4px; border-radius: 2px; background: $frame; overflow: hidden"><span class="{{runCls}}" style="display: block; height: 100%; width: {{seen}}; background: $t1"></span></span>
+<button class="ic" aria-label="{{soundLabel}}" aria-pressed="{{soundS}}" data-tip="{{soundTip}}" onClick="{{flipSound}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{soundD}}"></path></svg></button>
+</div>
+</div></sc-if>
+
+<sc-if value="{{isText}}" hint-placeholder-val="{{false}}"><div class="scroll mono" role="document" aria-label="{{prevLabel}}" style="align-self: stretch; flex: 1; overflow-y: auto; padding: 18px 22px">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="8"><div class="vw-line"><span class="num" aria-hidden="true" style="flex: none; width: 22px; text-align: right; color: #45474e">{{l.n}}</span><span style="color: {{l.fg}}; font-weight: {{l.wt}}">{{l.text}}</span></div></sc-for>
+</div></sc-if>
+
+<sc-if value="{{isTable}}" hint-placeholder-val="{{false}}"><div class="scroll mono" role="table" aria-label="{{prevLabel}}" style="align-self: stretch; flex: 1; overflow-y: auto; padding: 14px 18px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><div role="row" style="display: flex; color: {{r.fg}}; font-weight: {{r.wt}}"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="3"><span role="cell" class="vw-cell">{{c.text}}</span></sc-for></div></sc-for>
+</div></sc-if>
+
+<sc-if value="{{isOther}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; align-items: center; gap: 14px; color: $t3"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="$strong" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sign}}"></path></svg><span>{{otherLine}}</span><button class="b line" onClick="{{openIt}}">Open in {{app}}</button></div></sc-if>
+
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{false}}"><span class="msgin" role="status" style="position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); padding: 5px 10px; border-radius: 6px; background: #26272c; border: 1px solid $strong; color: $t1; font-size: 12px; white-space: nowrap">{{note}}</span></sc-if>
+</div>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<button aria-label="Close the menu" onClick="{{flipMenu}}" style="position: absolute; inset: 0; cursor: default"></button>
+<div class="pop" role="menu" aria-label="What can be done with this file" style="position: absolute; left: {{menuX}}; top: {{menuY}}; right: {{menuR}}; width: 220px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: {{menuFrom}}">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="6">
+<sc-if value="{{o.rule}}" hint-placeholder-val="{{false}}"><div aria-hidden="true" style="height: 1px; margin: 4px 0; background: $frame"></div></sc-if>
+<button class="opt" role="menuitem" onClick="{{o.run}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; opacity: .75"><path d="{{o.d}}"></path></svg><span style="flex: 1">{{o.name}}</span><span class="mono" style="font-size: 11px; color: $t4">{{o.key}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+@logic
+renderVals() {
+const pr = this.props || {};
+const st = this.state || {};
+// One viewer for every place a file can be opened from (a conversation, a group's chat and files, a task, a person).
+// The file is shown as what it is: a picture is seen, a video plays, a text is read with line numbers, a table as rows.
+// On top: its name and size, Download (afterwards it says where it went, with Show in folder), three points, close.
+// The three points and a right click on the file open the same small menu: Open, Open with…, Show in folder, Save as…,
+// Rename, Copy. Rename turns the name into a field.
+// Props: file (the name), size ("184 KB"), from ("Fable 5.2 in store · checkout"), kind (image|video|text|table|other; read
+// from the ending of the name when left out), look ("phone" draws a tall picture), text (the content of a text or a table:
+// lines separated by " ~ ", cells of a table by " | "), menu="true" (the menu open), saved="true" (after Download).
+const first = String(pr.file || 'step-2-narrow.png');
+const name = st.name || first;
+const ext = (name.split('.').pop() || '').toLowerCase();
+const byExt = { png: 'image', jpg: 'image', jpeg: 'image', webp: 'image', gif: 'image', svg: 'image', mp4: 'video', webm: 'video', mov: 'video', md: 'text', txt: 'text', json: 'text', ts: 'text', tsx: 'text', css: 'text', csv: 'table' };
+const kind = String(pr.kind || byExt[ext] || 'other');
+const words = { image: ext.toUpperCase() + ' picture', video: ext.toUpperCase() + ' video', text: ext === 'md' ? 'Markdown text' : 'Text', table: 'Table', other: ext ? ext.toUpperCase() + ' file' : 'File' };
+const apps = { blend: 'Blender', glb: 'Blender', fbx: 'Blender', fig: 'Figma', pdf: 'the PDF reader', zip: 'the file explorer' };
+const signs = { image: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4', video: 'M4 6h12v12H4zM16 10l4-2v8l-4-2', text: 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5', table: 'M4 5h16v14H4zM4 10h16M4 15h16M10 5v14', other: 'M7 3h7l4 4v14H7zM14 3v4h4' };
+const stock = {
+'photo-style.md': '# Product photos ~  ~ Light: soft, from the left, no hard shadow. ~ Ground: one light grey, no props. ~ Crop: the product fills two thirds of the frame. ~  ~ ## Names ~ product-id_view.jpg, lower case, no spaces.',
+'checkout-flow.md': '# Checkout flow ~  ~ 1. Cart ~ 2. Address and delivery ~ 3. Payment ~ 4. Confirmation ~  ~ The summary stays in sight on every step.',
+'delivery-prices.csv': 'zone | up to kg | price ~ DE | 5 | 4.90 ~ DE | 20 | 7.90 ~ EU | 5 | 9.90 ~ EU | 20 | 16.90 ~ World | 5 | 19.90',
+'stock-list.csv': 'product | size | in stock ~ Shirt, plain | S | 14 ~ Shirt, plain | M | 31 ~ Shirt, plain | L | 22 ~ Hoodie | M | 9 ~ Hoodie | L | 0'
+};
+const content = String(pr.text || stock[name] || stock[first] || '');
+const parts = content ? content.split(' ~ ') : [];
+const lines = (parts.length ? parts : ['# ' + name, '', '…']).map((t, i) => ({ n: String(i + 1), text: t, fg: /^#/.test(t) ? '$t1' : '$t2', wt: /^#/.test(t) ? '600' : '400' }));
+const rows = (parts.length ? parts : ['name | value', '… | …']).map((t, i) => ({ fg: i === 0 ? '$t4' : '$t2', wt: i === 0 ? '500' : '400', cells: t.split(' | ').map((c) => ({ text: c })) }));
+const menuOpen = st.menu !== undefined ? !!st.menu : (pr.menu === true || pr.menu === 'true');
+const at = st.at || null;
+const saved = st.saved !== undefined ? st.saved : ((pr.saved === true || pr.saved === 'true') ? 'Downloads' : '');
+const playing = !!st.playing;
+const sound = st.sound !== false;
+const say = (note, more) => this.setState({ menu: false, at: null, note, ...(more || {}) });
+const opts = [
+['Open', 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5', '', () => say('Opened in ' + (apps[ext] || 'its program'))],
+['Open with…', 'M4 5h16v14H4zM4 9h16', '', () => say('Choose a program…')],
+['Show in folder', 'M3 7a1 1 0 011-1h5l2 2h9a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1z', '', () => say(saved ? '' : 'Saved to Downloads first', { saved: saved || 'Downloads' })],
+['Save as…', 'M12 4v11M7 11l5 5 5-5M5 20h14', 'Ctrl S', () => say('', { saved: 'Desktop' }), true],
+['Rename', 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', 'F2', () => this.setState({ menu: false, at: null, note: '', renaming: true, draft: name })],
+['Copy', 'M9 9h10v11H9zM5 15V4h10', 'Ctrl C', () => say(kind === 'text' || kind === 'table' ? 'Text copied' : 'Copied')]
+];
+return {
+label: name + ', ' + words[kind], name, w: kind === 'text' || kind === 'table' ? '820px' : '980px', sign: signs[kind],
+meta: [words[kind], kind === 'image' ? (pr.look === 'phone' ? '360 × 780' : '1440 × 900') : kind === 'video' ? '0:42' : '', String(pr.size || ''), String(pr.from || '')].filter(Boolean).join(' · '),
+showName: !st.renaming, renaming: !!st.renaming, draft: st.draft !== undefined ? st.draft : name,
+typeName: (e) => this.setState({ draft: String((e && e.target && e.target.value) || '').replace(/[\\/:*?"<>|]/g, '').slice(0, 60) }),
+saveName: () => { const d = String(st.draft || '').trim(); this.setState({ renaming: false, name: d || name }); },
+nameKey: (e) => { if (e && e.key === 'Enter') { const d = String(st.draft || '').trim(); this.setState({ renaming: false, name: d || name }); } if (e && e.key === 'Escape') this.setState({ renaming: false }); },
+dropName: () => this.setState({ renaming: false }),
+isSaved: !!saved, canSave: !saved, savedTo: saved + '\\' + name, save: () => this.setState({ saved: 'Downloads', note: '' }), reveal: () => this.setState({ note: 'Folder opened: ' + saved }),
+menuOpen, menuS: menuOpen ? 'true' : 'false', flipMenu: () => this.setState({ menu: !menuOpen, at: null }),
+menuX: at ? at.x + 'px' : 'auto', menuY: at ? at.y + 'px' : '48px', menuR: at ? 'auto' : '44px', menuFrom: at ? 'top left' : 'top right',
+rightClick: (e) => {
+if (e && e.preventDefault) e.preventDefault();
+let x = 380; let y = 220;
+const el = e && e.currentTarget;
+if (el && el.getBoundingClientRect && e.clientX !== undefined) { const r = el.getBoundingClientRect(); const k = (r.height / 628) || 1; x = Math.max(8, Math.min((r.width / k) - 228, (e.clientX - r.left) / k)); y = 52 + Math.max(0, Math.min(628 - 230, (e.clientY - r.top) / k)); }
+this.setState({ menu: true, at: { x: Math.round(x), y: Math.round(y) } });
+},
+opts: opts.map((o) => ({ name: o[0], d: o[1], key: o[2], run: o[3], rule: !!o[4] })),
+hasPic: false, hasPlay: false, src: '',
+isImage: kind === 'image', isPhone: kind === 'image' && pr.look === 'phone', isWide: kind === 'image' && pr.look !== 'phone', prevLabel: 'What ' + name + ' shows',
+isVideo: kind === 'video', paused: !playing, play: () => this.setState({ playing: !playing }), playLabel: playing ? 'Pause' : 'Play', playD: playing ? 'M7 5h4v14H7zM13 5h4v14h-4z' : 'M8 5v14l11-7z',
+clock: playing ? '0:01 / 0:42' : '0:00 / 0:42', runCls: playing ? 'vw-run' : '', seen: playing ? '100%' : '0%',
+soundS: sound ? 'true' : 'false', soundLabel: sound ? 'Sound on' : 'Sound off', soundTip: sound ? 'Mute' : 'Sound', flipSound: () => this.setState({ sound: !sound }),
+soundD: sound ? 'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11' : 'M4 10v4h4l5 4V6L8 10zM16 10l5 5M21 10l-5 5',
+isText: kind === 'text', lines, isTable: kind === 'table', rows,
+isOther: kind === 'other', otherLine: 'No preview for this kind of file', app: apps[ext] || 'its program', openIt: () => say('Opened in ' + (apps[ext] || 'its program')),
+hasNote: !!st.note, note: st.note || '',
+close: () => { if (typeof pr.onClose === 'function') pr.onClose(); }
+};
+}

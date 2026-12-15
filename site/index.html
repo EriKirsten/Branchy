@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- Written by site/build.mjs from site/src/words.mjs: change it there. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Branchy: one workspace for you, your team and your AI agents</title>
+  <meta name="description" content="Branchy is a desktop workspace for Windows, given away as open source. Talk to Claude Code, Codex or a local model, put people and agents on one task, and point at files on a board. Your work stays on your computer.">
+  <link rel="canonical" href="https://branchy.net/">
+  <link rel="alternate" hreflang="en" href="https://branchy.net/">
+  <link rel="alternate" hreflang="de" href="https://branchy.net/de/">
+  <link rel="alternate" hreflang="pt" href="https://branchy.net/pt/">
+  <meta property="og:title" content="Branchy: one workspace for you, your team and your AI agents">
+  <meta property="og:description" content="Branchy is a desktop workspace for Windows, given away as open source. Talk to Claude Code, Codex or a local model, put people and agents on one task, and point at files on a board. Your work stays on your computer.">
+  <meta property="og:image" content="https://branchy.net/img/work.jpg">
+  <link rel="icon" href="img/branchy-icon.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="name" href="./"><img src="img/branchy-icon.png" alt="">Branchy</a>
+      <nav>
+        <span class="langs"><a href="" aria-current="true" lang="en" title="English">EN</a><a href="de/" lang="de" title="Deutsch">DE</a><a href="pt/" lang="pt" title="Português">PT</a></span>
+        <a href="https://github.com/EriKirsten/Branchy">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap first">
+      <p class="over">Windows 11 · open source · MIT</p>
+      <h1>One workspace for you, your team and your AI agents.</h1>
+      <p class="lead">Talk to Claude Code, Codex or a model on your own computer. Put people and their agents on one task. Point at files on a board. What an agent reads, writes and runs stays on your computer.</p>
+
+      <div class="paste">
+        <header><span>Paste this to your coding agent</span><button class="copy" type="button" data-copy="prompt" data-done="Copied">Copy</button></header>
+        <pre id="prompt">Install Branchy on this Windows computer.
+
+It is an open-source desktop workspace for AI agents:
+https://github.com/EriKirsten/Branchy
+
+Read its README.md and follow &quot;Install&quot;. Tell me first what is missing on this computer (WSL with Ubuntu, Node.js, the .NET 10 SDK) and ask before you install any of it. Then build Branchy and put its icon on my Desktop.
+
+Sign in nowhere and use none of my subscriptions. When you are done, tell me what you did and how I start it.</pre>
+        <footer>Works with Claude Code, Codex and other coding agents.</footer>
+      </div>
+
+      <figure class="shot">
+        <img src="img/work.jpg" width="2000" height="1088" alt="A task in Branchy: a conversation with a lead agent in the middle, and at the right the lead with the two agents it gave work to">
+        <figcaption>A task with a lead agent and the agents it brought in. The pictures on this page show example content.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap">
+      <p class="over">What it is</p>
+      <h2>Three places in one program</h2>
+      <div class="place">
+        <div><span class="num">01</span><h3>Terminal</h3><p>A conversation with an agent that reads, writes and runs code for you. Every step is one line, and it asks before it runs a command unless you said otherwise.</p></div>
+        <figure class="shot"><img src="img/term.jpg" width="2000" height="1088" loading="lazy" alt="A conversation with an agent: the request, the answer with its steps, and the box to write in"></figure>
+      </div>
+      <div class="place">
+        <div><span class="num">02</span><h3>Groups</h3><p>People, tasks and chat. Everyone brings their own agents to a task, and one agent can lead: it hands jobs to other models and reports back.</p></div>
+        <figure class="shot"><img src="img/groups.jpg" width="2000" height="1088" loading="lazy" alt="The list of groups, each with its people and its tasks"></figure>
+      </div>
+      <div class="place">
+        <div><span class="num">03</span><h3>Studio</h3><p>The folder an agent works in, as a board. Files are tiles, folders are levels. Circle what is wrong with the pen and it goes to the agent as a picture.</p></div>
+        <figure class="shot"><img src="img/studio.jpg" width="2000" height="1088" loading="lazy" alt="The Studio: the files of a conversation as tiles on a board"></figure>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <p class="over">How it is put together</p>
+      <h2>Your work stays on your computer</h2>
+      <p class="sub">Branchy has one part that is shared and one that is not. The part that runs your agents is yours alone.</p>
+      <div class="plan">
+        <div class="yours">
+          <span>Your computer</span>
+          <div class="part"><b>Screens</b><small>What you see and click</small><code>React · TypeScript</code></div>
+          <div class="way"><svg viewBox="0 0 64 12" aria-hidden="true"><path d="M2 6h58M54 1.5 60 6l-6 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div>
+          <div class="part lit"><b>Node</b><small>Your agents, conversations and files</small><code>C# · ASP.NET Core · SQLite</code></div>
+        </div>
+        <div class="way wide">only what you share<svg viewBox="0 0 128 12" aria-hidden="true"><path d="M4 6h120M10 1.5 4 6l6 4.5M118 1.5 124 6l-6 4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div>
+        <div class="theirs">
+          <span>Shared</span>
+          <div class="part"><b>Hub</b><small>Accounts, groups, tasks, messages</small><code>C# · ASP.NET Core · SQLite</code></div>
+        </div>
+      </div>
+      <div class="facts">
+        <div><b>Nothing of an agent leaves it</b>What an agent read, wrote or ran is kept by your own node. The hub runs no agent and keeps nothing one said.</div>
+        <div><b>The hub can be your own machine</b>No account with anybody and no server in between. One person opens a hub, the others paste an invitation.</div>
+        <div><b>Your own subscriptions</b>Branchy starts the tools you are signed in to. It has no key of yours and sells no usage.</div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <p class="over">Said plainly</p>
+      <h2>What works today, and what does not</h2>
+      <div class="two">
+        <div><h4><i></i>Works today</h4><ul><li>Claude Code, Codex and models through Ollama</li><li>Tasks with a lead agent and its agents</li><li>Groups, chat, files and calls between two computers</li><li>The Studio with its pen</li><li>Schedules, skills and kits</li><li>Updates that install themselves, signed by the maker</li></ul></div>
+        <div><h4><i class="no"></i>Not built</h4><ul><li>Linux and macOS: the window is Windows only</li><li>Gemini and other models</li><li>A hub reachable from outside your network: today the same network or a VPN</li><li>https to a hub on another machine</li><li>A ready-made setup file signed for Windows</li><li>A pipeline and monitoring</li></ul></div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <p class="over">Given away</p>
+      <h2>A copy, as it is</h2>
+      <div class="said">
+        <p>I built Branchy in one month. I did not type the code: AI agents wrote it, under rules I wrote, and I tested what they made.</p>
+        <p>This is a copy of it, given away. It is not perfect and it has bugs. I do not develop it in the open, and I will not fix it for you.</p>
+        <p>Take it, fix what you need, and take it wherever you want. The rules the agents worked by are in the repository, next to the code they produced.</p>
+      </div>
+      <p class="row"><a class="btn main" href="https://github.com/EriKirsten/Branchy">Get the code</a><a class="btn" href="https://github.com/EriKirsten/Branchy/blob/main/AGENTS.md">Read the rules</a></p>
+      <p class="figures"><span>1,769 automatic checks</span><span>4 parts: window, screens, node, hub</span><span>2 SQLite files</span><span>no telemetry</span></p>
+    </section>
+
+    <section class="wrap">
+      <p class="over">By hand</p>
+      <h2>Install it yourself</h2>
+      <p class="needs"><span>Windows 11</span><span>WSL with Ubuntu</span><span>Git and Node.js inside Ubuntu</span><span>the .NET 10 SDK on Windows</span><span>Claude Code, Codex or Ollama of your own</span></p>
+      <ol class="steps">
+        <li>Inside Ubuntu<pre class="code">git clone https://github.com/EriKirsten/Branchy.git ~/Projects/branchy</pre></li>
+        <li>In Windows PowerShell, with your Ubuntu user name in place of &quot;you&quot;<pre class="code">cd \\wsl.localhost\Ubuntu\home\you\Projects\branchy
+powershell -ExecutionPolicy Bypass -File scripts\build-desktop.ps1 -Flavor branchy -Run</pre></li>
+        <li>Branchy opens. Make an account, add a subscription, and write to an agent.</li>
+      </ol>
+      <p class="note">It writes one folder, %LOCALAPPDATA%\BranchyNext, and an icon on your Desktop. The README in the repository says the rest, and how to remove it.</p>
+    </section>
+  </main>
+
+  <footer class="end">
+    <div class="wrap">
+      <a href="https://erichkirsten.com">Made by Erich Kirsten</a>
+      <a href="https://erichkirsten.com/blog">Comments and likes are on the blog</a>
+      <a href="https://github.com/EriKirsten/Branchy/blob/main/LICENSE">MIT licence</a>
+      <span class="langs"><a href="" aria-current="true" lang="en" title="English">EN</a><a href="de/" lang="de" title="Deutsch">DE</a><a href="pt/" lang="pt" title="Português">PT</a></span>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

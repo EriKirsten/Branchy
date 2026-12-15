@@ -1,0 +1,141 @@
+@title Groups in the third look: every group of yours, one line each
+@props start
+@css
+[data-tip].tl::after{left:auto;right:calc(100% + 8px);top:50%;transform:translateY(-50%) scale(.97);transform-origin:right center}
+@media (hover:hover) and (pointer:fine){[data-tip].tl:hover::after{transform:translateY(-50%) scale(1)}.opt.bad:hover{background:$rtint;color:#f27f7f}}
+@body
+<div style="position: relative; display: flex; height: 900px; overflow: hidden; background: $ground; color: $t2; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; color-scheme: dark; -webkit-font-smoothing: antialiased">
+<dc-import name="T3Rail" place="groups" hint-size="240px,900px"></dc-import>
+<main style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; margin: 8px 8px 8px 0; border: 1px solid $hair; border-radius: 10px; background: $panel; overflow: hidden">
+<header style="flex: none; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 12px 0 20px; border-bottom: 1px solid $hair; white-space: nowrap">
+<h1 style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">Groups</h1>
+<span class="num" style="color: $t4">{{count}}</span>
+<span style="flex: 1"></span>
+<button class="b" aria-haspopup="dialog" onClick="{{openCode}}">Join with a code</button>
+<a class="b line" href="PopT3GroupNewgroup.dc.html" style="padding: 0 10px 0 8px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New group</a>
+</header>
+
+<div class="scroll" role="table" aria-label="Your groups" style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding-bottom: 24px">
+<sc-if value="{{none}}" hint-placeholder-val="{{false}}"><div style="padding: 40px 20px; color: $t4">No group yet.</div></sc-if>
+<sc-for list="{{sections}}" as="g" hint-placeholder-count="2">
+<div role="row" style="display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 20px; background: $lift; border-bottom: 1px solid $hair; font-size: 13px; font-weight: 500; color: $t2">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="{{g.fill}}" stroke="$t4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{g.d}}"></path></svg>
+{{g.name}}<span class="num" style="font-weight: 400; color: $t4">{{g.count}}</span></div>
+<sc-for list="{{g.rows}}" as="c" hint-placeholder-count="2">
+<div class="row hov" role="row" style="position: relative; display: flex; align-items: center; gap: 4px; height: 42px; padding: 0 12px 0 20px; border-bottom: 1px solid $hair">
+<a href="{{c.href}}" aria-label="{{c.label}}" style="flex: 1; min-width: 0; display: grid; grid-template-columns: 22px 248px 96px 96px 120px minmax(0, 1fr) auto; column-gap: 12px; align-items: center; height: 42px; white-space: nowrap">
+<span aria-hidden="true" style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 7px; border: 1px solid $frame; background: {{c.tile}}; color: $t1; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{c.mark}}</span>
+<span class="cut" style="font-weight: 500; color: $t1">{{c.name}}</span>
+<span class="num" style="color: $t3">{{c.people}}</span>
+<span class="num" style="color: $t3">{{c.tasks}}</span>
+<span style="font-size: 12px; color: $t4">{{c.role}}</span>
+<span></span>
+<span style="display: flex; justify-content: flex-end; min-width: 44px"><sc-if value="{{c.asks}}" hint-placeholder-val="{{false}}"><span class="badge ask">Asks</span></sc-if><sc-if value="{{c.hasCount}}" hint-placeholder-val="{{false}}"><span class="count" role="img" aria-label="{{c.countLabel}}">{{c.count}}</span></sc-if></span>
+</a>
+<button class="ic onhov tl" aria-haspopup="menu" aria-expanded="{{c.menuS}}" aria-label="{{c.moreLabel}}" data-tip="More" onClick="{{c.toggleMenu}}" style="color: {{c.moreFg}}; background: {{c.moreBg}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></button>
+<sc-if value="{{c.menuOpen}}" hint-placeholder-val="{{false}}"><div class="pop" role="menu" aria-label="{{c.moreLabel}}" style="position: absolute; right: 12px; top: 37px; z-index: 12; width: 176px; box-sizing: border-box; padding: 4px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top right">
+<button class="opt" role="menuitem" aria-disabled="{{c.off}}" onClick="{{c.pin}}" style="opacity: {{c.pinOp}}"><span style="flex: 1">{{c.pinWord}}</span><sc-if value="{{c.isOff}}" hint-placeholder-val="{{false}}"><span class="num" style="font-size: 12px; color: $t4">{{c.fullWord}}</span></sc-if></button>
+<a class="opt" role="menuitem" href="{{c.infoHref}}">Info</a>
+<button class="opt" role="menuitem" aria-haspopup="dialog" onClick="{{c.askLeave}}">Leave group…</button>
+<sc-if value="{{c.mine}}" hint-placeholder-val="{{false}}"><div style="margin-top: 4px; padding-top: 4px; border-top: 1px solid $frame"><button class="opt bad" role="menuitem" aria-haspopup="dialog" onClick="{{c.askDel}}" style="color: #f27f7f">Delete group…</button></div></sc-if>
+</div></sc-if>
+</div>
+</sc-for>
+</sc-for>
+<div class="num" style="padding: 14px 20px 0; font-size: 12px; color: $t4">{{plan}}</div>
+</div>
+</main>
+
+<sc-if value="{{anyOpen}}" hint-placeholder-val="{{false}}"><button aria-label="Close" onClick="{{closeAll}}" style="position: absolute; inset: 0; z-index: 5; cursor: default"></button></sc-if>
+
+<sc-if value="{{leaveOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding-top: 250px">
+<button class="shade" aria-label="Close without leaving" onClick="{{closeLeave}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="dlg" role="alertdialog" aria-modal="true" aria-label="{{leaveTitle}}" style="position: relative; width: 400px; box-sizing: border-box; padding: 18px 18px 12px; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div class="cut" style="font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">{{leaveTitle}}</div>
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px"><button class="b" onClick="{{closeLeave}}">Cancel</button><button class="b bad" onClick="{{doLeave}}" style="padding: 0 12px; background: $rtint; color: #f27f7f">Leave group</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{codeOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding-top: 250px">
+<button class="shade" aria-label="Close without joining" onClick="{{closeCode}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="dlg" role="dialog" aria-modal="true" aria-label="Join a group with its code" style="position: relative; width: 400px; box-sizing: border-box; padding: 18px 18px 12px; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div style="font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">Join with a code</div>
+<input class="field mono" type="text" aria-label="The code of the group" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false" value="{{codeTyped}}" onChange="{{typeCode}}" onKeyDown="{{codeKey}}" style="display: block; width: 100%; margin-top: 14px">
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px"><button class="b" onClick="{{closeCode}}">Cancel</button><button class="b main" aria-disabled="{{codeOff}}" onClick="{{joinCode}}" style="padding: 0 12px; opacity: {{codeOp}}">Join</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{delOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding-top: 250px">
+<button class="shade" aria-label="Close without deleting" onClick="{{closeDel}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="dlg" role="alertdialog" aria-modal="true" aria-label="{{delTitle}}" style="position: relative; width: 460px; box-sizing: border-box; padding: 18px 18px 12px; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<div class="cut" style="font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: $t1">{{delTitle}}</div>
+<div class="cut" style="margin-top: 6px; color: $t2">{{delText}}</div>
+<label style="display: block; margin-top: 16px"><span style="display: block; margin-bottom: 6px; font-size: 12px; color: $t4">Type its name</span><input class="field" type="text" aria-label="Type the name of the group to delete it" placeholder="{{delWant}}" autocomplete="off" spellcheck="false" value="{{delName}}" onChange="{{typeDel}}" onKeyDown="{{delKey}}" style="display: block; width: 100%"></label>
+<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px"><button class="b" onClick="{{closeDel}}">Cancel</button><button class="b bad" aria-disabled="{{delOff}}" onClick="{{doDel}}" style="padding: 0 12px; background: $rtint; color: #f27f7f; opacity: {{delOp}}; cursor: {{delCur}}">Delete group</button></div>
+</div>
+</div>
+</sc-if>
+</div>
+@logic
+renderVals() {
+const pr = this.props || {};
+// Every group of his as a list, drawn like the Terminal page: a bar with a sign and a count, one line per group. A line says
+// what a group is at a glance: its sign, its name, how many people and tasks, what he is there, and whether it needs him (the
+// word Asks on soft red) or people wrote (a number). A line opens the group.
+// After his review of 29 November: three points show at the end of a line under the pointer. They open a small menu: Pin or
+// Unpin (it happens at once; up to 20 groups can be pinned), Info (the set-up of the group), Leave group… (a plain question)
+// and, where he is the owner, Delete group… (a dialog in which the name of the group must be typed).
+// The free plan holds 30 groups; a quiet line at the end says how many are used.
+const pre = { menu: { menu: 'wavez' }, delete: { del: 'groupA' } };
+const s = { pins: ['groupA', 'company'], menu: '', leave: '', del: '', delName: '', gone: [], ...(pre[pr.start] || {}), ...(this.state || {}) };
+// id, name, sign, people, tasks, his role, an agent asks, messages not read
+const defs = [
+['groupA', 'Client product A', 'A', 5, 10, 'Owner', true, 0],
+['company', 'Company', 'C', 12, 7, 'Contributor', false, 3],
+['clientB', 'Client product B', 'B', 4, 3, 'Admin', false, 0],
+['wavez', 'WaveZ', 'W', 2, 5, 'Owner', false, 0]
+].filter((d) => !s.gone.includes(d[0]));
+const most = 20;
+const pins = s.pins.filter((id) => defs.some((d) => d[0] === id));
+const full = pins.length >= most;
+const pinD = 'M9 4h6l-1 6 3 3H7l3-3zM12 13v7';
+const rowOf = (d) => {
+const pinned = pins.includes(d[0]);
+const off = !pinned && full;
+const open = s.menu === d[0];
+return { name: d[1], mark: d[2], tile: '$raised', href: 'T3Group.dc.html', infoHref: 'PopT3GroupSetup.dc.html', people: d[3] + (d[3] === 1 ? ' person' : ' people'), tasks: d[4] + (d[4] === 1 ? ' task' : ' tasks'), role: d[5], asks: d[6], hasCount: !d[6] && d[7] > 0, count: String(d[7]), countLabel: d[7] + ' new messages',
+label: d[1] + ', ' + d[3] + ' people, ' + d[4] + ' tasks, you are ' + d[5].toLowerCase() + (d[6] ? ', an agent asks you' : '') + (d[7] ? ', ' + d[7] + ' new messages' : ''),
+menuOpen: open, menuS: open ? 'true' : 'false', moreLabel: 'More for ' + d[1], moreFg: open ? '$t1' : '$t4', moreBg: open ? '$pick' : 'transparent',
+toggleMenu: () => this.setState({ menu: open ? '' : d[0] }),
+pinWord: pinned ? 'Unpin' : 'Pin', off: off ? 'true' : 'false', isOff: off, pinOp: off ? '.45' : '1', fullWord: most + ' of ' + most,
+pin: () => { if (pinned) this.setState({ pins: pins.filter((x) => x !== d[0]), menu: '' }); else if (!full) this.setState({ pins: pins.concat(d[0]), menu: '' }); },
+askLeave: () => this.setState({ menu: '', leave: d[0] }),
+mine: d[5] === 'Owner', askDel: () => this.setState({ menu: '', del: d[0], delName: '' }) };
+};
+const sections = [['Pinned', defs.filter((d) => pins.includes(d[0])), 'currentColor', true], ['Other groups', defs.filter((d) => !pins.includes(d[0])), 'none', false]].filter((g) => g[1].length)
+.map((g) => ({ name: g[0], count: g[3] ? g[1].length + ' of ' + most : String(g[1].length), d: g[3] ? pinD : 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', fill: g[3] ? '$t4' : 'none', rows: g[1].map(rowOf) }));
+const leaveRow = defs.find((d) => d[0] === s.leave);
+const delRow = defs.find((d) => d[0] === s.del);
+const delOk = !!delRow && s.delName.trim() === delRow[1];
+const out = (id) => ({ gone: s.gone.includes(id) ? s.gone : s.gone.concat(id), pins: pins.filter((x) => x !== id) });
+const doDelete = () => this.setState({ del: '', delName: '', ...out(s.del) });
+return {
+count: String(defs.length),
+plan: defs.length + ' of 30 groups',
+sections, none: defs.length === 0,
+anyOpen: !!s.menu, closeAll: () => this.setState({ menu: '' }),
+leaveOpen: !!leaveRow, leaveTitle: leaveRow ? 'Leave “' + leaveRow[1] + '”?' : '', closeLeave: () => this.setState({ leave: '' }),
+doLeave: () => { if (leaveRow) this.setState({ leave: '', ...out(s.leave) }); },
+codeOpen: false, codeTyped: '', codeOff: 'true', codeOp: '.4', openCode: () => {}, closeCode: () => {}, typeCode: () => {}, codeKey: () => {}, joinCode: () => {},
+delOpen: !!delRow, delTitle: delRow ? 'Delete “' + delRow[1] + '”?' : '', delText: delRow ? 'Its ' + (delRow[4] === 1 ? 'task' : delRow[4] + ' tasks') + ', its chat and its files go, for all ' + delRow[3] + ' people.' : '',
+delWant: delRow ? delRow[1] : '', delName: s.delName, typeDel: (e) => this.setState({ delName: e.target.value }),
+delOff: delOk ? 'false' : 'true', delOp: delOk ? '1' : '.4', delCur: delOk ? 'pointer' : 'default',
+delKey: (e) => { if (e && e.key === 'Enter' && delOk) doDelete(); }, doDel: () => { if (delOk) doDelete(); },
+closeDel: () => this.setState({ del: '', delName: '' })
+};
+}

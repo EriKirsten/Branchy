@@ -1,0 +1,658 @@
+{
+ "TERM": [
+  "T3Term",
+  "A conversation with one agent",
+  true,
+  "",
+  0,
+  0,
+  [
+   [
+    "ask",
+    "It wants your go-ahead before a command"
+   ],
+   [
+    "done",
+    "Finished: each answer with the face of its model, its changes to open"
+   ],
+   [
+    "modes",
+    "The mode: how much it may do without asking"
+   ],
+   [
+    "typed",
+    "Something written while it works: Stop, When it finishes, Send"
+   ],
+   [
+    "raw",
+    "The same conversation as the plain terminal"
+   ],
+   [
+    "steps",
+    "The steps of an answer, opened"
+   ],
+   [
+    "diff",
+    "An edit opened: the lines it changed"
+   ],
+   [
+    "changes",
+    "The line under an answer opened: the changed lines of each file"
+   ],
+   [
+    "mention",
+    "The @: your other conversations"
+   ],
+   [
+    "connect",
+    "Connect asks once, and can stop asking for good"
+   ],
+   [
+    "connected",
+    "Connected: it reads the other conversation; \"Reads 1\" lists it"
+   ],
+   [
+    "slash",
+    "A slash lists Branchy's commands, then your skills"
+   ],
+   [
+    "slashmodel",
+    "\"/model \" written: every model under each of your subscriptions; a press writes it"
+   ],
+   [
+    "slashmodeltyped",
+    "\"/model fab\" written: only the Fables, one per subscription"
+   ],
+   [
+    "slasheffort",
+    "\"/effort \" written: Low, Medium, High, Max"
+   ],
+   [
+    "model",
+    "The model and the effort, from the button beside the box"
+   ],
+   [
+    "queued",
+    "A message queued for when it finishes"
+   ],
+   [
+    "sentnow",
+    "Sent while it works: it just goes on"
+   ],
+   [
+    "idle",
+    "You stopped it: what it did is kept, Continue"
+   ],
+   [
+    "studio",
+    "The studio of this conversation: what is in it, Open studio, three points"
+   ],
+   [
+    "nostudio",
+    "No studio yet: one button creates it"
+   ],
+   [
+    "switch",
+    "A press on the title: switch to another conversation"
+   ],
+   [
+    "file",
+    "A picture opened in the viewer"
+   ],
+   [
+    "filemenu",
+    "The opened file with its menu: Open, Open with, Show in folder, Save as, Rename, Copy"
+   ],
+   [
+    "filesaved",
+    "After Download: where the file went, Show in folder"
+   ],
+   [
+    "drop",
+    "A file dragged over the conversation: Drop the file here"
+   ],
+   [
+    "attached",
+    "A file added to the box as a chip"
+   ]
+  ]
+ ],
+ "PERSON": [
+  "T3Person",
+  "A person: talk, call, files",
+  true,
+  "T3CheckPeople",
+  1440,
+  672,
+  [
+   [
+    "files",
+    "Files of the conversation, by day"
+   ],
+   [
+    "file",
+    "A picture opened in the viewer"
+   ],
+   [
+    "video",
+    "A screen recording opened: the viewer plays it"
+   ],
+   [
+    "mention",
+    "An @ in the box: people, groups and tasks to mention"
+   ],
+   [
+    "lines",
+    "A message of three lines: the box grows"
+   ],
+   [
+    "attached",
+    "A file added with the plus: a chip in the box"
+   ],
+   [
+    "drop",
+    "A file dragged over the screen: Drop the file here"
+   ],
+   [
+    "add",
+    "Add people: a circle, people only"
+   ],
+   [
+    "circle",
+    "A circle with Lena and Tim: two pictures, each message says who wrote"
+   ],
+   [
+    "togroup",
+    "Add to a group: your work groups"
+   ],
+   [
+    "toconfirm",
+    "After picking a group: Invite Lena to Client product B?"
+   ],
+   [
+    "invited",
+    "After Invite: a card in the conversation, Invitation sent, Withdraw"
+   ],
+   [
+    "invite",
+    "The other side: Tim invited you, his card with Join group"
+   ],
+   [
+    "join",
+    "Join group pressed: what the group is, its people, its models, Not now or Join"
+   ],
+   [
+    "call",
+    "In a call with Tim while reading Lena: the call stands on the left side"
+   ],
+   [
+    "callbig",
+    "The call as the whole page: who speaks has a white ring; microphone, camera, headset, share"
+   ],
+   [
+    "sharepick",
+    "Share screen: pick a screen or a window, Share sound, then Share"
+   ],
+   [
+    "callshare",
+    "The big call while you share your screen"
+   ]
+  ]
+ ],
+ "BOARD": [
+  "T3Board",
+  "Studio: what a conversation made; drag, pan, zoom, notes, a pen",
+  true,
+  "T3CheckBoard",
+  1440,
+  613,
+  [
+   [
+    "switch",
+    "A press on the title: your other studios, of conversations and of tasks"
+   ],
+   [
+    "two",
+    "Two things picked: both go into the message"
+   ],
+   [
+    "marquee",
+    "Dragging on empty ground draws a box; what it touches is picked"
+   ],
+   [
+    "hand",
+    "Hand: the studio dragged aside"
+   ],
+   [
+    "note",
+    "Text: a new note, being written"
+   ],
+   [
+    "pen",
+    "Pen: two parts circled, each with its name and a small cross to take it away"
+   ],
+   [
+    "pensent",
+    "Right after sending: the loops are gone, the message went with the two parts"
+   ],
+   [
+    "rightclick",
+    "Right click on a Blender file: Open in Blender, Mention, Copy, Download, Remove"
+   ],
+   [
+    "opened",
+    "A picture of the studio opened in the viewer"
+   ],
+   [
+    "making",
+    "The agent makes a new file: a dashed grey placeholder, its pointer with a small plus"
+   ],
+   [
+    "editing",
+    "The agent changes a file: its own frame with its face, a pencil pointer"
+   ]
+  ]
+ ],
+ "GROUP": [
+  "T3Group",
+  "A group: its tasks, one line each",
+  true,
+  "T3CheckGroup",
+  2160,
+  1075,
+  [
+   [
+    "chat",
+    "Chat: at the right who is online, the agents at work, what waits for you, who is offline"
+   ],
+   [
+    "chatseen",
+    "Chat: \"Seen\" unfolded, the agents whose answer you already opened"
+   ],
+   [
+    "chatdrop",
+    "Chat: a file dragged over the screen"
+   ],
+   [
+    "pins",
+    "Pinned messages: the newest message first, a cross takes a pin off"
+   ],
+   [
+    "file",
+    "A file from the chat opened in the viewer"
+   ],
+   [
+    "profile",
+    "A person opened from the chat: their agents hang under them, the working one moves"
+   ],
+   [
+    "profile2",
+    "The same person as a Viewer sees them: the agents, no subscriptions"
+   ],
+   [
+    "newtask",
+    "New task: title and text without boxes; Add for people, agents and a tag"
+   ],
+   [
+    "info",
+    "The button at the top left only switches the group"
+   ],
+   [
+    "archived",
+    "Tasks: yours, with the archived ones opened"
+   ],
+   [
+    "rowmenu",
+    "The three points of a task: Info, Archive, Delete"
+   ],
+   [
+    "taskinfo",
+    "Info of a task: each person, their agents under them, tokens and time"
+   ],
+   [
+    "delete",
+    "Delete a task: its name must be typed first"
+   ],
+   [
+    "deletetyped",
+    "Delete a task: the name typed, Delete is alive"
+   ],
+   [
+    "drag",
+    "A task held over Done: only Paused, Done and Archived take it"
+   ],
+   [
+    "people",
+    "People, first version: five roles, one short line each"
+   ],
+   [
+    "invite",
+    "Invite: by Branchy name, or to Branchy by email"
+   ],
+   [
+    "agents",
+    "Agents, first version: by person and subscription"
+   ],
+   [
+    "files",
+    "Files sent in the chat: one block per day"
+   ],
+   [
+    "setup",
+    "Set up: name, picture (eight signs or your own), what it is for, models, skills from tasks"
+   ],
+   [
+    "setupshake",
+    "Set up after a press beside it: it shakes, Save your changes or close with ×"
+   ],
+   [
+    "newgroup",
+    "New group: name, what it is for, picture, people"
+   ],
+   [
+    "=T3Groups",
+    "Groups: every group of yours, one line each",
+    true
+   ],
+   [
+    "T3Groups:menu",
+    "Groups: three points on a group: Pin, Info, Leave, Delete"
+   ],
+   [
+    "T3Groups:delete",
+    "Delete a group: its name must be typed"
+   ],
+   [
+    "people2",
+    "People, second version: one table with tokens, messages, time",
+    "under:people"
+   ],
+   [
+    "people3",
+    "People, third version: subscriptions, agents, mode and what waits, per person",
+    "under:people"
+   ],
+   [
+    "agents2",
+    "Agents, second version: by model, every agent that is on a task with its state",
+    "under:agents"
+   ]
+  ]
+ ],
+ "MARKET": [
+  "T3Market",
+  "Market: your models, one card per subscription or key; each card is one button",
+  true,
+  "T3CheckMarket",
+  1440,
+  502,
+  [
+   [
+    "modelcard",
+    "A press on a card: your name for it, how full, resume, every model it offers with your own name"
+   ],
+   [
+    "modelcard2",
+    "ChatGPT Pro opened: two models brought in, three more it offers"
+   ],
+   [
+    "modeladd",
+    "Add model: a subscription, a key, a router, or on this computer"
+   ],
+   [
+    "modelsub",
+    "Add a subscription: pick the maker, then sign in on the maker’s page"
+   ],
+   [
+    "modelkey",
+    "Add a key: the maker, the key, your name for it"
+   ],
+   [
+    "modellocal",
+    "On this computer: what Ollama and LM Studio have, a refresh sign, a field to download one"
+   ],
+   [
+    "modelpull",
+    "A model downloading: it stands in the list at 42%"
+   ],
+   [
+    "modelconn",
+    "A router: one key, models of many makers, to tick"
+   ],
+   [
+    "kits",
+    "Kits: teams of agents set up once, yours and from your groups"
+   ],
+   [
+    "kitmenu",
+    "Three points on a kit: Open, Make a copy, Delete"
+   ],
+   [
+    "newkit",
+    "New kit: empty, from a task, or a copy of one of yours"
+   ],
+   [
+    "kitfrom",
+    "New kit from a task: pick one of your tasks"
+   ],
+   [
+    "kit",
+    "The editor filled from a task: each agent with its first message as its prompt"
+   ],
+   [
+    "kitprompt",
+    "One agent’s prompt opened: the box grows, a plus adds a file"
+   ],
+   [
+    "kitdrop",
+    "A file dragged over the kit editor"
+   ],
+   [
+    "kitnew",
+    "A new kit, empty"
+   ],
+   [
+    "skills",
+    "Skills: a press on one opens its text"
+   ],
+   [
+    "menu",
+    "New skill: write it yourself, with a model, or from a task or a conversation"
+   ],
+   [
+    "skillwrite",
+    "Write a skill yourself: its name (letters and dashes) and one plain text"
+   ],
+   [
+    "skillmodel",
+    "A skill with a model: its name, what it should do, the model, Write it"
+   ],
+   [
+    "skillfrom",
+    "A skill from a task or a conversation: pick one for a model to read"
+   ],
+   [
+    "skillreading",
+    "The model reads: a ring turns, nothing else can be pressed"
+   ],
+   [
+    "skilldraft",
+    "The draft a model wrote, the .md text, to change before you save it"
+   ],
+   [
+    "conns",
+    "Connections, with their accounts; Stripe accounts say Test or Live"
+   ],
+   [
+    "connedit",
+    "A connection you have, opened: its accounts, what each may read, Remove, Add account"
+   ],
+   [
+    "connadd",
+    "Add connection: search, and 24 connections, each with a plus"
+   ],
+   [
+    "connsign",
+    "GitHub: one button, Sign in on github.com"
+   ],
+   [
+    "conngithub",
+    "GitHub after the sign-in: which repositories it may read"
+   ],
+   [
+    "connstripe",
+    "Stripe: a key with the test switch off makes a Live account"
+   ],
+   [
+    "connblender",
+    "Blender: install the add-on; a line waits until Blender answers"
+   ],
+   [
+    "apps",
+    "Applications: programs on this computer; a press opens one"
+   ],
+   [
+    "appedit",
+    "An application opened: name, what it is for, its file, who uses it now"
+   ],
+   [
+    "appadd",
+    "Add application: found on this computer, or choose the program file"
+   ]
+  ]
+ ],
+ "WORK": [
+  "T3Work",
+  "A task of a group: your conversation, and everyone’s agents at the right",
+  true,
+  "T3CheckTask",
+  2160,
+  764,
+  [
+   [
+    "agent",
+    "Ask the lead about one agent: it goes into your next message, with a file"
+   ],
+   [
+    "accepted",
+    "The lead asked for a third agent and you accepted: it hangs on the lead’s line"
+   ],
+   [
+    "review",
+    "You read the lead; another agent of yours answered: its card says Replied"
+   ],
+   [
+    "share",
+    "Share under an answer: in the task’s chat or in the group’s chat"
+   ],
+   [
+    "question",
+    "A question through the lead: two buttons"
+   ],
+   [
+    "question2",
+    "A question through the lead: a list to tick"
+   ],
+   [
+    "question3",
+    "A question through the lead: your own text"
+   ],
+   [
+    "limit",
+    "A subscription is used up: wait or switch; the card stays until you choose"
+   ],
+   [
+    "hand",
+    "Switch: one row per agent that ran on it, each with the model it goes on with"
+   ],
+   [
+    "handed",
+    "After switching: both agents go on; the finished ones need nothing"
+   ],
+   [
+    "waited",
+    "You chose to wait: paused until 16:00, Switch stays in reach"
+   ],
+   [
+    "mixed",
+    "A lead with two agents, and one agent on its own, in the same task"
+   ],
+   [
+    "menu",
+    "The three points of an agent: Open big, Resume, Take from the lead, Take off"
+   ],
+   [
+    "take",
+    "Taking an agent off the task asks first"
+   ],
+   [
+    "each",
+    "No lead: the line above the box shows every agent of yours that runs"
+   ],
+   [
+    "eachmany",
+    "Five of your agents run: three in the line, +2 opens the rest"
+   ],
+   [
+    "simple",
+    "A task with one agent of yours, and Lena’s agent in her part"
+   ],
+   [
+    "theirs",
+    "Lena’s one conversation with her two agents: you can read, each part says which agent"
+   ],
+   [
+    "diff",
+    "An edit opened to its changed lines, in the steps and in a card at the right"
+   ],
+   [
+    "setup",
+    "Before the first message: only the agent you write to; model, mode and Lead at the box"
+   ],
+   [
+    "lead",
+    "Lead switched on: which models it may use, and whether it asks before adding one"
+   ],
+   [
+    "side",
+    "Side by side: every agent a column with its own small box"
+   ],
+   [
+    "held",
+    "Side by side while a card is held: the others make room"
+   ],
+   [
+    "sidemany",
+    "Side by side with nine agents: columns keep their width, the row scrolls sideways"
+   ],
+   [
+    "sidelead",
+    "Side by side with a lead: the lead and its agents in one frame, others outside"
+   ],
+   [
+    "talk",
+    "Chat: the people on the task, without the agents"
+   ],
+   [
+    "files",
+    "Files of the task, by day"
+   ],
+   [
+    "file",
+    "A file opened in the viewer"
+   ],
+   [
+    "studio",
+    "The studio of the task: what is in it, Open studio, three points"
+   ],
+   [
+    "nostudio",
+    "No studio yet: one button creates it"
+   ],
+   [
+    "drop",
+    "A file dragged over the task"
+   ]
+  ]
+ ]
+}

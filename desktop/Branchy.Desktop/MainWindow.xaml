@@ -1,0 +1,34 @@
+<Window x:Class="Branchy.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:web="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="Branchy"
+        Width="1440" Height="900" MinWidth="900" MinHeight="600"
+        WindowStyle="None" ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#0A0A0B">
+    <!-- No Windows title bar: Branchy draws its own window buttons. The thin margin around
+         the page is what you grab to resize the window. -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+    <Border x:Name="Frame" Background="#0A0A0B" Padding="4">
+        <Grid>
+            <web:WebView2 x:Name="Web" DefaultBackgroundColor="#0A0A0B" />
+            <!-- In the page's place when the screens did not start. The page draws the window's own
+                 buttons, so without it there would be nothing to close the window with. -->
+            <StackPanel x:Name="Failed" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="560">
+                <TextBlock x:Name="FailedWords" TextWrapping="Wrap" TextAlignment="Center" FontSize="14" />
+                <Button x:Name="FailedClose" Content="Close" Click="OnFailedClose" Margin="0,20,0,0" HorizontalAlignment="Center" FontSize="14" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Background="Transparent" Padding="16,6">
+                                <ContentPresenter />
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

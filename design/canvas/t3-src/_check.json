@@ -1,0 +1,1908 @@
+{
+ "parts": {
+  "home": {
+   "title": "Home",
+   "kicker": "Checklist for row 2",
+   "sub": "Old Branchy: section 9 (Home and the library) and the schedules of section 13.",
+   "groups": [
+    [
+     "The first screen",
+     [
+      [
+       "y",
+       "A greeting and one box to write in",
+       "9a",
+       [
+        "T3Home"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Choose the model for the next conversation",
+       "9e",
+       [
+        "T3Home:pick"
+       ],
+       "One pop-up everywhere: your favourites on top, then every model under its subscription."
+      ],
+      [
+       "y",
+       "Send opens the conversation",
+       "9f",
+       [
+        "T3Term"
+       ],
+       "It opens as a terminal conversation. There is no separate Home chat any more."
+      ],
+      [
+       "y",
+       "The steps of an answer open in place",
+       "9ak",
+       [
+        "T3Term:steps"
+       ],
+       ""
+      ],
+      [
+       "p",
+       "What is open now: answer a question, stop one, close one",
+       "9",
+       [
+        "T3Home",
+        "T3Terms"
+       ],
+       "Home shows only what waits for you. Everything that is open is on the Terminal page ({T3Terms})."
+      ],
+      [
+       "y",
+       "The list beside the screen",
+       "9c 9d",
+       [
+        "T3Home",
+        "T3Home:folded",
+        "T3Home:lists"
+       ],
+       "Different now: it holds what you pinned (up to twenty), and folds to icons."
+      ],
+      [
+       "n",
+       "A file dragged over the box: \"Drop here\", then it waits in the box",
+       "9ah 9ai 9aj",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "Chats sorted into folders by dropping one on another",
+       "9ab",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "Schedules",
+     [
+      [
+       "y",
+       "Schedules listed, each with a switch for on and off",
+       "9",
+       [
+        "T3Home"
+       ],
+       ""
+      ],
+      [
+       "p",
+       "Add one: once, on days of the week, or every so often",
+       "9b 13o",
+       [
+        "T3Home:sched",
+        "T3Home:times"
+       ],
+       "A date or days of the week, at one time or several. \"Every so many days\" is left out to keep it simple; say if you need it."
+      ],
+      [
+       "y",
+       "Open a schedule to change or remove it",
+       "13p",
+       [
+        "T3Home:edit"
+       ],
+       "A pop-up with that one schedule."
+      ],
+      [
+       "y",
+       "Room for a long prompt",
+       "13p",
+       [
+        "T3Home:edit"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "It says when the next run is",
+       "13n",
+       [
+        "T3Home",
+        "T3Home:edit"
+       ],
+       "The row shows the week with the chosen days lit; the pop-up says the date."
+      ],
+      [
+       "p",
+       "A run is a conversation of its own and shows its answer; Run now",
+       "13j 13k 13l",
+       [
+        "T3Home:edit",
+        "T3Terms"
+       ],
+       "The schedule opens its conversation, and the run stands on the Terminal page with a clock. No \"Run now\"."
+      ],
+      [
+       "p",
+       "On its own (a model and a folder) or inside a conversation",
+       "13i 13n",
+       [
+        "T3Home:edit"
+       ],
+       "A schedule has an agent. The folder, and running inside an existing conversation, are not drawn."
+      ],
+      [
+       "n",
+       "A notice at the bottom when a schedule answered",
+       "13aj",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "The schedules of one conversation, beside it",
+       "13ai",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "A model dragged onto Schedules makes one",
+       "13m",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "An assistant outside Branchy asks to add a schedule",
+       "13q",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "A chat turns into work",
+     [
+      [
+       "n",
+       "A chat that becomes a task, a milestone or a group",
+       "9g 9u 9v",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "What a chat built, shown as a card: open it, change it with the next prompt",
+       "9s 9t 9w 9x 9y 9z 9aa",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "Your models",
+     [
+      [
+       "p",
+       "Your models by subscription, with how much is used",
+       "9",
+       [
+        "T3Home",
+        "T3Home:subs",
+        "T3Market"
+       ],
+       "Two of the same kind carry your own name for them ({T3Home:subs}); Market shows each with its use ({T3Market}). What each model used is not here."
+      ],
+      [
+       "y",
+       "Add a model: subscription, key, connection, or on this computer",
+       "9j 9k 9ac",
+       [
+        "T3Market:modeladd",
+        "T3Market:modelsub",
+        "T3Market:modelkey",
+        "T3Market:modellocal"
+       ],
+       ""
+      ],
+      [
+       "n",
+       "Refresh what the subscriptions offer; new models marked",
+       "13e",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "Whose list: yours, a group's, a subgroup's",
+       "9h",
+       [],
+       ""
+      ],
+      [
+       "p",
+       "What a group allows and blocks",
+       "9i",
+       [
+        "T3Group:setup"
+       ],
+       "By maker, in the set-up of a group."
+      ],
+      [
+       "n",
+       "Your own note on a model, and what it used",
+       "9l",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "Models by what they make: text, pictures, video, 3D",
+       "9ad",
+       [],
+       ""
+      ]
+     ]
+    ]
+   ]
+  },
+  "term": {
+   "title": "Terminal",
+   "kicker": "Checklist for rows 3 and 4",
+   "sub": "Old Branchy: section 13, the hub of your models and the conversation.",
+   "groups": [
+    [
+     "The page of your agents",
+     [
+      [
+       "y",
+       "Every agent of yours on one page",
+       "13",
+       [
+        "T3Terms"
+       ],
+       "A list by what each one does, not squares. The step of a working one rolls over."
+      ],
+      [
+       "y",
+       "Change the model of a conversation",
+       "13a",
+       [
+        "T3Term:model"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Change the effort",
+       "13b 13aa",
+       [
+        "T3Term:model"
+       ],
+       "Under the title and beside the writing box."
+      ],
+      [
+       "y",
+       "A new one: favourites first, then every model by subscription",
+       "13c 13d",
+       [
+        "T3Home:pick",
+        "T3Terms:new"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Pin a conversation to the left side",
+       "",
+       [
+        "T3Home:rowmenu",
+        "T3Terms:menu"
+       ],
+       "Up to twenty, from the three points of a line."
+      ],
+      [
+       "n",
+       "Put them in your own order by dragging",
+       "13f",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "Right click: open, schedule, colour, delete",
+       "13g",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "Delete a conversation: it asks first and says what goes",
+       "13h",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "A new model asks for its folder the first time; another folder by path or Browse",
+       "13r 13s",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "The conversation",
+     [
+      [
+       "y",
+       "Your prompt and the answer each carry a time",
+       "13t",
+       [
+        "T3Term"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "At work: something moves, and the time runs",
+       "13u",
+       [
+        "T3Motion",
+        "T3Term"
+       ],
+       "The face of the agent moves and its word shines ({T3Motion})."
+      ],
+      [
+       "y",
+       "What it did on the way, kept apart from the answer",
+       "13t",
+       [
+        "T3Term:steps"
+       ],
+       "The steps fold into one line and open."
+      ],
+      [
+       "y",
+       "It asks before it runs a command: No, Always here, Allow once",
+       "13ae",
+       [
+        "T3Term:ask"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Without asking, set for one conversation",
+       "13af",
+       [
+        "T3Term:modes"
+       ],
+       "As modes: Manual, Accept edits, Plan, Auto, Bypass permissions."
+      ],
+      [
+       "y",
+       "A slash lists the commands",
+       "13ab",
+       [
+        "T3Term:slash"
+       ],
+       ""
+      ],
+      [
+       "n",
+       "The effort command shows its levels",
+       "13ac",
+       [],
+       ""
+      ],
+      [
+       "y",
+       "Write while it works: send now, or when it has finished",
+       "13w 13y",
+       [
+        "T3Term:typed",
+        "T3Term:queued"
+       ],
+       "Send sends at once. \"When it finishes\" shows only once you have written something."
+      ],
+      [
+       "y",
+       "Sent while it worked: it reads the message at its next step",
+       "13x",
+       [
+        "T3Term:sentnow"
+       ],
+       ""
+      ],
+      [
+       "x",
+       "A change of effort or model while it works asks: stop and change, or when it finishes",
+       "13z",
+       [],
+       "Decided on 28 November: a change applies from your next message; nothing asks."
+      ],
+      [
+       "p",
+       "An edit opens to the lines that changed, a command to what it printed",
+       "13ag 13ah",
+       [
+        "T3Term:diff"
+       ],
+       "An edit opens to its lines ({T3Term:diff}). What a command printed is not drawn."
+      ],
+      [
+       "n",
+       "More: open the page here, close, delete",
+       "13ad",
+       [],
+       ""
+      ],
+      [
+       "p",
+       "A plain shell, no agent",
+       "13au",
+       [
+        "T3Terms"
+       ],
+       "\"pwsh\" is on the Terminal page. Its screen is not drawn."
+      ],
+      [
+       "p",
+       "The agent of a task is the same conversation; its name leads to the task",
+       "13v",
+       [
+        "T3Terms",
+        "T3Work"
+       ],
+       "It stands on the Terminal page with the sign of its group and opens the task. Its terminal view is not drawn."
+      ]
+     ]
+    ],
+    [
+     "Tabs",
+     [
+      [
+       "x",
+       "Tabs like a browser: two rows, then they scroll; hide them; on the right or at the bottom",
+       "13at 13av 13aw 13ax",
+       [],
+       "Replaced by the Terminal page and the pins on the left side."
+      ],
+      [
+       "y",
+       "The terminal's own list of conversations",
+       "13ay 13az",
+       [
+        "T3Terms"
+       ],
+       ""
+      ]
+     ]
+    ],
+    [
+     "Beside the conversation",
+     [
+      [
+       "n",
+       "Changes, by prompt: which files and by how much",
+       "13ak",
+       [],
+       ""
+      ],
+      [
+       "p",
+       "A changed file opens here; right click offers Open with",
+       "13al 13am",
+       [
+        "T3Term:file",
+        "T3Term:filemenu"
+       ],
+       "A file opens in the viewer; its three points and a right click offer Open with ({T3Term:filemenu}). It does not open beside the conversation."
+      ],
+      [
+       "n",
+       "Files, by prompt: yours small, then what was made",
+       "13ar",
+       [],
+       ""
+      ],
+      [
+       "p",
+       "A picture the agent made, beside the conversation, and large with zoom",
+       "13ap 13aq",
+       [
+        "T3Board"
+       ],
+       "Pictures are on the board of the conversation, which zooms. Not beside the terminal."
+      ],
+      [
+       "x",
+       "A web page opened beside the conversation",
+       "13an 13ao",
+       [],
+       "You said Web can go (23 November): you use your own browser."
+      ],
+      [
+       "y",
+       "A file dragged over the terminal: drop on the writing box",
+       "13as",
+       [
+        "T3Term:attached",
+        "T3Term:drop"
+       ],
+       ""
+      ]
+     ]
+    ],
+    [
+     "New here, not in the old Branchy",
+     [
+      [
+       "y",
+       "Two ways to see one conversation: Chat and the plain terminal",
+       "",
+       [
+        "T3Term",
+        "T3Term:raw"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Connect another conversation with @: it asks first, then it reads and only reads",
+       "",
+       [
+        "T3Term:mention",
+        "T3Term:connect",
+        "T3Term:connected"
+       ],
+       "\"Don't ask again\" connects at once from then on."
+      ],
+      [
+       "y",
+       "A face for every model",
+       "",
+       [
+        "Main"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "A board for every conversation, one press away",
+       "16",
+       [
+        "T3Board"
+       ],
+       ""
+      ]
+     ]
+    ]
+   ]
+  },
+  "board": {
+   "title": "Studio",
+   "kicker": "Checklist for row 9",
+   "sub": "Old Branchy: section 16, Studio. Called \"Board\" for a while; it is the Studio again.",
+   "groups": [
+    [
+     "The board",
+     [
+      [
+       "y",
+       "A board with the agent's conversation beside it",
+       "16",
+       [
+        "T3Board"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "One board for each conversation",
+       "",
+       [
+        "T3Board"
+       ],
+       "In the old Branchy a board belonged to a project."
+      ],
+      [
+       "y",
+       "Select and drag; Shift picks more and they move together",
+       "16",
+       [
+        "T3Board",
+        "T3Board:two"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "What is picked goes into the next message",
+       "16a",
+       [
+        "T3Board:two"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Hand: drag the board itself",
+       "16",
+       [
+        "T3Board:hand"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Text: a note where you press",
+       "16",
+       [
+        "T3Board:note"
+       ],
+       ""
+      ],
+      [
+       "x",
+       "Frame: drag one around things",
+       "16",
+       [],
+       "Changed on your word (28 November): a pen circles a part and sends it to the message ({T3Board:pen})."
+      ],
+      [
+       "y",
+       "Zoom with the wheel and with the buttons",
+       "16",
+       [
+        "T3Board"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Remove what is picked",
+       "",
+       [
+        "T3Board"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "What the agent is making shows grey until it is done",
+       "16",
+       [
+        "T3Board"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "The list of boards on the left",
+       "16c",
+       [
+        "T3Board"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "From the board to the terminal and back",
+       "16",
+       [
+        "T3Term",
+        "T3Board"
+       ],
+       ""
+      ]
+     ]
+    ],
+    [
+     "Not here yet",
+     [
+      [
+       "n",
+       "Link: an arrow from one thing to another",
+       "16",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "A small map at the bottom right",
+       "16",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "Library: what the project holds, by kind, with a star",
+       "16b",
+       [],
+       ""
+      ],
+      [
+       "y",
+       "Things made in other programs (Figma, Blender) open there",
+       "16",
+       [
+        "T3Board:rightclick"
+       ],
+       "A right click offers \"Open in Blender\" ({T3Board:rightclick})."
+      ],
+      [
+       "x",
+       "Give another agent access to a board: see it, or edit it",
+       "earlier look",
+       [],
+       "Taken out on your word (27 November): each board stays with its conversation."
+      ]
+     ]
+    ]
+   ]
+  },
+  "group": {
+   "title": "Group",
+   "kicker": "Checklist for row 5",
+   "sub": "Old Branchy: sections 1 (group chat), 2 (board), 4 (new task), 5 (my tasks), 6 (milestone room), 7 (new group), 11 (roles).",
+   "groups": [
+    [
+     "Group chat",
+     [
+      [
+       "y",
+       "A chat for the people of the group",
+       "1",
+       [
+        "T3Group:chat"
+       ],
+       ""
+      ],
+      [
+       "p",
+       "On a message: reply, pin, react, delete",
+       "1s",
+       [
+        "T3Group:chat"
+       ],
+       "Reply, Pin and React. No delete yet."
+      ],
+      [
+       "y",
+       "Pinned messages",
+       "1",
+       [
+        "T3Group:chat",
+        "T3Group:pins"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Emoji",
+       "1o",
+       [
+        "T3Group:chat"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "An answer of an agent shared into the chat, with the agent's face",
+       "1",
+       [
+        "T3Group:chat",
+        "T3Work"
+       ],
+       "Shared with a button under the answer in the task. An agent never writes here by itself."
+      ],
+      [
+       "y",
+       "Who is online, and which agents are at work, beside the chat",
+       "1",
+       [
+        "T3Group:chat"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "A long message wraps and the box grows down",
+       "1v",
+       [
+        "T3Group:chat"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "A person opens to who they are and their role",
+       "1u",
+       [
+        "T3Group:profile"
+       ],
+       "With their subscriptions. Rights switched on or off for one person are not drawn."
+      ],
+      [
+       "y",
+       "What the group is, and its code to join",
+       "1t",
+       [
+        "T3Group:info"
+       ],
+       ""
+      ],
+      [
+       "p",
+       "The readme of the group, and Edit",
+       "1n",
+       [
+        "T3Group:info",
+        "T3Group:setup"
+       ],
+       "One line about the group. No longer text."
+      ],
+      [
+       "n",
+       "Type @ to mention a person",
+       "1r",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "Tasks",
+     [
+      [
+       "p",
+       "Every task of the group in one place",
+       "2",
+       [
+        "T3Group"
+       ],
+       "A list by what a task waits for. Not a board with columns to drag cards across (2c, 2g, 2h, 2i). Say if you want the board back."
+      ],
+      [
+       "y",
+       "Mine, or everyone's",
+       "5 5a",
+       [
+        "T3Group"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Done tasks, and archived ones folded under a line",
+       "5a",
+       [
+        "T3Group:archived"
+       ],
+       ""
+      ],
+      [
+       "n",
+       "Notifications as their own level, a tick to mark one read, pin a task",
+       "5",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "The bell: what one task may notify about",
+       "5b",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "Sections of the board: rename, move, colour, delete with the typed name and a countdown",
+       "2b 2d 2f",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "Milestones: edit, add, delete",
+       "2a 2e",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "New task",
+     [
+      [
+       "y",
+       "New task, over where you are",
+       "4",
+       [
+        "T3Group:newtask"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Who made it answers for it; other people are put on it",
+       "4 4b",
+       [
+        "T3Group",
+        "T3Group:newtask"
+       ],
+       "A crown marks who made it. No \"open task\" that somebody takes, and no role per person."
+      ],
+      [
+       "y",
+       "The agents for it",
+       "4a",
+       [
+        "T3Group:newtask"
+       ],
+       "From the same list of models as everywhere. Who leads is set in the task ({T3Work:setup})."
+      ],
+      [
+       "y",
+       "A tag for the kind of work",
+       "",
+       [
+        "T3Group",
+        "T3Group:newtask"
+       ],
+       ""
+      ],
+      [
+       "n",
+       "A kit for the task",
+       "4",
+       [],
+       "Kits are in Market ({T3Market:kits}). Picking one here is not drawn."
+      ],
+      [
+       "n",
+       "A draft is kept until you cancel or create",
+       "4c",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "Milestone rooms",
+     [
+      [
+       "n",
+       "A room for each milestone: talk, pinned, media, files",
+       "6 6f",
+       [],
+       "Milestones are not in the new look."
+      ],
+      [
+       "p",
+       "Files, with who or which agent made them",
+       "6e",
+       [
+        "T3Group:file",
+        "T3Group:files",
+        "T3Work:files"
+       ],
+       "The files of the chat in the group, the files of a task in the task."
+      ],
+      [
+       "n",
+       "A picture or a PDF opens large, with zoom",
+       "6i 6j",
+       [],
+       ""
+      ],
+      [
+       "p",
+       "Delete a task: the button counts down; it leaves a line; View shows what it cost",
+       "6c 6d 6g",
+       [
+        "T3Group:taskinfo",
+        "T3Group:delete",
+        "T3Group:deletetyped"
+       ],
+       "Delete wants the name of the task typed ({T3Group:delete}); Info shows what it cost ({T3Group:taskinfo}). No countdown, and no line stays behind."
+      ],
+      [
+       "p",
+       "A person's role: change it, it asks first, the button turns while the server works",
+       "6b 6k 6l",
+       [
+        "T3Group:people"
+       ],
+       "The role is changed in People. Asking first and the waiting button are not drawn."
+      ]
+     ]
+    ],
+    [
+     "Create and set up a group",
+     [
+      [
+       "y",
+       "Create a group: name, sign, people",
+       "7 1g",
+       [
+        "T3Group:newgroup"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Invite a person who is on Branchy",
+       "7c 6h",
+       [
+        "T3Group:invite",
+        "T3Group:newgroup"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Invite someone to Branchy by email: an account first, then the group",
+       "7a",
+       [
+        "T3Group:invite"
+       ],
+       "The email stands under People on the left until they have made an account."
+      ],
+      [
+       "y",
+       "What the group allows",
+       "7b",
+       [
+        "T3Group:setup"
+       ],
+       "Which makers of models may work in it."
+      ],
+      [
+       "y",
+       "Go to another of your groups",
+       "1",
+       [
+        "T3Group:info"
+       ],
+       ""
+      ],
+      [
+       "n",
+       "Join a group with its code; invitations sent to you",
+       "1f 1p",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "A subgroup inside a group",
+       "7d",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "Roles",
+     [
+      [
+       "p",
+       "Owner, admin, member, and a guest who only looks",
+       "11",
+       [
+        "T3Group:people"
+       ],
+       "Guest takes the place of Viewer. The table of who may do what is not drawn."
+      ],
+      [
+       "p",
+       "Every page as each role sees it",
+       "role rows",
+       [
+        "T3Group:profile2",
+        "T3Group:people2",
+        "T3Group:people3"
+       ],
+       "People and a person are drawn as an owner, a contributor and a viewer see them. The other pages are not."
+      ]
+     ]
+    ],
+    [
+     "New here, not in the old Branchy",
+     [
+      [
+       "y",
+       "Each person, their subscriptions, and which agents work on what for them",
+       "",
+       [
+        "T3Group:people"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "The same by maker and subscription, with how much is used",
+       "",
+       [
+        "T3Group:agents"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Who is writing",
+       "",
+       [
+        "T3Group:chat"
+       ],
+       ""
+      ],
+      [
+       "x",
+       "Use another person's agent, or share yours",
+       "version 10",
+       [],
+       "Taken out on your word (27 November): everyone sees what the agents do, nobody borrows one."
+      ]
+     ]
+    ]
+   ]
+  },
+  "task": {
+   "title": "A task and its agents",
+   "kicker": "Checklist for row 6",
+   "sub": "Old Branchy: section 3, the task room.",
+   "groups": [
+    [
+     "With a lead",
+     [
+      [
+       "y",
+       "The lead and the agents it started",
+       "3",
+       [
+        "T3Work"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "What each agent was told, its steps and its answer",
+       "3",
+       [
+        "T3Work"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "The lead asks for another agent: accept or deny",
+       "3n",
+       [
+        "T3Work",
+        "T3Work:accepted"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "An agent's question goes to the lead; the lead comes to you only when it must",
+       "",
+       [
+        "T3Work",
+        "T3Work:question"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Stop and resume the lead with its agents",
+       "3o",
+       [
+        "T3Work"
+       ],
+       ""
+      ],
+      [
+       "x",
+       "The lead says it is done: accept or send back",
+       "3z",
+       [],
+       "Taken out on your word (28 November). An answer you have not read says Replied ({T3Work:review})."
+      ],
+      [
+       "y",
+       "Talk between the people on the task",
+       "3a",
+       [
+        "T3Work:talk"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "To the terminal and to the board of the task",
+       "3z",
+       [
+        "T3Work"
+       ],
+       ""
+      ],
+      [
+       "x",
+       "Change the model of an agent, edit its job, delete it, add one under a working lead",
+       "3m 3o 3t 3u 3v 3ab",
+       [],
+       "Taken out on your word (25 November): you talk to the lead only. \"Ask the lead about this\" ({T3Work:agent}) takes their place."
+      ]
+     ]
+    ],
+    [
+     "Each agent on its own",
+     [
+      [
+       "y",
+       "Agents side by side, each its own conversation",
+       "3b 3i",
+       [
+        "T3Work:each",
+        "T3Work:side"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "A folded agent shows its last prompt and answer",
+       "3i",
+       [
+        "T3Work:side"
+       ],
+       ""
+      ],
+      [
+       "p",
+       "Compacting",
+       "3h",
+       [
+        "T3Work:side"
+       ],
+       "The line \"Compacted up to here\" at the top. The moment of compacting is not drawn."
+      ],
+      [
+       "p",
+       "Each on its own before the first prompt; a task with no agent",
+       "3d 3aa",
+       [
+        "T3Work:side"
+       ],
+       "An agent without a prompt shows Start. An empty task is not drawn."
+      ],
+      [
+       "n",
+       "A prompt opens as a pop-up, a file from it on top",
+       "3r 3s",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "Set-up of the task",
+     [
+      [
+       "y",
+       "Before the first message: each on its own, or who leads",
+       "3c",
+       [
+        "T3Work:setup"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "What the agents may do without asking",
+       "",
+       [
+        "T3Work:setup"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "The files of the task",
+       "",
+       [
+        "T3Work:files"
+       ],
+       ""
+      ],
+      [
+       "n",
+       "Add more: what is allowed on this task",
+       "3k 3l",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "What a prompt carries",
+     [
+      [
+       "n",
+       "Files sent with a prompt; plus in the box for files or a folder",
+       "3e 3f",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "Slash: skills and commands",
+       "3g",
+       [],
+       "The terminal has it ({T3Term:slash})."
+      ],
+      [
+       "n",
+       "An agent asks to use a connection",
+       "3q",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "When a subscription runs out",
+     [
+      [
+       "p",
+       "Usage near the limit",
+       "3w",
+       [
+        "T3Work"
+       ],
+       "The percent stands beside the lead. No warning yet."
+      ],
+      [
+       "y",
+       "Used up: the task pauses and nothing runs",
+       "3x",
+       [
+        "T3Work:limit",
+        "T3Work:waited"
+       ],
+       "You wait, or switch. A small tick lets it resume by itself when it is back ({T3Work:limit})."
+      ],
+      [
+       "y",
+       "Go on with another of your own subscriptions or models, with the whole conversation",
+       "",
+       [
+        "T3Work:hand",
+        "T3Work:handed"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "What happens then is chosen in the task, not for the whole group",
+       "",
+       [
+        "T3Work:setup"
+       ],
+       ""
+      ],
+      [
+       "x",
+       "Hand over to an agent another person shares",
+       "version 10",
+       [],
+       "Taken out on your word (27 November)."
+      ],
+      [
+       "y",
+       "Ask the lead about one of its agents",
+       "",
+       [
+        "T3Work:agent"
+       ],
+       ""
+      ]
+     ]
+    ]
+   ]
+  },
+  "people": {
+   "title": "People",
+   "kicker": "Checklist for row 7",
+   "sub": "Old Branchy: section 8 (direct message) and the left side of section 1 (1b to 1m).",
+   "groups": [
+    [
+     "Direct messages",
+     [
+      [
+       "y",
+       "A conversation with one person",
+       "8",
+       [
+        "T3Person"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "People on the left side",
+       "1",
+       [
+        "T3Person"
+       ],
+       "With who is online, who is in a call, and an email while an invitation is open."
+      ],
+      [
+       "y",
+       "React and reply on a message; emoji",
+       "1s 1o",
+       [
+        "T3Person"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Files of the conversation",
+       "8f",
+       [
+        "T3Person:files"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "A file: save, open with, show in folder",
+       "8e",
+       [
+        "T3Person:files",
+        "T3Person:file",
+        "T3Person:video"
+       ],
+       "One viewer on every screen: Download, Open with, Show in folder, Save as, Rename, Copy ({T3Term:filemenu})."
+      ],
+      [
+       "y",
+       "Add people, then Create group",
+       "8b",
+       [
+        "T3Person:add"
+       ],
+       ""
+      ],
+      [
+       "n",
+       "Media of the conversation",
+       "8g",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "The pinned strip",
+       "8a",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "Three dots on a conversation: remove, archive, save; remove asks first",
+       "1b 1c",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "Add a person: requests come one by one; the people you added",
+       "1d 1e",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "Calls",
+     [
+      [
+       "y",
+       "A call, with microphone and headset",
+       "1l 8c",
+       [
+        "T3Home:incall",
+        "T3Person:call",
+        "T3Person:callbig"
+       ],
+       "Headset off also mutes the microphone. The call stays on the left side while you move ({T3Home:incall})."
+      ],
+      [
+       "y",
+       "Share a screen: pick one, see it, then Share",
+       "1m 8d",
+       [
+        "T3Person:sharepick",
+        "T3Person:callshare"
+       ],
+       ""
+      ],
+      [
+       "n",
+       "Microphone and headset chosen from what Windows lists",
+       "1k",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "Someone calls while you are in a call",
+       "1q",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "You",
+     [
+      [
+       "n",
+       "Your status, your name, your picture",
+       "1h 1i 1j",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "New here, not in the old Branchy",
+     [
+      [
+       "y",
+       "A task named in a message opens the task",
+       "",
+       [
+        "T3Person"
+       ],
+       ""
+      ]
+     ]
+    ]
+   ]
+  },
+  "market": {
+   "title": "Market",
+   "kicker": "Checklist for row 8",
+   "sub": "Old Branchy: kits, skills, connections and applications in section 9 (9m to 9r), and the kit of a task (3j, 3p, 3y).",
+   "groups": [
+    [
+     "Kits",
+     [
+      [
+       "y",
+       "Kits: a set of agents with what each one does",
+       "9q",
+       [
+        "T3Market:kits",
+        "T3Market:kit"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "What a kit may use: skills and connections",
+       "9q",
+       [
+        "T3Market:kit"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "The tasks a kit starts with",
+       "",
+       [
+        "T3Market:kit"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Kits from the people of your groups",
+       "9q",
+       [
+        "T3Market:kits"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "A new kit: add its agents",
+       "9r",
+       [
+        "T3Market:newkit",
+        "T3Market:kitnew"
+       ],
+       ""
+      ],
+      [
+       "p",
+       "Use a kit in a task",
+       "3j 3p 3y",
+       [
+        "T3Market:kitfrom",
+        "T3Market:kit"
+       ],
+       "A kit is made from a task ({T3Market:kitfrom}). Picking a kit inside a task and changing it while agents work are not drawn."
+      ]
+     ]
+    ],
+    [
+     "Skills, connections, applications",
+     [
+      [
+       "p",
+       "Skills: the list, make one with a model, from a task or a chat, share with a person",
+       "9o 9p 9af 9ag",
+       [
+        "T3Market:skills",
+        "T3Market:skillwrite",
+        "T3Market:skillmodel",
+        "T3Market:skillfrom"
+       ],
+       "Writing one yourself, with a model, or from a task are drawn. Sharing one with a person is not."
+      ],
+      [
+       "y",
+       "Connections, and one connection with several accounts",
+       "9m 9ae",
+       [
+        "T3Market:conns",
+        "T3Market:connadd"
+       ],
+       ""
+      ],
+      [
+       "y",
+       "Applications on this computer",
+       "9n",
+       [
+        "T3Market:apps",
+        "T3Market:appadd"
+       ],
+       ""
+      ]
+     ]
+    ]
+   ]
+  },
+  "settings": {
+   "title": "Settings",
+   "kicker": "Checklist for row 10",
+   "sub": "Old Branchy: section 10, Settings.",
+   "groups": [
+    [
+     "Settings",
+     [
+      [
+       "p",
+       "Profile, and a change is kept with Save or Discard; the bar shakes when you leave",
+       "10 10a 10b",
+       [
+        "T3Home:me",
+        "T3Settings:account"
+       ],
+       "Name, picture, your tag and how others see you, in a pop-up at your name ({T3Home:me}); Done saves. No bar with Save or Discard."
+      ],
+      [
+       "y",
+       "Voice and screen: microphone, headset, noise reduction",
+       "10c",
+       [
+        "T3Settings:calls"
+       ],
+       "With a camera too."
+      ],
+      [
+       "p",
+       "Notifications, and the bubble",
+       "10d 10k",
+       [
+        "T3Settings:notifications"
+       ],
+       "A notice and a sound for each kind. The bubble is not drawn."
+      ],
+      [
+       "y",
+       "Appearance",
+       "10e",
+       [
+        "T3Looks",
+        "T3Settings:appearance",
+        "T3Settings:paper"
+       ],
+       "Six appearances ({T3Looks}); every board is drawn in the first, Ink."
+      ],
+      [
+       "p",
+       "Files: one Branchy folder, which program opens which kind",
+       "10f",
+       [
+        "T3Settings"
+       ],
+       "Where downloads go and which program opens which kind. One Branchy folder is not drawn."
+      ],
+      [
+       "p",
+       "Agents: work without asking, where the tabs stand",
+       "10g",
+       [
+        "T3Settings:agents"
+       ],
+       "One key opens a new conversation with the model and mode set here ({T3Settings:agents}). Where the tabs stand left with the tabs."
+      ],
+      [
+       "n",
+       "Privacy, with the archived conversations",
+       "10h",
+       [],
+       "Taken out of Settings (2 December): nothing in Branchy archives a conversation any more; a task is archived in its group. Privacy became Account ({T3Settings:account})."
+      ],
+      [
+       "p",
+       "About, and the log of every action",
+       "10i 10l",
+       [
+        "T3Settings:about"
+       ],
+       "The log is a button; its page is not drawn."
+      ],
+      [
+       "p",
+       "Change your picture: place and size it",
+       "10j",
+       [
+        "T3Home:me"
+       ],
+       "The button is there. Placing and sizing the picture is not drawn."
+      ]
+     ]
+    ]
+   ]
+  },
+  "all": {
+   "title": "What the old Branchy does, and what is here",
+   "kicker": "Checklist for the whole page",
+   "sub": "Every function of the old Branchy, part by part. One list stands left of each row; this one adds what has no row yet.",
+   "groups": [
+    [
+     "Mark, signs and colours",
+     [
+      [
+       "y",
+       "The Branchy mark",
+       "12",
+       [
+        "Main"
+       ],
+       ""
+      ],
+      [
+       "n",
+       "The working word whose letters turn into signs",
+       "3",
+       [],
+       "In this look the face of the agent moves instead ({T3Motion}). Say if you want the letters back."
+      ],
+      [
+       "p",
+       "Colour sets: grey, black, white, purple, glass, warm, green",
+       "14 14a–14f",
+       [
+        "T3Looks",
+        "T3Settings:appearance"
+       ],
+       "Six appearances now: Ink, Graphite, Midnight, Moss, Paper, Sand ({T3Looks}). Purple, glass and the others of the old Branchy are not among them."
+      ]
+     ]
+    ],
+    [
+     "Account and server",
+     [
+      [
+       "p",
+       "Sign in, create an account, choose or host the server",
+       "",
+       [
+        "T3Settings:account",
+        "T3Settings:twostep",
+        "T3Settings:about"
+       ],
+       "Sign-in, two-step sign-in and where Branchy runs are in Settings ({T3Settings:account}, {T3Settings:about}). The first sign-in and making an account are not drawn."
+      ],
+      [
+       "n",
+       "What a person sees the first time",
+       "",
+       [],
+       ""
+      ]
+     ]
+    ],
+    [
+     "How it hangs together",
+     [
+      [
+       "n",
+       "One picture of how groups, tasks, agents and conversations connect",
+       "15",
+       [],
+       ""
+      ],
+      [
+       "n",
+       "The data diagram: what is stored and how it connects",
+       "",
+       [],
+       "Asked for on 22 November, not drawn yet."
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "kick": {
+  "home": [
+   "T3Home"
+  ],
+  "term": [
+   "T3Terms",
+   "T3Term"
+  ],
+  "board": [
+   "T3Board"
+  ],
+  "group": [
+   "T3Group"
+  ],
+  "task": [
+   "T3Work"
+  ],
+  "people": [
+   "T3Person"
+  ],
+  "market": [
+   "T3Market"
+  ],
+  "settings": [
+   "T3Settings"
+  ]
+ }
+}

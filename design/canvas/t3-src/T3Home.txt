@@ -1,0 +1,269 @@
+@title Home in the third look: a greeting, one box, what waits for you, your schedules
+@props start
+@css
+.box{transition:border-color .12s ease}
+.box:focus-within{border-color:$strong}
+.knob{transition:transform .16s $out,background-color .12s ease}
+.b.line[aria-expanded="true"]{background:$pick;border-color:$strong;color:$t1}
+.cell{display:flex;align-items:center;justify-content:center;width:30px;height:28px;margin:1px 2px;box-sizing:border-box;border-radius:6px;border:1px solid transparent;font-size:12px;text-align:center;transition:background-color .12s ease,color .12s ease,transform .16s $out}
+.cell:active{transform:scale(.94)}
+.cell[aria-pressed="true"]{background:$t1;font-weight:600}
+.day{display:flex;align-items:center;justify-content:center;width:30px;height:28px;margin:0 2px;box-sizing:border-box;border-radius:6px;border:1px solid $frame;color:$t4;font-size:12px;font-weight:500;text-align:center;transition:background-color .12s ease,color .12s ease,border-color .12s ease,transform .16s $out}
+.day:active{transform:scale(.94)}
+.day[aria-pressed="true"]{background:$strong;border-color:$strong;color:$t1}
+@media (hover:hover) and (pointer:fine){.cell[aria-pressed="false"]:hover{background:$pick}.day:hover{border-color:$strong;color:$t1}}
+@media (prefers-reduced-motion:reduce){.cell:active,.day:active{transform:none}}
+@body
+<div style="position: relative; display: flex; height: 900px; overflow: hidden; background: $ground; color: $t2; font-family: $font; font-size: 13px; line-height: 1.5; letter-spacing: -0.003em; color-scheme: dark; -webkit-font-smoothing: antialiased">
+<dc-import name="T3Rail" place="home" small="{{railSmall}}" w="{{railW}}" open="{{railOpen}}" call="{{railCall}}" hint-size="240px,900px"></dc-import>
+<main style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; margin: 8px 8px 8px 0; border: 1px solid $hair; border-radius: 10px; background: $panel; overflow: hidden">
+<div class="scroll" style="flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 0 24px 32px">
+<div style="max-width: 680px; margin: 0 auto; padding-top: 84px">
+
+<h1 style="margin: 0 0 22px; font-family: $serif; font-size: 40px; font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; color: $t1; text-wrap: balance">{{hello}}</h1>
+
+<div class="box" style="border: 1px solid $frame; border-radius: 12px; background: $lift">
+<textarea rows="2" aria-label="Message to a model" placeholder="Ask anything, or describe a task…" value="{{draft}}" onChange="{{typeDraft}}" onKeyDown="{{keyDraft}}" style="display: block; width: 100%; box-sizing: border-box; background: none; border: 0; outline: none; resize: none; padding: 14px 16px 4px; font-size: 14px; line-height: 1.55; color: $t1"></textarea>
+<div style="display: flex; align-items: center; gap: 4px; padding: 6px 8px 8px">
+<button class="ic" aria-label="Add a file" data-tip="Add a file" onClick="{{addFile}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<span style="position: relative; display: inline-flex">
+<button class="b" aria-haspopup="dialog" aria-expanded="{{open}}" onClick="{{toggle}}" style="padding: 0 8px 0 5px; color: $t2"><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{model}}" size="20" hint-size="20px,20px"></dc-import></span>{{model}}<sc-if value="{{hasMark}}" hint-placeholder-val="{{false}}"><span aria-label="{{markTip}}" style="margin-left: -2px; font-size: 12px; font-weight: 400; color: $t3">“{{mark}}”</span></sc-if><span style="font-weight: 400; color: $t4">{{effort}}</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{open}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 0; top: calc(100% + 6px); z-index: 12"><dc-import name="T3Models" cur="{{model}}" acct="{{acct}}" many="{{many}}" on-pick="{{pick}}" from="top left" tall="400px" hint-size="300px,400px"></dc-import></div></sc-if>
+</span>
+<span style="flex: 1"></span>
+<a class="b main" href="{{sendHref}}" onClick="{{send}}" style="padding: 0 12px">Send</a>
+</div>
+</div>
+
+<sc-if value="{{hasWaits}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: center; gap: 8px; height: 28px; margin-top: 40px; font-size: 12px; font-weight: 500; color: $t4">Waiting for you<span class="num" style="font-weight: 400">{{waitCount}}</span></div>
+<sc-for list="{{waits}}" as="c" hint-placeholder-count="3">
+<a class="row" href="{{c.href}}" style="display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 12px; align-items: center; height: 42px; margin: 0 -10px; padding: 0 10px; border-radius: 8px; white-space: nowrap">
+<span style="display: block; width: 24px; height: 24px"><dc-import name="T3Face" who="{{c.model}}" size="24" state="{{c.face}}" hint-size="24px,24px"></dc-import></span>
+<span class="cut"><span style="font-weight: 500; color: $t1">{{c.title}}</span><sc-if value="{{c.inGroup}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; margin-left: 8px; border-radius: 4px; background: $pick; color: $t3; font-size: 9px; font-weight: 600; vertical-align: 1px">{{c.mark}}</span></sc-if><span style="margin-left: 10px; color: $t3">{{c.what}}</span><span class="mono" style="margin-left: 6px; font-size: 12px; color: $t2">{{c.cmd}}</span></span>
+<span class="badge ask">{{c.badge}}</span>
+</a>
+</sc-for>
+</sc-if>
+
+<div style="display: flex; align-items: center; gap: 8px; height: 28px; margin-top: {{schedTop}}; font-size: 12px; font-weight: 500; color: $t4"><span style="flex: 1">Schedules</span><button class="b" aria-haspopup="dialog" onClick="{{addNew}}" style="height: 24px; padding: 0 8px; font-size: 12px">Add</button></div>
+<sc-for list="{{scheds}}" as="c" hint-placeholder-count="4">
+<div class="row" style="display: grid; grid-template-columns: minmax(0, 1fr) 26px; column-gap: 14px; align-items: center; height: 42px; margin: 0 -10px; padding: 0 10px; border-radius: 8px; white-space: nowrap; opacity: {{c.op}}; transition: opacity .16s ease, background-color .12s ease">
+<button aria-haspopup="dialog" aria-label="{{c.label}}" onClick="{{c.open}}" style="display: grid; grid-template-columns: 70px 112px minmax(0, 1fr) 20px; column-gap: 14px; align-items: center; min-width: 0; height: 42px; white-space: nowrap">
+<span class="mono" style="font-size: 13px; color: $t1">{{c.time}}<span style="margin-left: 5px; color: $t4">{{c.more}}</span></span>
+<span>
+<sc-if value="{{c.isWeek}}" hint-placeholder-val="{{true}}"><span aria-label="{{c.daysLabel}}" style="display: inline-flex"><sc-for list="{{c.days}}" as="d" hint-placeholder-count="7"><span aria-hidden="true" style="width: 16px; text-align: center; font-size: 11px; font-weight: 500; color: {{d.fg}}; box-shadow: {{d.today}}">{{d.l}}</span></sc-for></span></sc-if>
+<sc-if value="{{c.isDate}}" hint-placeholder-val="{{false}}"><span class="num" style="font-size: 12px; color: $t2">{{c.date}}</span></sc-if>
+</span>
+<span class="cut" style="color: $t2">{{c.text}}</span>
+<span style="display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{c.model}}" size="20" state="{{c.face}}" hint-size="20px,20px"></dc-import></span>
+</button>
+<button role="switch" aria-checked="{{c.on}}" aria-label="{{c.swLabel}}" onClick="{{c.flip}}" style="width: 26px; height: 14px; border-radius: 7px; background: {{c.track}}; transition: background-color .12s ease"><span class="knob" aria-hidden="true" style="display: block; width: 10px; height: 10px; margin: 2px; border-radius: 50%; background: {{c.knob}}; transform: {{c.at}}"></span></button>
+</div>
+</sc-for>
+
+<div style="margin-top: 30px; padding-top: 16px; border-top: 1px solid $hair; font-size: 12px; color: $t3">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 34px">
+<sc-for list="{{subs}}" as="u" hint-placeholder-count="3">
+<span aria-label="{{u.tip}}" style="display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap"><span class="cut" style="flex: 0 1 auto">{{u.name}}<sc-if value="{{u.hasMark}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="margin-left: 5px; font-size: 12px; color: $t2">“{{u.mark}}”</span></sc-if></span><sc-if value="{{u.hasMeter}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="flex: none; width: 44px; height: 3px; border-radius: 2px; background: $frame; overflow: hidden"><span style="display: block; width: {{u.w}}; height: 3px; background: {{u.bg}}"></span></span><span class="mono" style="flex: none; font-size: 11px; color: {{u.fg}}">{{u.use}}</span></sc-if><sc-if value="{{u.hasModels}}" hint-placeholder-val="{{false}}"><span class="cut" style="flex: 1 1 0; min-width: 0; font-size: 12px; color: $t4">{{u.models}}</span></sc-if><sc-if value="{{u.hasNote}}" hint-placeholder-val="{{false}}"><span style="flex: none; margin-left: -2px; font-size: 12px; color: $t4">{{u.note}}</span></sc-if></span>
+</sc-for>
+</div>
+<sc-if value="{{hasMoreSubs}}" hint-placeholder-val="{{false}}"><button class="b" aria-expanded="{{allSubsS}}" onClick="{{flipSubs}}" style="margin: 10px 0 0 -10px; height: 26px; font-size: 12px; color: $t4">{{moreSubs}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: {{subsTurn}}; transition: transform .16s $out"><path d="M6 9l6 6 6-6"></path></svg></button></sc-if>
+</div>
+
+</div>
+</div>
+</main>
+<sc-if value="{{open}}" hint-placeholder-val="{{false}}"><button aria-label="Close the list of models" onClick="{{toggle}}" style="position: absolute; inset: 0; z-index: 5; cursor: default"></button></sc-if>
+
+<sc-if value="{{dOpen}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding-top: 130px">
+<button class="shade" aria-label="Close without saving" onClick="{{dCancel}}" style="position: absolute; inset: 0; background: rgba(0,0,0,.6); cursor: default"></button>
+<div class="dlg" role="dialog" aria-modal="true" aria-label="{{dLabel}}" style="position: relative; width: 600px; box-sizing: border-box; border: 1px solid $frame; border-radius: 12px; background: $raised; box-shadow: 0 24px 64px rgba(0,0,0,.7)">
+<sc-if value="{{dPop}}" hint-placeholder-val="{{false}}"><button aria-label="Close the list" onClick="{{dClosePop}}" style="position: absolute; inset: -600px; z-index: 2; cursor: default"></button></sc-if>
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 10px 0 16px; font-size: 12px; color: $t3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2"></path></svg><span style="color: $t1">{{dTitle}}</span><span class="num" style="flex: 1; color: $t4">{{dRan}}</span><sc-if value="{{dIsOld}}" hint-placeholder-val="{{false}}"><a class="b" href="{{dConvHref}}" style="height: 26px; padding: 0 6px 0 9px; font-size: 13px; font-weight: 400">Open its conversation<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a></sc-if><button class="ic" aria-label="Close" onClick="{{dCancel}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.77" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div style="padding: 4px 16px 0">
+<textarea rows="3" aria-label="What it should do" placeholder="What should it do…" value="{{dText}}" onChange="{{dType}}" style="display: block; width: 100%; box-sizing: border-box; background: none; border: 0; outline: none; resize: none; padding: 4px 0 10px; font-size: 15px; line-height: 1.55; color: $t1"></textarea>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; padding: 12px 16px; border-top: 1px solid $frame; white-space: nowrap">
+<span style="position: relative; display: inline-flex">
+<button class="b line" aria-haspopup="dialog" aria-expanded="{{dAgentOpen}}" aria-label="{{dAgentLabel}}" data-tip="Agent" onClick="{{dOpenAgent}}" style="padding: 0 8px 0 4px"><span style="flex: none; display: block; width: 20px; height: 20px"><dc-import name="T3Face" who="{{dModel}}" size="20" hint-size="20px,20px"></dc-import></span>{{dModel}}<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{dIsAgent}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 0; top: calc(100% + 6px); z-index: 3"><dc-import name="T3Models" cur="{{dModel}}" many="{{many}}" on-pick="{{dPickModel}}" from="top left" tall="330px" hint-size="300px,330px"></dc-import></div></sc-if>
+</span>
+<span style="position: relative; display: inline-flex">
+<button class="b line" aria-haspopup="dialog" aria-expanded="{{dDayOpen}}" aria-label="{{dDayLabel}}" data-tip="Day" onClick="{{dOpenDay}}" style="padding: 0 10px 0 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"></path></svg><span class="num">{{dDayWord}}</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{dIsDay}}" hint-placeholder-val="{{false}}">
+<div class="pop" role="dialog" aria-label="Day" style="position: absolute; left: 0; top: calc(100% + 6px); z-index: 3; width: 260px; box-sizing: border-box; padding: 8px 10px 12px; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top left">
+<div style="display: flex; align-items: center; gap: 2px; height: 28px"><span class="num" style="flex: 1; padding-left: 8px; font-weight: 500; color: $t1">{{dMonth}}</span><button class="ic" aria-label="The month before" data-tip="Earlier" onClick="{{dPrevMonth}}" style="width: 26px; height: 26px; opacity: {{dPrevOp}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button><button class="ic" aria-label="The next month" data-tip="Later" onClick="{{dNextMonth}}" style="width: 26px; height: 26px; opacity: {{dNextOp}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
+<div class="num" style="display: grid; grid-template-columns: repeat(7, 34px); padding-top: 2px">
+<sc-for list="{{dHeads}}" as="h" hint-placeholder-count="7"><span aria-hidden="true" style="height: 24px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: $t4">{{h.l}}</span></sc-for>
+<sc-for list="{{dCells}}" as="c" hint-placeholder-count="35"><button class="cell" aria-label="{{c.label}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="color: {{c.fg}}; border-color: {{c.line}}; visibility: {{c.vis}}; pointer-events: {{c.pe}}">{{c.d}}</button></sc-for>
+</div>
+<div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid $frame">
+<div style="display: flex; align-items: center; gap: 2px; height: 24px; margin-bottom: 6px"><span style="flex: 1; padding-left: 8px; font-size: 12px; font-weight: 500; color: $t4">Or every week</span><button class="tab" aria-pressed="{{dIsWeekdays}}" onClick="{{dWeekdays}}" style="height: 22px; padding: 0 7px; font-size: 12px">Weekdays</button><button class="tab" aria-pressed="{{dIsEveryDay}}" onClick="{{dEveryDay}}" style="height: 22px; padding: 0 7px; font-size: 12px">Every day</button></div>
+<div role="group" aria-label="Days of the week" style="display: grid; grid-template-columns: repeat(7, 34px)">
+<sc-for list="{{dDays}}" as="d" hint-placeholder-count="7"><button class="day" aria-pressed="{{d.on}}" aria-label="{{d.name}}" data-tip="{{d.name}}" onClick="{{d.flip}}">{{d.l}}</button></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</span>
+<span style="position: relative; display: inline-flex">
+<button class="b line" aria-haspopup="dialog" aria-expanded="{{dTimeOpen}}" aria-label="{{dTimeLabel}}" data-tip="Time" onClick="{{dOpenTime}}" style="padding: 0 10px 0 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="2.57" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2"></path></svg><span class="{{dTimeCls}}" style="font-size: {{dTimeSize}}">{{dTimeWord}}</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="$t4" stroke-width="3.27" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{dIsTime}}" hint-placeholder-val="{{false}}">
+<div class="pop" role="dialog" aria-label="Times" style="position: absolute; left: 0; top: calc(100% + 6px); z-index: 3; width: 168px; box-sizing: border-box; padding: 4px 0 0; border: 1px solid $frame; border-radius: 10px; background: $raised; box-shadow: 0 12px 32px rgba(0,0,0,.55); transform-origin: top left">
+<sc-for list="{{dTimes}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; height: 30px; padding: 0 6px 0 12px"><span class="mono" style="flex: 1; font-size: 13px; color: $t1">{{t.at}}</span><sc-if value="{{t.canDrop}}" hint-placeholder-val="{{true}}"><button class="ic" aria-label="{{t.dropLabel}}" data-tip="Remove" onClick="{{t.drop}}" style="width: 24px; height: 24px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div>
+</sc-for>
+<div style="display: flex; align-items: center; gap: 6px; height: 36px; margin-top: 4px; padding: 0 6px 0 12px; border-top: 1px solid $frame"><input class="mono" type="text" aria-label="Another time" placeholder="00:00" autocomplete="off" spellcheck="false" value="{{dNewTime}}" onChange="{{dTypeTime}}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; padding: 0; font-size: 13px; color: $t1"><button class="b" onClick="{{dAddTime}}" style="height: 24px; padding: 0 8px; font-size: 12px; opacity: {{dAddOp}}">Add</button></div>
+</div>
+</sc-if>
+</span>
+<span role="status" class="num" style="flex: 1 0 auto; padding-left: 6px; text-align: right; font-size: 12px; color: $t3">{{dNext}}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 12px; border-top: 1px solid $frame">
+<sc-if value="{{dIsOld}}" hint-placeholder-val="{{false}}"><button class="b bad" onClick="{{dRemove}}">Remove</button></sc-if>
+<span style="flex: 1"></span>
+<button class="b" onClick="{{dCancel}}">Cancel</button>
+<button class="{{dSaveCls}}" onClick="{{dSave}}" style="padding: 0 12px">{{dSaveWord}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+@logic
+renderVals() {
+const pr = this.props || {};
+// Home, drawn with what the new sources gave: the page is a panel inside the window (Linear), one calm column and a serif
+// greeting (Hermes), faces that show what their agent does (OpenBot's living characters, in Branchy's own points).
+// What waits for him is named by one word on a soft red ground: Approve (it wants his go-ahead), Asks (a question),
+// Replied (it answered and he has not opened it). The faces live a little: the ones that ask blink, the others now and then.
+// A schedule keeps the row he liked: the time, the week with its days lit (today underlined), the text, the face, a switch.
+// A press on the row, or Add, opens one dialog drawn like "New task" of a group: the text without a box, under it one button
+// each for the agent (the list of models), the day (a calendar, or days of the week) and the time (one, or several), then a
+// line that says when it runs next. The switch of a row only switches. Two subscriptions of the same kind carry a mark.
+// Today is Friday 27 November 2026, 09:12.
+const blank = { id: 'new', days: [0, 1, 2, 3, 4], date: '', times: ['09:00'], what: '', model: 'Fable 5.2', ran: '' };
+const base = [
+{ id: 'morning', days: [0, 1, 2, 3, 4], date: '', times: ['08:00'], what: 'Morning check of the store', model: 'Haiku 5.5', ran: 'Ran today at 08:00' },
+{ id: 'usage', days: [0, 3], date: '', times: ['09:30', '15:30'], what: 'Collect the usage numbers', model: 'Sol 6.1', ran: 'Ran yesterday at 15:30' },
+{ id: 'report', days: [4], date: '', times: ['18:00'], what: 'Weekly report for Client product A', model: 'Fable 5.2', ran: 'Ran on Fri 20 Nov' },
+{ id: 'cert', days: [], date: '3 Dec', times: ['10:00'], what: 'Renew the test certificate', model: 'Sonnet 5.5', ran: '' }
+];
+const long = 'Check that the shop still answers and that a test order goes through. Tell me only when something is wrong.';
+const pre = {
+pick: { open: true }, folded: { folded: true }, narrow: { railW: 188 }, quiet: { quiet: true },
+sched: { ed: { ...blank, what: long, model: 'Haiku 5.5', days: [], date: '4 Dec' }, pop: 'day', month: 1 },
+edit: { ed: { ...base[0] } },
+times: { ed: { ...base[0], times: ['08:00', '13:00', '18:00'] }, pop: 'time' },
+subs: { many: true, open: true, acct: 'Claude Max 2' },
+subsmore: { many: true, lots: true }, subsall: { many: true, lots: true, allSubs: true },
+lists: { railOpen: 'lists' }, rowmenu: { railOpen: 'menu:signal' }, info: { railOpen: 'info:store' }, del: { railOpen: 'del:store' },
+gmenu: { railOpen: 'gmenu:groupA' }, pmenu: { railOpen: 'pmenu:lena' }, pdel: { railOpen: 'pdel:lena' }, gdel: { railOpen: 'gdel:groupA' }, me: { railOpen: 'me' }, incall: { railCall: 'tim' }
+};
+const s = { open: false, folded: false, quiet: false, many: false, lots: false, allSubs: false, railOpen: '', railCall: '', model: 'Fable 5.2', acct: '', off: ['cert'], draft: '', ed: null, pop: '', month: 0, newTime: '', gone: [], changed: {}, added: [], ...(pre[pr.start] || {}), ...(this.state || {}) };
+const text = (v, or) => (typeof v === 'string' ? v : or);
+const waits = (s.quiet ? [] : [
+['signal-miner', 'Sol 6.1', false, 'wants to run', 'docker compose up -d postgres', 'Approve', 'PopT3TermAsk.dc.html'],
+['Checkout screen redesign', 'Fable 5.2', true, 'asks whether Sol 6.1 may join for the delivery block', '', 'Asks', 'T3Work.dc.html'],
+['Address form', 'Opus 5.5', true, 'The form is built. 9 tests pass.', '', 'Replied', 'PopT3WorkReview.dc.html']
+]).map((w) => ({ title: w[0], model: w[1], inGroup: w[2], mark: w[2] ? 'A' : '', what: w[3], cmd: w[4], badge: w[5], href: w[6], face: w[5] === "Replied" ? "" : "ask" }));
+// the subscriptions, as the list of models names them: name, mark, percent used, a note, its models
+const claude = ['Fable 5.2', 'Opus 5.5', 'Sonnet 5.5', 'Haiku 5.5'];
+const gpt = ['Sol 6.1', 'Terra 6.1'];
+const accounts = (s.many ? [['Claude Max', '1', 82, '', claude], ['Claude Max', '2', 12, '', claude], ['ChatGPT Pro', '1', 100, 'back 14:00', gpt], ['ChatGPT Pro', 'work', 35, '', gpt]] : [['Claude Max', '', 82, '', claude], ['ChatGPT Pro', '', 40, '', gpt]])
+.concat([['Gemini', '', 12, '', ['Gemini 3.1 Pro', 'Gemini 3.5 Flash']]])
+.concat(s.lots ? [['Claude Pro', 'client', 40, '', claude], ['ChatGPT Plus', '', 64, '', gpt], ['Gemini', 'studio', 5, '', ['Gemini 3.1 Pro']], ['SuperGrok', '', 22, '', ['Grok']], ['Mistral Pro', '', 9, '', ['Mistral']]] : []);
+// the strip of subscriptions under the page: three in a row, two rows; what does not fit waits behind one line that opens it
+const subRoom = 6;
+const idOf = (a) => a[0] + (a[1] ? ' ' + a[1] : '');
+const mine = accounts.find((a) => idOf(a) === s.acct && a[4].includes(s.model)) || accounts.find((a) => a[4].includes(s.model));
+// the week starts on Monday
+const letters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const short = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const months = [{ name: 'November 2026', short: 'Nov', first: 6, len: 30, today: 27 }, { name: 'December 2026', short: 'Dec', first: 1, len: 31, today: 0 }];
+const today = 4; const nowTime = '09:12';
+const isWeekdays = (d) => d.length === 5 && [0, 1, 2, 3, 4].every((x) => d.includes(x));
+const daysWord = (d) => (d.length === 7 ? 'Every day' : isWeekdays(d) ? 'Weekdays' : d.length === 0 ? 'No day yet' : d.slice().sort().map((x) => short[x]).join(', '));
+const dateIn = (n) => { const day = 27 + n; return day <= 30 ? day + ' Nov' : (day - 30) + ' Dec'; };
+const weekdayOf = (date) => { const m = months.find((x) => date.endsWith(x.short)); return m ? short[(m.first + parseInt(date, 10) - 1) % 7] : ''; };
+const dateWord = (date) => weekdayOf(date) + ' ' + date;
+const timesWord = (t) => (t.length === 0 ? 'No time yet' : t.length <= 2 ? t.slice().sort().join(', ') : t.length + ' times');
+const nextOf = (k) => {
+if (!k.times.length) return 'Pick a time';
+const times = k.times.slice().sort();
+if (k.date) return 'Runs once: ' + dateWord(k.date) + ', ' + times.join(' and ');
+if (!k.days.length) return 'Pick a day';
+for (let n = 0; n < 8; n += 1) { const d = (today + n) % 7; const t = n === 0 ? times.find((x) => x > nowTime) : times[0]; if (k.days.includes(d) && t) return 'Next: ' + (n === 0 ? 'today' : n === 1 ? 'tomorrow' : short[d] + ' ' + dateIn(n)) + ', ' + t; }
+return '';
+};
+const list = base.concat(s.added).filter((k) => !s.gone.includes(k.id)).map((k) => ({ ...k, ...(s.changed[k.id] || {}) }));
+const scheds = list.map((k) => {
+const on = !s.off.includes(k.id);
+const times = k.times.slice().sort();
+const when = (k.date ? dateWord(k.date) : daysWord(k.days)) + ' at ' + times.join(' and ');
+return { time: times[0] || '', more: times.length > 1 ? '+' + (times.length - 1) : '', isWeek: !k.date, isDate: !!k.date, date: k.date ? dateWord(k.date) : '', text: k.what, model: k.model, face: on ? '' : 'rest',
+days: k.date ? [] : letters.map((l, i) => ({ l, fg: k.days.includes(i) ? '$t1' : '#45474e', today: i === today ? '0 1px 0 ' + (k.days.includes(i) ? '$t1' : '#45474e') : 'none' })),
+daysLabel: k.date ? '' : k.days.slice().sort().map((i) => names[i]).join(', '),
+label: k.what + ', ' + when + '. Open it',
+on: on ? 'true' : 'false', op: on ? '1' : '.6', track: on ? '$t1' : '$strong', knob: on ? '$ground' : '$t2', at: on ? 'translateX(12px)' : 'translateX(0)', swLabel: k.what + ', ' + (on ? 'on' : 'off'),
+open: () => this.setState({ ed: { ...blank, ...k }, pop: '', newTime: '' }),
+flip: () => this.setState({ off: on ? s.off.concat(k.id) : s.off.filter((x) => x !== k.id) }) };
+});
+// the dialog of one schedule: a new one, or a saved one
+const ed = s.ed;
+const pop = ed ? s.pop : '';
+const setEd = (p) => this.setState({ ed: { ...ed, ...p } });
+const flipPop = (name, more) => () => this.setState({ pop: pop === name ? '' : name, ...(more || {}) });
+const close = { ed: null, pop: '', newTime: '' };
+const canSave = !!ed && ed.what.trim().length > 0 && ed.times.length > 0 && (!!ed.date || ed.days.length > 0);
+const month = months[s.month] || months[0];
+const newTime = s.newTime.trim();
+const timeOk = /^([01]?\d|2[0-3]):[0-5]\d$/.test(newTime);
+const none = () => {};
+const few = !!ed && ed.times.length > 0 && ed.times.length <= 2;
+const dlg = ed ? {
+dLabel: ed.id === 'new' ? 'New schedule' : 'Schedule: ' + ed.what, dTitle: ed.id === 'new' ? 'New schedule' : 'Schedule',
+dText: ed.what, dType: (e) => setEd({ what: e.target.value }),
+dClosePop: () => this.setState({ pop: '' }),
+dModel: ed.model, dAgentLabel: 'Agent: ' + ed.model, dOpenAgent: flipPop('agent'), dPickModel: (m) => this.setState({ ed: { ...ed, model: text(m, ed.model) }, pop: '' }),
+dDayWord: ed.date ? dateWord(ed.date) : daysWord(ed.days), dDayLabel: 'Day: ' + (ed.date ? dateWord(ed.date) : daysWord(ed.days)), dOpenDay: flipPop('day', { month: ed.date.endsWith('Dec') ? 1 : 0 }),
+dMonth: month.name, dPrevMonth: () => this.setState({ month: 0 }), dNextMonth: () => this.setState({ month: 1 }), dPrevOp: s.month === 0 ? '.35' : '1', dNextOp: '1',
+dHeads: letters.map((l) => ({ l })),
+dCells: Array.from({ length: month.first + month.len }, (x, i) => {
+const d = i - month.first + 1; const real = d > 0; const past = real && month.today > 0 && d < month.today; const key = d + ' ' + month.short; const on = real && ed.date === key;
+return { d: real ? String(d) : '', vis: real ? 'visible' : 'hidden', pe: past ? 'none' : 'auto', label: real ? dateWord(key) + (on ? ', chosen' : '') : '', on: on ? 'true' : 'false', fg: on ? '$ground' : past ? '#45474e' : '$t2', line: real && d === month.today && !on ? '$strong' : 'transparent',
+pick: () => { if (real && !past) setEd({ date: on ? '' : key, days: [] }); } };
+}),
+dDays: letters.map((l, i) => { const on = !ed.date && ed.days.includes(i); return { l, name: names[i], on: on ? 'true' : 'false', flip: () => setEd({ date: '', days: on ? ed.days.filter((x) => x !== i) : (ed.date ? [i] : ed.days.concat(i)) }) }; }),
+dIsWeekdays: !ed.date && isWeekdays(ed.days) ? 'true' : 'false', dWeekdays: () => setEd({ date: '', days: [0, 1, 2, 3, 4] }),
+dIsEveryDay: !ed.date && ed.days.length === 7 ? 'true' : 'false', dEveryDay: () => setEd({ date: '', days: [0, 1, 2, 3, 4, 5, 6] }),
+dTimeWord: timesWord(ed.times), dTimeLabel: 'Time: ' + timesWord(ed.times), dTimeCls: few ? 'mono' : 'num', dTimeSize: few ? '12px' : '13px', dOpenTime: flipPop('time'),
+dTimes: ed.times.slice().sort().map((t) => ({ at: t, canDrop: ed.times.length > 1, dropLabel: 'Take ' + t + ' away', drop: () => setEd({ times: ed.times.filter((x) => x !== t) }) })),
+dNewTime: s.newTime, dTypeTime: (e) => this.setState({ newTime: e.target.value }), dAddOp: timeOk ? '1' : '.45',
+dAddTime: () => { const t = newTime.length === 4 ? '0' + newTime : newTime; if (timeOk && !ed.times.includes(t)) this.setState({ ed: { ...ed, times: ed.times.concat(t) }, newTime: '' }); },
+dNext: nextOf(ed), dRan: ed.ran,
+dIsOld: ed.id !== 'new', dRemove: () => this.setState({ gone: s.gone.concat(ed.id), ...close }),
+dCancel: () => this.setState(close),
+dSaveCls: canSave ? 'b main' : 'b line', dSaveWord: ed.id === 'new' ? 'Add' : 'Save',
+dSave: () => { if (!canSave) return; const k = { ...ed, what: ed.what.trim() };
+if (ed.id === 'new') this.setState({ added: s.added.concat([{ ...k, id: 'x' + s.added.length }]), ...close });
+else this.setState({ changed: { ...s.changed, [ed.id]: k }, ...close }); }
+} : { dLabel: '', dTitle: '', dText: '', dType: none, dClosePop: none, dModel: 'Fable 5.2', dAgentLabel: '', dOpenAgent: none, dPickModel: none, dDayWord: '', dDayLabel: '', dOpenDay: none, dMonth: '', dPrevMonth: none, dNextMonth: none, dPrevOp: '1', dNextOp: '1', dHeads: [], dCells: [], dDays: [], dIsWeekdays: 'false', dWeekdays: none, dIsEveryDay: 'false', dEveryDay: none, dTimeWord: '', dTimeLabel: '', dTimeCls: 'mono', dTimeSize: '12px', dOpenTime: none, dTimes: [], dNewTime: '', dTypeTime: none, dAddOp: '.45', dAddTime: none, dNext: '', dRan: '', dIsOld: false, dRemove: none, dCancel: none, dSaveCls: 'b line', dSaveWord: 'Add', dSave: none };
+return {
+railSmall: s.folded ? 'true' : 'false', railW: String(s.railW || 240), hello: 'Good morning, Erich', effort: 'High', sendHref: 'T3Term.dc.html', dConvHref: 'T3Terms.dc.html',
+draft: s.draft, typeDraft: (e) => this.setState({ draft: e.target.value }),
+model: s.model, open: !!s.open, toggle: () => this.setState({ open: !s.open }), pick: (m, a) => this.setState({ model: text(m, s.model), acct: text(a, ''), open: false }),
+many: s.many ? 'true' : 'false', acct: mine ? idOf(mine) : '', hasMark: !!(mine && mine[1]), mark: mine ? mine[1] : '', markTip: mine ? 'On ' + mine[0] + ' ' + mine[1] : '',
+hasWaits: waits.length > 0, waits, waitCount: String(waits.length), schedTop: waits.length ? '28px' : '40px',
+scheds, addNew: () => this.setState({ ed: { ...blank, model: text(s.model, blank.model) }, pop: '', newTime: '' }),
+railOpen: s.railOpen, railCall: s.railCall,
+hasMoreSubs: accounts.length > subRoom, allSubsS: s.allSubs ? 'true' : 'false', flipSubs: () => this.setState({ allSubs: !s.allSubs }), subsTurn: s.allSubs ? 'rotate(180deg)' : 'rotate(0deg)',
+moreSubs: s.allSubs ? 'Show fewer' : 'View ' + (accounts.length - subRoom) + ' more subscription' + (accounts.length - subRoom === 1 ? '' : 's'),
+subs: accounts.slice(0, s.allSubs ? accounts.length : subRoom).map((a) => { const full = a[2] >= 100; return { name: a[0], hasMark: !!a[1], mark: a[1], hasMeter: true, hasModels: false, models: '', w: a[2] + '%', use: a[2] + '%', bg: full ? '$red' : '$t3', fg: full ? '#f27f7f' : '$t4', hasNote: !!a[3], note: a[3], tip: idOf(a) + ', ' + a[2] + ' percent used' + (a[3] ? ', ' + a[3] : '') }; }),
+dOpen: !!ed, dPop: !!pop, dIsAgent: pop === 'agent', dIsDay: pop === 'day', dIsTime: pop === 'time',
+dAgentOpen: pop === 'agent' ? 'true' : 'false', dDayOpen: pop === 'day' ? 'true' : 'false', dTimeOpen: pop === 'time' ? 'true' : 'false',
+...dlg
+};
+}
